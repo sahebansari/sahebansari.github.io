@@ -10,8 +10,8 @@ eleventyExcludeFromCollections: true
     {%- if itemUrl %}
     <url>
         <loc>https://sahebansari.com{{ itemUrl }}</loc>
-        {%- if item.date %}
-        <lastmod>{{ item.date | htmlDateString }}</lastmod>
+        {%- if item.data.updated or item.date %}
+        <lastmod>{{ (item.data.updated or item.date) | htmlDateString }}</lastmod>
         {%- endif %}
         {%- if itemUrl == '/' or itemUrl == '/blog/' %}
         <priority>1.0</priority>

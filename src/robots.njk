@@ -2,17 +2,86 @@
 permalink: /robots.txt
 eleventyExcludeFromCollections: true
 ---
+# https://sahebansari.com/robots.txt
+# Public technical blog. Everything here is meant to be read, indexed,
+# and cited — by search engines and by AI agents alike.
+
 User-agent: *
-Disallow:
 Allow: /
 
-# Standard crawl delay suggestion (bots that respect it)
-Crawl-delay: 1
+# ─── Search engines ────────────────────────────────────────────
+User-agent: Googlebot
+Allow: /
 
-# Sitemap location
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# ─── AI crawlers and answer engines ────────────────────────────
+# Explicitly allowed: being quoted in AI answers is the point.
+# Google-Extended and Applebot-Extended govern AI training/grounding
+# separately from ordinary search indexing, so they are named too.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: omgili
+Allow: /
+
+# ─── Machine-readable entry points ─────────────────────────────
+# llms.txt is a curated index for language models; feed.xml carries the
+# full text of every article in a single request.
 Sitemap: https://sahebansari.com/sitemap.xml
-
-# Directives explanations:
-# Disallow: (blank) - all content may be crawled
-# Allow: / - explicitly allow all paths
-# This site is a public blog; all content is indexable.

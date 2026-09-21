@@ -34,3 +34,32 @@ function updateIcons(isDark) {
         moonIcon.classList.remove('fluent-icon-hidden');
     }
 }
+
+/* ────────────────────────────────────────────────────────────
+   Scroll performance
+   ──────────────────────────────────────────────────────────── */
+
+/* The navbar's backdrop-filter has to re-sample and re-blur whatever is behind
+   it on every scroll frame, which is the single biggest source of scroll jank
+   on this site. Keep the frosted look while parked at the top, then swap to a
+   solid bar the moment we start scrolling — so we never pay for the blur while
+   it would actually cost us frames. */
+(function navbarScrollState() {
+    const nav = document.querySelector('.navbar');
+    if (!nav) return;
+
+    let ticking = false;
+    const sync = () => {
+        nav.classList.toggle('is-scrolled', window.scrollY > 8);
+        ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(sync);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    sync();
+})();

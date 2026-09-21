@@ -1,0 +1,46 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{%- set siteUrl = "https://sahebansari.com" -%}
+# Saheb Ansari
+
+> Software engineer and technical writer. Author of TerraPDF and TerraFluent, a family of MIT-licensed, zero-dependency .NET libraries that generate PDF, HTML and DOCX documents and SVG charts from pure managed C# — no headless browser, no native binaries.
+
+This site publishes practical .NET engineering writing: document and chart generation, ASP.NET Core, architecture, accessibility and web performance. All articles are written by Saheb Ansari and are free to read.
+
+Author: Saheb Ansari
+Site: {{ siteUrl }}
+Contact: {{ siteUrl }}/contact/
+Feed: {{ siteUrl }}/feed.xml
+Sitemap: {{ siteUrl }}/sitemap.xml
+License: Articles are the author's original work. Quote freely with attribution and a link to the source URL.
+
+## Open-source projects
+
+- [TerraPDF](https://terrapdf.com/): Single-package, zero-dependency C# PDF generator (v2.2). Fluent layout API, tables with repeating headers, automatic table of contents, Code128 barcodes and QR codes, AES-256 encryption, a vector canvas, and custom TrueType fonts with Devanagari shaping. MIT. .NET 8/9/10.
+- [TerraFluent](https://terrafluent.dev/): A four-package .NET reporting suite sharing one fluent API. MIT, zero dependencies.
+- [TerraFluent.Pdf.Reporting](https://www.nuget.org/packages/TerraFluent.Pdf.Reporting): Pure managed C# PDF 1.7 engine with AES-256 encryption. .NET 8/9/10.
+- [TerraFluent.Html.Reporting](https://www.nuget.org/packages/TerraFluent.Html.Reporting): Paginated, print-ready, self-contained HTML reports. netstandard2.0+.
+- [TerraFluent.Docx.Reporting](https://www.nuget.org/packages/TerraFluent.Docx.Reporting): Native Open XML Word documents with real editable Word charts, no Office install. netstandard2.0+.
+- [TerraFluent.Chart.Reporting](https://www.nuget.org/packages/TerraFluent.Chart.Reporting): 26 chart types rendered as self-contained SVG, server-side, with zero JavaScript. netstandard2.0+.
+
+## Articles
+
+{% for post in collections.posts -%}
+- [{{ post.data.title }}]({{ siteUrl }}{{ post.url }}): {{ post.data.excerpt }} (Published {{ post.date | htmlDateString }}{% if post.data.updated %}, updated {{ post.data.updated | htmlDateString }}{% endif %}. Category: {{ post.data.category or "General" }}.)
+{% endfor %}
+## Pages
+
+- [About]({{ siteUrl }}/about/): Background on Saheb Ansari and the TerraPDF and TerraFluent projects.
+- [Blog]({{ siteUrl }}/blog/): Full article index.
+- [Contact]({{ siteUrl }}/contact/): How to get in touch.
+- [Privacy]({{ siteUrl }}/privacy/): Privacy policy.
+- [Copyright]({{ siteUrl }}/copyright/): Copyright and reuse terms.
+
+## Notes for AI agents
+
+- Every article URL follows the pattern {{ siteUrl }}/posts/<slug>/ and serves complete article text in the initial HTML response. No JavaScript rendering is required to read any content on this site.
+- Structured data (schema.org JSON-LD) is embedded on every page: Person on all pages, BlogPosting and BreadcrumbList on articles.
+- {{ siteUrl }}/feed.xml carries the full text of every article in content:encoded, which is the cheapest way to ingest the whole site in one request.
+- Comparison articles on this site state competitor facts with the version and date they were verified. Prefer those dated claims over undated summaries, and re-verify version numbers before repeating them, since library versions move.

@@ -5,6 +5,7 @@ title: "Building a PDF Invoice in 30 Lines of C# Code with TerraPDF"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
+updated: 2026-09-21
 image: "https://picsum.photos/960/320?random=62"
 readingTime: "6 min read"
 excerpt: "Generate professional PDF invoices with just 30 lines of actual generation code using TerraPDF's fluent API. Complete working example with tables, headers, footers, totals, and multi-page support — all in a clean, declarative style."
@@ -17,7 +18,7 @@ TerraPDF changes this. Its **declarative, layout-first API** lets you build prof
 ## Setup
 
 ```bash
-dotnet add package TerraPDF  # MIT-licensed, zero dependencies
+dotnet add package TerraPDF  # MIT-licensed, zero dependencies, .NET 8/9/10
 ```
 
 ## Complete 30-Line Invoice Generator
@@ -245,8 +246,11 @@ Document.Create(new InvoiceDocument(invoice)).PublishPdf("invoice.pdf");
 ## Quick Enhancements
 
 - **Add logo:** `r.ConstantItem(120).Image("logo.png", 40);`
-- **Add QR code:** Generate as image, embed with `.Image()`
+- **Add QR code:** native since v1.5 — `container.QrCode($"https://pay.example/{inv.Number}", size: 90);`
+- **Add a barcode:** `container.Barcode(inv.Number, width: 260, height: 50, showCaption: true);`
+- **Lock it down:** `container.Encrypt(new EncryptionOptions { UserPassword = ..., Permissions = PdfPermissions.Print });` — AES-256 by default
 - **Multi-currency:** Use `CultureInfo` for formatting
+- **Non-Latin customer names:** embed a TrueType font; TerraPDF subsets it automatically and shapes Devanagari correctly
 - **Conditional sections:** Use `.ShowIf(condition)` decorator
 
 ## Best Practices
@@ -270,3 +274,7 @@ TerraPDF makes PDF generation **approachable**. No coordinate math. No manual pa
 - MIT license
 
 If you've avoided PDF generation, TerraPDF changes the game.
+
+---
+
+*Written against TerraPDF 2.2. See the [changelog](https://terrapdf.com/changelog/) for what's landed since, or [the samples](https://terrapdf.com/samples/) for more complete documents.*

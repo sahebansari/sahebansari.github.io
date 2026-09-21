@@ -1,0 +1,47 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+{%- set siteUrl = "https://sahebansari.com" -%}
+{%- set newest = collections.posts[0] -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+    <title>Saheb Ansari</title>
+    <link>{{ siteUrl }}/</link>
+    <atom:link href="{{ siteUrl }}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Practical .NET engineering: zero-dependency PDF, DOCX, HTML and chart generation with TerraPDF and TerraFluent, plus ASP.NET Core, architecture and web performance.</description>
+    <language>en-us</language>
+    <copyright>Copyright Saheb Ansari</copyright>
+    <managingEditor>sahebansari@gmail.com (Saheb Ansari)</managingEditor>
+    <webMaster>sahebansari@gmail.com (Saheb Ansari)</webMaster>
+    <generator>Eleventy</generator>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <image>
+        <url>{{ siteUrl }}/assets/images/og/default.png</url>
+        <title>Saheb Ansari</title>
+        <link>{{ siteUrl }}/</link>
+    </image>
+    {%- if newest %}
+    <lastBuildDate>{{ newest.date | rfc822 }}</lastBuildDate>
+    <pubDate>{{ newest.date | rfc822 }}</pubDate>
+    {%- endif %}
+    {%- for post in collections.posts %}
+    <item>
+        <title>{{ post.data.title | escape }}</title>
+        <link>{{ siteUrl }}{{ post.url }}</link>
+        <guid isPermaLink="true">{{ siteUrl }}{{ post.url }}</guid>
+        <pubDate>{{ post.date | rfc822 }}</pubDate>
+        <dc:creator>{{ post.data.author or "Saheb Ansari" | escape }}</dc:creator>
+        {%- if post.data.category %}
+        <category>{{ post.data.category | escape }}</category>
+        {%- endif %}
+        <description>{{ post.data.excerpt | escape }}</description>
+        <content:encoded><![CDATA[{{ post.templateContent | safe }}]]></content:encoded>
+    </item>
+    {%- endfor %}
+</channel>
+</rss>

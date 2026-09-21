@@ -31,9 +31,6 @@
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
     <meta name="language" content="English">
-    <meta name="revisit-after" content="7 days">
-    <meta name="rating" content="General">
-    <meta name="distribution" content="global">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
     <meta name="HandheldFriendly" content="true">
@@ -42,6 +39,11 @@
 
     <!-- Canonical URL (keep this early for SEO) -->
     <link rel="canonical" href="{{ siteUrl }}{{ page.url }}">
+
+    <!-- Machine-readable alternates: RSS carries every article's full text;
+         llms.txt is the curated index for language models. -->
+    <link rel="alternate" type="application/rss+xml" title="Saheb Ansari - Articles" href="{{ siteUrl }}/feed.xml">
+    <link rel="alternate" type="text/plain" title="llms.txt" href="{{ siteUrl }}/llms.txt">
 
     <!-- Preconnect / DNS prefetch for performance and SEO -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +64,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{{ title }}">
     {% if date %}<meta property="article:published_time" content="{{ date | htmlDateString }}">{% endif %}
-    {% if date %}<meta property="article:modified_time" content="{{ date | htmlDateString }}">{% endif %}
+    {% if date %}<meta property="article:modified_time" content="{{ (updated or date) | htmlDateString }}">{% endif %}
     {% if category %}<meta property="article:section" content="{{ category }}">{% endif %}
     {% if category %}<meta property="article:tag" content="{{ category }}">{% endif %}
     {% if author %}<meta property="article:author" content="{{ author }}">{% endif %}
@@ -85,9 +87,12 @@
     <link rel="stylesheet" href="/assets/css/fluent2-tokens.css">
     <link rel="stylesheet" href="/assets/css/style.css">    
 
-    <!-- Highlight.js CSS (light theme to match the white code windows) -->
+    {% if highlightCode %}
+    <!-- Highlight.js, only on pages that actually contain code blocks.
+         Deferred so it never blocks the parser. -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    {% endif %}
 
     <!-- Google Analytics -->
     {% if site.googleAnalyticsId and site.googleAnalyticsId != 'G-XXXXXXXXXX' %}
@@ -123,6 +128,7 @@
             "PDF Generation",
             "DOCX Generation",
             "HTML Reporting",
+            "SVG Charts",
             "Report Generation",
             ".NET",
             "ASP.NET Core",
@@ -141,14 +147,14 @@
                 "url": "https://terrapdf.com",
                 "codeRepository": "https://github.com/sahebansari/TerraPDF",
                 "programmingLanguage": "C#",
-                "description": "A free, zero-dependency, pure C# library for generating professional PDFs — invoices, reports, contracts, and certificates — with a fluent, code-first API, AES-256 encryption, barcodes, QR codes, and Unicode font embedding."
+                "description": "A free, zero-dependency, pure C# library for generating professional PDFs — invoices, reports, contracts, and certificates — with a fluent, code-first API, AES-256 encryption, barcodes, QR codes, a vector canvas, and Unicode font embedding."
             },
             {
                 "@type": "SoftwareSourceCode",
                 "name": "TerraFluent",
                 "url": "https://terrafluent.dev",
                 "programmingLanguage": "C#",
-                "description": "A family of zero-dependency .NET reporting libraries for generating PDF, HTML, and DOCX documents from a single fluent API."
+                "description": "A family of four zero-dependency .NET reporting libraries for generating PDF, HTML, and DOCX documents and 26 types of server-rendered SVG charts from a single fluent API."
             }
         ]
     }
@@ -165,7 +171,7 @@
                 "description": "{{ metaDescription }}",
                 "url": "{{ siteUrl }}{{ page.url }}",
                 "datePublished": "{{ date | htmlDateString }}",
-                "dateModified": "{{ date | htmlDateString }}",
+                "dateModified": "{{ (updated or date) | htmlDateString }}",
                 "author": {
                     "@type": "Person",
                     "name": "{{ author or siteName }}",
@@ -187,21 +193,36 @@
                     "@id": "{{ siteUrl }}{{ page.url }}"
                 },
                 "keywords": "{{ category or 'software engineering,web development' }}",
-                "wordCount": "{{ content | striptags | length }}",
+                "wordCount": "{{ articleWordCount or (content | wordCount) }}",
                 "inLanguage": "en-US"
             },
             {
                 "@type": "WebSite",
                 "name": "{{ siteName }}",
                 "url": "{{ siteUrl }}",
-                "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": {
-                        "@type": "EntryPoint",
-                        "urlTemplate": "{{ siteUrl }}/search?q={search_term_string}"
+                "inLanguage": "en-US"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "{{ siteUrl }}/"
                     },
-                    "query-input": "required name=search_term_string"
-                }
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Blog",
+                        "item": "{{ siteUrl }}/blog/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "{{ title }}"
+                    }
+                ]
             }
         ]
     }
@@ -304,6 +325,7 @@
                         <li><a href="https://github.com/sahebansari/TerraPDF">TerraPDF on GitHub</a></li>
                         <li><a href="https://terrafluent.dev">TerraFluent Website</a></li>
                         <li><a href="https://www.nuget.org/packages?q=TerraFluent">TerraFluent on NuGet</a></li>
+                        <li><a href="/feed.xml">RSS feed</a></li>
                     </ul>
                 </div>
                 <div>
@@ -333,11 +355,14 @@
     <!-- Scripts -->
     <script src="/assets/js/theme.js"></script>
     {% if highlightCode %}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/hljs.min.js"></script>
     <script>
-        // Highlight code blocks
-        document.querySelectorAll('pre code').forEach(block => {
-            hljs.highlightElement(block);
+        // highlight.min.js is deferred in <head>, so it has finished executing
+        // by the time DOMContentLoaded fires.
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!window.hljs) return;
+            document.querySelectorAll('pre code').forEach(function (block) {
+                hljs.highlightElement(block);
+            });
         });
     </script>
     {% endif %}

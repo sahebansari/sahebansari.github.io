@@ -1,7 +1,7 @@
 /**
  * Generates the TerraFluent promo banner shown in the homepage hero.
  *
- *   - terrafluent-banner.png  → 1200×960 branded card (PDF · HTML · DOCX suite)
+ *   - terrafluent-banner.png  → 1200×1080 branded card (PDF · HTML · DOCX · Chart suite)
  *
  * Same approach as the OG cards (scripts/generate-og.js): an SVG is rasterised
  * with resvg using the bundled Inter fonts, so the banner renders identically on
@@ -25,7 +25,7 @@ const FONT_FILES = [
 ];
 
 const W = 1200;
-const H = 960;
+const H = 1080;
 const PAD = 64;
 const INNER = W - PAD * 2; // 1072
 
@@ -53,6 +53,13 @@ const FORMATS = [
     note: 'Native Open XML Word · netstandard2.0+',
     tint: '#2dd4bf',
     ink: '#5ee7df',
+  },
+  {
+    label: 'SVG',
+    pkg: 'TerraFluent.Chart.Reporting',
+    note: '26 chart types, zero JS · netstandard2.0+',
+    tint: '#fbbf24',
+    ink: '#fcd34d',
   },
 ];
 
@@ -115,17 +122,17 @@ function logoMark(x, y, size) {
 
 /** One format row: colour-coded badge + package name + one-line note. */
 function formatRow(fmt, y) {
-  const h = 112;
+  const h = 104;
   return `
   <rect x="${PAD}" y="${y}" width="${INNER}" height="${h}" rx="20"
         fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
-  <rect x="${PAD + 32}" y="${y + 32}" width="96" height="48" rx="12"
+  <rect x="${PAD + 32}" y="${y + 28}" width="96" height="48" rx="12"
         fill="${fmt.tint}" fill-opacity="0.18" stroke="${fmt.tint}" stroke-opacity="0.55"/>
-  <text x="${PAD + 80}" y="${y + 57}" font-family="Inter" font-weight="700" font-size="22"
+  <text x="${PAD + 80}" y="${y + 53}" font-family="Inter" font-weight="700" font-size="22"
         fill="${fmt.ink}" text-anchor="middle" dominant-baseline="central" letter-spacing="1">${esc(fmt.label)}</text>
-  <text x="${PAD + 160}" y="${y + 52}" font-family="Inter" font-weight="700" font-size="26"
+  <text x="${PAD + 160}" y="${y + 48}" font-family="Inter" font-weight="700" font-size="26"
         fill="#ffffff">${esc(fmt.pkg)}</text>
-  <text x="${PAD + 160}" y="${y + 86}" font-family="Inter" font-size="19"
+  <text x="${PAD + 160}" y="${y + 80}" font-family="Inter" font-size="19"
         fill="#9fb4e8">${esc(fmt.note)}</text>`;
 }
 
@@ -147,7 +154,7 @@ function pillRow(labels, y) {
 }
 
 function bannerSvg() {
-  const rowY = [452, 580, 708];
+  const rowY = [452, 570, 688, 806];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   ${backdrop()}
 
@@ -157,12 +164,12 @@ function bannerSvg() {
 
   <text x="${PAD}" y="234" font-family="Inter" font-weight="600" font-size="20" fill="#5ee7df" letter-spacing="4">ZERO-DEPENDENCY .NET REPORTING SUITE</text>
   <text x="${PAD - 2}" y="308" font-family="Inter" font-weight="700" font-size="56" fill="#ffffff" letter-spacing="-1">One fluent API.</text>
-  <text x="${PAD - 2}" y="376" font-family="Inter" font-weight="700" font-size="56" fill="url(#bar)" letter-spacing="-1">Three output formats.</text>
+  <text x="${PAD - 2}" y="376" font-family="Inter" font-weight="700" font-size="56" fill="url(#bar)" letter-spacing="-1">Four focused packages.</text>
   <rect x="${PAD}" y="408" width="180" height="6" rx="3" fill="url(#bar)"/>
 
   ${FORMATS.map((fmt, i) => formatRow(fmt, rowY[i])).join('\n')}
 
-  ${pillRow(PILLS, 860)}
+  ${pillRow(PILLS, 958)}
 </svg>`;
 }
 

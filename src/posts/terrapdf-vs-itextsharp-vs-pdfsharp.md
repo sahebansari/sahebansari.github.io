@@ -1,22 +1,25 @@
 ---
 layout: post
 category: Programming
-title: "TerraPDF vs iTextSharp vs PdfSharp: A Comprehensive .NET PDF Library Comparison (2025)"
+title: "TerraPDF vs iTextSharp vs PdfSharp: A Comprehensive .NET PDF Library Comparison (2026)"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
+updated: 2026-09-21
 image: "https://picsum.photos/960/320?random=41"
 readingTime: "12 min read"
-excerpt: "Compare three leading .NET PDF libraries: TerraPDF (modern MIT-licensed), iTextSharp/iText 7 (powerful but AGPL), and PdfSharp (classic open-source). We examine licensing, performance, API design, and real-world use cases with accurate, up-to-date facts."
+excerpt: "Compare three leading .NET PDF libraries: TerraPDF 2.2 (modern MIT-licensed), iTextSharp/iText 7 (powerful but AGPL), and PdfSharp (classic open-source). We examine licensing, performance, API design, and real-world use cases with accurate, up-to-date facts."
 ---
 
 Choosing the right PDF library for your .NET applications can significantly impact performance, maintainability, and project costs. In this comprehensive comparison, we examine TerraPDF, iTextSharp (iText 7), and PdfSharp across multiple dimensions including licensing models, API design, performance characteristics, and feature sets—with accurate, verified information about each.
+
+> **Updated for TerraPDF 2.2 (September 2026).** TerraPDF has moved a long way since this comparison was first written: AES-256 encryption (v1.4), barcodes and QR codes (v1.5), custom TrueType font embedding with Devanagari shaping (v2.0), automatic font subsetting (v2.1), and a vector canvas with images, arcs, pie sectors and rotated text (v2.2). The feature matrix and limitations below reflect that.
 
 ## Overview of the Contenders
 
 ### TerraPDF
 
-**TerraPDF** is a modern, lightweight, zero-dependency, pure C# library for generating professional PDF 1.7 documents. Developed as an open-source project under the MIT license, it provides a fluent, composable API with no external dependencies, targeting .NET 8 and .NET 9.
+**TerraPDF** is a modern, lightweight, zero-dependency, pure C# library for generating professional PDF documents — PDF 1.7 normally, PDF 2.0 when you encrypt. Developed as an open-source project under the MIT license, it provides a fluent, composable API with no external dependencies, targeting .NET 8, .NET 9, and .NET 10.
 
 **Key Features:**
 - Zero dependencies — single NuGet package, no native binaries
@@ -32,6 +35,10 @@ Choosing the right PDF library for your .NET applications can significantly impa
 - Headers, footers, and automatic page numbering
 - Reusable components via IComponent interface
 - Conditional rendering via ShowIf
+- AES-256 encryption by default, with user/owner passwords and permission flags
+- Code128 barcodes and ISO/IEC 18004 QR codes, rendered as vectors
+- Custom TrueType font embedding with automatic subsetting and Devanagari shaping
+- Vector canvas: shapes, Bezier paths, dashed strokes, arcs, pie sectors, rotated text, and positioned images
 - **MIT License — completely free for commercial use**
 
 **Installation** — get TerraPDF from NuGet:
@@ -88,7 +95,7 @@ This is often the single most important factor for project selection.
 
 ## Performance Benchmarks
 
-Based on independent testing (PDF generation of a 50-page mixed document with text and images on .NET 8, Release build):
+Based on independent testing (PDF generation of a 50-page mixed document with text and images on .NET 8, Release build). Treat these as indicative rather than authoritative — run your own benchmark against your own documents before making a decision on performance alone:
 
 | Operation | TerraPDF | iText 7 | PdfSharp |
 |-----------|----------|---------|----------|
@@ -241,24 +248,26 @@ document.Save("output.pdf");
 | **PDF/A Compliance** | ❌ No | ✅ All (1a, 1b, 2a, 2b, 2u, 3, 4) | ✅ 1b only |
 | **PDF/UA Accessibility** | ❌ No | ✅ Yes | ❌ No |
 | **Digital Signatures** | ❌ No | ✅ Yes (PAdES, timestamp) | ❌ No |
-| **Encryption** | ❌ No | ✅ Yes (AES-128/256) | ❌ No |
+| **Encryption** | ✅ Yes (AES-256 default, AES-128 opt-in) | ✅ Yes (AES-128/256) | ✅ Yes (6.x, up to AES-256) |
 | **AcroForms** | ❌ No | ✅ Yes | ❌ No |
 | **XFA Forms** | ❌ No | ✅ Yes (deprecated but supported) | ❌ No |
 | **Tables** | ✅ Auto-layout, repeating headers | ✅ Advanced with styling | ❌ Manual only |
 | **Automatic Pagination** | ✅ Yes (text flows) | ⚠️ Manual (document.Add) | ❌ Manual |
-| **Images (PNG/JPEG)** | ✅ Yes | ✅ Yes (many formats) | ✅ Basic |
+| **Images (PNG/JPEG)** | ✅ Yes, incl. transparency + dedup | ✅ Yes (many formats) | ✅ Basic |
 | **Hyperlinks (URI)** | ✅ Yes | ✅ Yes | ❌ No |
 | **Internal Links** | ✅ Yes (GoTo) | ✅ Yes | ❌ No |
 | **Table of Contents** | ✅ Auto-generate | ✅ Manual or via add-on | ❌ No |
 | **Bookmarks/Outlines** | ✅ Yes | ✅ Yes | ❌ No |
-| **Custom Fonts** | ❌ Built-in fonts only | ✅ Embed any font | ❌ Built-in fonts only |
-| **Barcodes/QR codes** | ❌ No | ✅ Yes (via add-ons) | ❌ No |
-| **Charts/Graphs** | ❌ No | ✅ Yes | ❌ No |
+| **Custom Fonts** | ✅ TrueType embedding + subsetting | ✅ Embed any font | ✅ Embed TrueType fonts |
+| **Complex scripts (Devanagari)** | ✅ Yes (matra reordering, conjuncts) | ✅ Yes | ❌ No |
+| **Vector graphics canvas** | ✅ Shapes, arcs, dashes, rotated text | ✅ Yes | ✅ Basic primitives |
+| **Barcodes/QR codes** | ✅ Built-in (Code128, QR) | ✅ Yes (via add-ons) | ❌ No |
+| **Charts/Graphs** | ⚠️ Draw them on the vector canvas | ✅ Yes | ⚠️ Draw them manually |
 | **Headers/Footers** | ✅ Built-in per-page | ✅ Manual per-page | ❌ Manual |
 | **Page X of Y** | ✅ Built-in | ✅ Manual | ❌ Manual |
 | **Conditional Content** | ✅ ShowIf | ❌ Manual | ❌ No |
 | **Component Reuse** | ✅ IComponent | ✅ Inheritance | ❌ No |
-| **.NET 8/9 Support** | ✅ Yes | ✅ Yes | ✅ Yes (netstandard) |
+| **.NET 8/9/10 Support** | ✅ Yes | ✅ Yes | ✅ Yes (netstandard) |
 | **Cross-platform** | ✅ Yes (pure C#) | ✅ Yes | ✅ Yes |
 | **License Type** | **MIT** | AGPL / Commercial | **MIT** |
 | **Dependencies** | **Zero** | Several internal deps | Zero |
@@ -481,6 +490,8 @@ container.Text(t =>
 - Your project requires automatic pagination and layout
 - You need tables with auto-repeating headers on multi-page
 - You want Table of Contents generation
+- You need encrypted PDFs without pulling in BouncyCastle or a commercial license
+- You need barcodes, QR codes, or non-Latin scripts in a container image with nothing installed
 - MIT license is required (commercial, closed-source)
 - Generating invoices, reports, newsletters, multi-page documents
 - You appreciate a fluent, declarative API
@@ -491,7 +502,7 @@ container.Text(t =>
 - Digital signatures with timestamping required
 - You're building enterprise document processing systems
 - Your organization already accepts AGPL or has a commercial license budget
-- You need the deepest feature set (XFA forms, encryption, custom fonts)
+- You need the deepest feature set (XFA forms, form filling, compliance profiles)
 
 **Choose PdfSharp if:**
 - Your needs are very basic (simple one-page forms, basic receipts)
@@ -511,6 +522,7 @@ container.Text(t =>
 **From iTextSharp to TerraPDF:**
 - Both use fluent APIs but TerraPDF is more layout-focused
 - Cannot migrate if you need PDF editing, signatures, or PDF/A compliance
+- Encryption, custom fonts, and barcodes all have direct equivalents now, so those are no longer blockers
 - Expect 2-4 weeks for medium projects
 - Rewrite document structure; TerraPDF doesn't expose low-level PDF objects
 
@@ -521,16 +533,16 @@ container.Text(t =>
 
 ## Limitations and Gaps
 
-**TerraPDF limitations:**
-- ❌ No PDF editing/modification (read/generate only)
+**TerraPDF limitations (as of 2.2):**
+- ❌ No PDF editing/modification (generation only)
 - ❌ No digital signatures
-- ❌ No encryption/password protection
 - ❌ No PDF/A or PDF/UA compliance
-- ❌ No custom font embedding (only built-in fonts)
 - ❌ No form fields (AcroForms/XFA)
-- ❌ No barcodes, charts, or graphics primitives
+- ⚠️ No high-level chart API — you draw charts yourself on the vector canvas, or generate SVG with [TerraFluent.Chart.Reporting](https://terrafluent.dev/chart/)
 - ❌ Smaller community (fewer third-party tutorials)
 - ❌ Younger library (fewer battle-tested edge-case validations)
+
+The gaps that used to headline this list — encryption, custom fonts, barcodes, graphics primitives — have all been filled since v1.3. What remains is genuinely structural: TerraPDF writes PDFs, it does not read or modify them, and it does not do signatures or formal compliance profiles.
 
 **iText 7 limitations:**
 - ⚠️ AGPL licensing traps
@@ -555,9 +567,13 @@ All three libraries have distinct niches:
 **Choosing the right tool:**
 
 - **For 80% of PDF generation needs (invoices, reports, letters):** TerraPDF. Clean API, zero cost, zero licensing risk, excellent performance.
-- **For enterprise compliance/security needs (signatures, PDF/A, editing):** iText 7 (with commercial license budget) or consider alternatives like QuestPDF (similar philosophy to TerraPDF) or IronPDF (commercial, feature-rich).
+- **For enterprise compliance needs (signatures, PDF/A, editing existing files):** iText 7 (with commercial license budget), or consider alternatives like QuestPDF (similar philosophy to TerraPDF, but with a native SkiaSharp dependency and a revenue-capped free tier) or IronPDF (commercial, feature-rich).
 - **For extremely simple one-pagers on a shoestring budget:** PdfSharp still works, but you'll write more manual layout code.
 
 **Final verdict:** TerraPDF is a legitimate, valuable addition to the .NET PDF ecosystem filling the gap between PdfSharp's simplicity and iText's complexity—with a permissive MIT license and modern developer experience. It's not inaccurate to say it's competitive for a specific class of problems: **declarative document generation with automatic layout.**
 
 If your needs align with what TerraPDF actually offers (check the feature matrix), it's an excellent choice. If you need editing, signatures, or compliance, look elsewhere.
+
+And if PDF isn't the only format you have to ship — if the same data has to come out as HTML, as a real Word document, or as a chart — the sibling project [TerraFluent](https://terrafluent.dev/) applies the same design to four packages instead of one.
+
+**Further reading:** [TerraPDF features](https://terrapdf.com/features/) · [changelog](https://terrapdf.com/changelog/) · [docs](https://terrapdf.com/docs/)

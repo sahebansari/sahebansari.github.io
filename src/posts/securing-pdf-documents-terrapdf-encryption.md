@@ -1,20 +1,23 @@
 ---
 layout: post
 category: Programming
-title: "Securing PDF Documents: AES-128 Encryption with TerraPDF vs Other Libraries"
+title: "Securing PDF Documents: AES-256 Encryption with TerraPDF vs Other Libraries"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-23
+updated: 2026-09-21
 image: "https://picsum.photos/960/320?random=73"
-readingTime: "8 min read"
-excerpt: "Build enterprise-grade encrypted PDFs with AES-128 protection, password controls, and fine-grained permissions in just 5 lines of code. See why TerraPDF beats iText, PdfSharp, and QuestPDF for secure document generation."
+readingTime: "9 min read"
+excerpt: "Build enterprise-grade encrypted PDFs with AES-256 protection by default, password controls, and fine-grained permissions in just 5 lines of code. See why TerraPDF beats iText, PdfSharp, and QuestPDF for secure document generation."
 ---
 
 If you're generating confidential reports, financial statements, or sensitive invoices in .NET, you need encryption. PDFs with passwords. Restricted permissions. Copy-paste protection.
 
 Most developers reach for **iText**, **PdfSharp**, or **QuestPDF**. They work, but they're heavyweight, require external dependencies, or lack clean APIs for permission control.
 
-**TerraPDF changes this.** With just **5 lines**, you get enterprise-grade AES-128 encryption, user/owner passwords, and granular permission flags. No external libraries. No licensing concerns. Zero boilerplate.
+**TerraPDF changes this.** With just **5 lines**, you get enterprise-grade AES-256 encryption — on by default since v1.4 — plus user/owner passwords and granular permission flags. No external libraries. No licensing concerns. Zero boilerplate.
+
+> **Updated for TerraPDF 2.2.** AES-256 (Standard Security Handler Revision 6, SHA-2 key derivation, PDF 2.0 output) is now the default. AES-128 is still available as an opt-in legacy mode for very old readers — see **Choosing the Algorithm** below.
 
 ## The Problem: PDF Encryption Is Messy
 
@@ -27,6 +30,7 @@ Standard PDF libraries make encryption tedious:
 | **External dependencies** | Yes (bouncy-castle) | Yes | Optional | **No** |
 | **Zero-dependency** | ❌ | ❌ | ❌ | ✅ |
 | **AES-128 support** | ✅ | ✅ | ✅ | ✅ |
+| **AES-256 support** | ✅ (opt-in flag) | ✅ 6.x (`SetEncryptionToV5`) | ✅ 2024.12+ | ✅ **Default** |
 
 ## The TerraPDF Way: 5 Lines to Encryption
 
@@ -45,13 +49,43 @@ Document.Create(container =>
         page.Size(PageSize.A4);
         page.Margin(2, Unit.Centimetre);
         page.Content().Text("TOP SECRET FINANCIAL REPORT").Bold().FontSize(20);
-        page.Content().Text("Encryption: AES-128 | User Password Protected");
+        page.Content().Text("Encryption: AES-256 | User Password Protected");
     });
 })
 .PublishPdf("report.pdf");
 ```
 
 **That's it.** The PDF opens in any viewer—Adobe Acrobat, Chrome, Edge, Firefox, Preview—with password protection enforced.
+
+## Choosing the Algorithm
+
+You get AES-256 without asking for it. The only reason to change that is a reader old enough to predate Acrobat 9:
+
+```csharp
+// Default — AES-256, Revision 6, SHA-2 key derivation, PDF 2.0 output.
+container.Encrypt(new EncryptionOptions
+{
+    UserPassword = "open123",
+    Permissions  = PdfPermissions.Print,
+});
+
+// Opt-in legacy — AES-128, Revision 4, MD5 key derivation, PDF 1.6 output.
+container.Encrypt(new EncryptionOptions
+{
+    UserPassword = "open123",
+    Permissions  = PdfPermissions.Print,
+    Algorithm    = EncryptionAlgorithm.Aes128,
+});
+```
+
+| | AES-256 (default) | AES-128 (`EncryptionAlgorithm.Aes128`) |
+|---|---|---|
+| Security handler revision | 6 | 4 |
+| Key derivation | SHA-2 | MD5 (PDF-mandated) |
+| PDF version written | 2.0 | 1.6 |
+| Reader support | Acrobat 9+ (2008) and every modern viewer | Everything, including very old readers |
+
+Unless you know you are shipping to a museum-piece reader, leave it alone.
 
 ## Why This Matters: Permission Granularity
 
@@ -159,25 +193,32 @@ container.Encrypt(new EncryptionOptions
 
 TerraPDF doesn't cut corners on security:
 
-**Algorithm:**
-- **Cipher:** AES-128 CBC (industry standard)
-- **Key derivation:** MD5 + 50 rounds (per PDF spec §7.6.3.3)
+**Algorithm (default):**
+- **Cipher:** AES-256 CBC
+- **Key derivation:** SHA-2, per Standard Security Handler Revision 6
 - **IV:** 16-byte random per object
-- **Revision:** 4 (PDF 1.6 compatible)
+- **Revision:** 6 (PDF 2.0 output)
+
+**Algorithm (legacy opt-in):**
+- **Cipher:** AES-128 CBC
+- **Key derivation:** MD5 (per PDF spec §7.6.3.3)
+- **Revision:** 4 (PDF 1.6 output — the minimum version that permits AES)
 
 **What gets encrypted:**
-- ✅ Content streams (page drawing operators)
-- ✅ Images (PNG/JPEG pixel data)
-- ✅ All objects use unique per-object keys
+- ✅ Page content streams (drawing operators)
+- ✅ Image XObjects (PNG/JPEG pixel data)
+- ✅ Document metadata
+- ✅ Bookmark titles and hyperlink URIs
 
 **What doesn't (per PDF spec):**
-- Metadata dictionary
-- Cross-reference table
+- The encryption dictionary itself
+- Cross-reference data and trailer
+- Stream `/Length` values
 - File header
 
 **Zero external dependencies** — uses only `System.Security.Cryptography`:
 - `Aes` for content encryption
-- `MD5` for PDF-mandated key derivation
+- `SHA256` (AES-256) / `MD5` (legacy AES-128) for PDF-mandated key derivation
 - `RandomNumberGenerator` for IV generation
 
 ## Comparison: iText vs PdfSharp vs QuestPDF vs TerraPDF
@@ -204,7 +245,7 @@ doc.Close();
 **Downsides:**
 - Complex license (AGPL for open source)
 - External dependency (BouncyCastle)
-- Verbose flag setup
+- Verbose flag setup — note the encryption strength is spelled out per call (`STANDARD_ENCRYPTION_128`, or `ENCRYPTION_AES_256` if you want the stronger cipher)
 - 15+ lines for basic encryption
 
 ### PdfSharp Example (clunky API)
@@ -235,13 +276,13 @@ document.Save("document.pdf");
 - Unclear permission semantics
 - 12+ lines of config
 
-### QuestPDF Example (decent, but limited)
+### QuestPDF Example (close cousin)
 ```csharp
 Document.Create(container =>
 {
-    // QuestPDF has basic encryption support
-    // but less fine-grained control than TerraPDF
-    
+    // QuestPDF gained native encryption in 2024.12:
+    // 40-bit, 128-bit, or 256-bit AES with permission flags.
+
     container.Page(page =>
     {
         page.Size(PageSizes.A4);
@@ -249,13 +290,12 @@ Document.Create(container =>
     });
 })
 .GeneratePdf("document.pdf");
-// Encryption config is limited compared to TerraPDF
 ```
 
-**Downsides:**
-- Limited permission control
-- Generic encryption model
-- Less flexibility than TerraPDF
+**Trade-offs:**
+- Encryption strength is chosen per document rather than defaulting to AES-256
+- Community MIT license only under a revenue threshold — commercial licensing applies above it
+- Pulls in a native SkiaSharp rendering dependency, so it is not zero-dependency
 
 ### TerraPDF (clean, fluent, zero-dependency)
 ```csharp
@@ -278,6 +318,7 @@ Document.Create(container =>
 
 **Advantages:**
 - ✅ **5 lines** of encryption config
+- ✅ AES-256 by default — no flag to remember
 - ✅ Fluent, readable API
 - ✅ Fine-grained permission flags
 - ✅ **Zero external dependencies**
@@ -381,14 +422,17 @@ Document.Create(new SecureDocument("Financial Report", PdfSecurityLevel.Confiden
 
 ## Technical FAQ
 
-**Q: Is AES-128 strong enough?**
-A: Yes. AES-128 is approved by NIST and used by government agencies. For standard business documents, it's industry standard. PDF 2.0 also supports AES-256, but PDF 1.7 (TerraPDF's version) uses AES-128.
+**Q: Do I need to do anything to get AES-256?**
+A: No. It is the default. `container.Encrypt(new EncryptionOptions { ... })` writes a Revision 6, PDF 2.0 encrypted document with SHA-2 key derivation. AES-128 is now the thing you have to ask for, via `Algorithm = EncryptionAlgorithm.Aes128`.
+
+**Q: Is AES-128 still strong enough if I need the legacy mode?**
+A: Yes. AES-128 is NIST-approved and fine for standard business documents. The reason to prefer AES-256 is not that AES-128 is broken — it is that Revision 6 replaces the PDF spec's MD5-based key derivation with SHA-2.
 
 **Q: Can users bypass the encryption?**
 A: No. The user password is required to open. The owner password bypasses **permission flags** (printing, copying) but the document remains encrypted. There's no "password bypass" mode.
 
 **Q: Do all PDF viewers support TerraPDF encryption?**
-A: Yes. Adobe Acrobat, Chrome, Edge, Firefox, Preview (Mac), Foxit, Okular, and nearly all viewers support the PDF 1.7 Standard Security Handler (Revision 4) that TerraPDF uses.
+A: In practice, yes. AES-256 (Revision 6) has been supported since Acrobat 9 in 2008, and works in Chrome, Edge, Firefox, Preview (Mac), Foxit, and Okular. If you are targeting something older than that, switch to `EncryptionAlgorithm.Aes128` and you are back to Revision 4 / PDF 1.6 compatibility.
 
 **Q: Can I generate a per-user password?**
 A: Yes. Generate passwords dynamically:
@@ -405,7 +449,7 @@ A: Leave `UserPassword` null and set `OwnerPassword`. The document opens freely 
 1. **5-line setup** — Clean, fluent API
 2. **Zero dependencies** — No external packages or native binaries
 3. **Fine-grained permissions** — 8 distinct permission flags
-4. **Production-ready** — Enterprise AES-128 encryption
+4. **Production-ready** — Enterprise AES-256 encryption by default, AES-128 on request
 5. **MIT licensed** — No licensing restrictions
 6. **Universal compatibility** — Works in every PDF viewer
 7. **Fast** — Pure C# with no external calls
@@ -417,7 +461,7 @@ If you're building .NET applications that generate confidential PDFs—financial
 
 **TerraPDF delivers it with less code, fewer dependencies, and more control than iText, PdfSharp, or QuestPDF.**
 
-5 lines. AES-128. All major viewers. MIT license. Zero external packages.
+5 lines. AES-256 by default. All major viewers. MIT license. Zero external packages.
 
 That's the TerraPDF difference.
 
@@ -427,6 +471,7 @@ dotnet add package TerraPDF
 ```
 
 **Documentation:**
-- [TerraPDF Encryption Docs](https://github.com/sahebansari/TerraPDF/blob/master/docs/encryption.md)
+- [TerraPDF Encryption Docs](https://terrapdf.com/docs/encryption/)
+- [TerraPDF Changelog](https://terrapdf.com/changelog/)
 - [GitHub Repository](https://github.com/sahebansari/TerraPDF)
 - [Website: terrapdf.com](https://terrapdf.com/)

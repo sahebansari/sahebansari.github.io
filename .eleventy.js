@@ -48,6 +48,18 @@ module.exports = function(eleventyConfig) {
     return str.substring(0, length).trim() + '...';
   });
 
+  // Real word count. The JSON-LD previously used `| length` on the rendered
+  // string, which reports characters, not words.
+  eleventyConfig.addNunjucksFilter("wordCount", (str) => {
+    if (!str) return 0;
+    const words = String(str).replace(/<[^>]*>/g, " ").trim().match(/\S+/g);
+    return words ? words.length : 0;
+  });
+
+  // Feed date formats.
+  eleventyConfig.addNunjucksFilter("rfc822", (date) => new Date(date).toUTCString());
+  eleventyConfig.addNunjucksFilter("rfc3339", (date) => new Date(date).toISOString());
+
   eleventyConfig.addNunjucksFilter("absoluteUrl", (url) => {
     if (!url) return '';
     if (/^https?:\/\//i.test(url)) return url;

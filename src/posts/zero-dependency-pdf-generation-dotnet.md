@@ -5,6 +5,7 @@ title: "Zero-Dependency PDF Generation in .NET: Building PDFs Without External L
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
+updated: 2026-09-21
 image: "https://picsum.photos/960/320?random=51"
 readingTime: "8 min read"
 excerpt: "Learn how to generate PDF files in .NET without relying on third-party libraries. Understand the PDF specification, build a lightweight PDF generator from scratch, or use TerraPDF — a real zero-dependency library that's production-ready."
@@ -203,14 +204,14 @@ While educational and lightweight, roll-your-own has hard limits:
 
 1. **Fonts**: Only basic 14 PDF fonts (Helvetica, Times, Courier, Symbol, ZapfDingbats) are natively supported. Custom fonts require encoding font programs into PFB/PFM formats—extremely complex.
 2. **Images**: You must manually convert PNG/JPEG to DCT/Flate streams with proper filters and decode parameters.
-3. **Unicode**: Requires CID fonts and CMaps; pages of mapping tables.
+3. **Unicode**: Requires CID fonts and CMaps; pages of mapping tables. Complex scripts are worse still — Devanagari alone needs matra reordering, conjunct ligatures, and reph positioning before a single glyph is correct.
 4. **Compression**: Implementing DEFLATE (Flate) compression by hand is non-trivial.
 5. **PDF/A**: XMP metadata, font embedding mandates, colour profiles—do not attempt without serious effort.
 6. **Complex graphics**: Bézier curves, transparency groups, shadings—mathematically heavy.
 
 ## Option 2: TerraPDF — Production-Ready Zero-Dependency
 
-**TerraPDF** is a real, open-source (MIT) library that is genuinely zero-dependency: no external runtime packages, no native binaries, just a single managed DLL. It ships with .NET 8+ targeted builds and works cross-platform.
+**TerraPDF** is a real, open-source (MIT) library that is genuinely zero-dependency: no external runtime packages, no native binaries, just a single managed DLL. It targets .NET 8, 9, and 10, and works cross-platform.
 
 #### Installation
 
@@ -354,6 +355,34 @@ File.WriteAllBytes("invoice.pdf", pdf);
 
 **Actual line count (excluding braces, usings, record definitions):** ~30 lines of generation logic inside the `Document.Create` callback.
 
+### What You Get Beyond the Basics
+
+The 30-line invoice above only uses the layout engine. The same zero-dependency package also covers the things that usually force you to add a second library:
+
+```csharp
+// Barcodes and QR codes — drawn as vectors, not rasterised images
+container.Barcode("SKU-00042-A", width: 260, height: 50, showCaption: true);
+container.QrCode("https://example.com/track/42", size: 90,
+    level: QrErrorCorrectionLevel.Q);
+
+// AES-256 encryption with permission flags
+container.Encrypt(new EncryptionOptions
+{
+    UserPassword = "open123",
+    Permissions  = PdfPermissions.Print | PdfPermissions.CopyText,
+});
+
+// A vector canvas when you need to draw something the layout engine has no opinion about
+container.Canvas(160, c =>
+{
+    c.FillPie(240, 20, 140, 140, -90, 151.2, Color.Blue.Medium);
+    c.Line(0, 10, 240, 10, Color.Grey.Darken1, 1, 1, [8, 4], 0);   // dashed
+    c.Text("Vertical axis", 10, 110, fontSize: 9, angle: -90);      // rotated
+});
+```
+
+All of it is still managed code with no native anything. That is the part that is genuinely hard to replicate in a weekend DIY generator.
+
 ### What Makes TerraPDF "Zero-Dependency"?
 
 TerraPDF's implementation uses only .NET BCL types:
@@ -375,9 +404,9 @@ This means:
 | Aspect | DIY (~150 LOC) | TerraPDF |
 |--------|----------------|----------|
 | Development time | 2-4 hours | 30 minutes |
-| Feature completeness | Minimal | Rich (tables, images, TOC) |
+| Feature completeness | Minimal | Rich (tables, images, TOC, barcodes, encryption, custom fonts) |
 | Maintenance burden | You own all bugs | Maintained upstream |
-| PDF spec compliance | Basic (1.4 subset) | 1.7 (good subset) |
+| PDF spec compliance | Basic (1.4 subset) | 1.7 (good subset), 2.0 when encrypted |
 | Multi-page support | Manual | Automatic |
 | Table support | Manual | Auto-layout with repeating headers |
 | Image support | Basic (manual) | Automatic sizing/positioning |
@@ -411,13 +440,16 @@ Use TerraPDF when:
 
 TerraPDF hits the sweet spot: MIT-licensed, zero external dependencies, modern fluent API, and sufficient features for 80% of PDF generation use cases.
 
+If you also need the same content as HTML or a Word document, the sibling suite [TerraFluent](https://terrafluent.dev/) applies the identical approach across four packages.
+
 ## When to Use a Different Library
 
 Stick with established alternatives when you need:
 - **PDF editing/modifying**: iText (commercial), PdfSharp (some manipulation)
 - **Digital signatures**: iText, Aspose.PDF (commercial)
 - **PDF/A/PDF/UA compliance**: iText, callas pdfToolbox (commercial)
-- **Ultra-complex layouts**: QuestPDF (more layout features), SelectPdf
+- **AcroForms / XFA form fields**: iText
+- **Ultra-complex layouts**: QuestPDF (more layout features, but a native SkiaSharp dependency), SelectPdf
 - **ASP.NET Core integration**: Rotativa (HTML→PDF), DinkToPdf (wkhtmltopdf wrapper)
 
 ## Complete Example: Zero-Dep Invoice (Both Approaches Side-by-Side)

@@ -1,0 +1,56 @@
+{#
+  Generated chart markup for the homepage. Static inline SVG - no JavaScript,
+  mirroring what TerraFluent.Chart.Reporting actually writes out.
+  Colours come from the --viz-* custom properties in style.css, so the whole
+  set re-steps for dark mode in one place.
+  Geometry is computed, not hand-tuned: regenerate rather than nudging numbers.
+#}
+<div class="viz-hero-card">
+  <div class="viz-hero-card__head">
+    <span class="viz-hero-card__dot" aria-hidden="true"></span>
+    <span class="viz-hero-card__title">Documents generated</span>
+    <span class="viz-hero-card__unit">thousands / month</span>
+    <span class="viz-hero-card__tag">SVG</span>
+  </div>
+  <svg class="viz-svg" viewBox="0 0 480 268" role="img" width="480" height="268"
+     aria-label="Grouped column chart, documents generated per month in thousands. PDF rises from 62 in January to 93 in June; HTML rises from 41 to 71.">
+    <line x1="46" y1="196" x2="462" y2="196" stroke="var(--viz-grid)" stroke-width="1" stroke-opacity="0"/>
+    <text x="36" y="200" class="viz-tick" text-anchor="end">0</text>
+    <line x1="46" y1="157" x2="462" y2="157" stroke="var(--viz-grid)" stroke-width="1"/>
+    <text x="36" y="161" class="viz-tick" text-anchor="end">25</text>
+    <line x1="46" y1="118" x2="462" y2="118" stroke="var(--viz-grid)" stroke-width="1"/>
+    <text x="36" y="122" class="viz-tick" text-anchor="end">50</text>
+    <line x1="46" y1="79" x2="462" y2="79" stroke="var(--viz-grid)" stroke-width="1"/>
+    <text x="36" y="83" class="viz-tick" text-anchor="end">75</text>
+    <line x1="46" y1="40" x2="462" y2="40" stroke="var(--viz-grid)" stroke-width="1"/>
+    <text x="36" y="44" class="viz-tick" text-anchor="end">100</text>
+    <line x1="46" y1="196" x2="462" y2="196" stroke="var(--viz-axis)" stroke-width="1.5"/>
+    <path d="M58.17,196V103.28Q58.17,99.28 62.17,99.28H75.17Q79.17,99.28 79.17,103.28V196Z" fill="var(--viz-s1)"><title>Jan — PDF: 62k</title></path>
+    <path d="M82.17,196V136.04Q82.17,132.04 86.17,132.04H99.17Q103.17,132.04 103.17,136.04V196Z" fill="var(--viz-s2)"><title>Jan — HTML: 41k</title></path>
+    <text x="80.67" y="214" class="viz-tick" text-anchor="middle">Jan</text>
+    <path d="M127.5,196V89.24Q127.5,85.24 131.5,85.24H144.5Q148.5,85.24 148.5,89.24V196Z" fill="var(--viz-s1)"><title>Feb — PDF: 71k</title></path>
+    <path d="M151.5,196V125.12Q151.5,121.12 155.5,121.12H168.5Q172.5,121.12 172.5,125.12V196Z" fill="var(--viz-s2)"><title>Feb — HTML: 48k</title></path>
+    <text x="150" y="214" class="viz-tick" text-anchor="middle">Feb</text>
+    <path d="M196.83,196V93.92Q196.83,89.92 200.83,89.92H213.83Q217.83,89.92 217.83,93.92V196Z" fill="var(--viz-s1)"><title>Mar — PDF: 68k</title></path>
+    <path d="M220.83,196V114.2Q220.83,110.2 224.83,110.2H237.83Q241.83,110.2 241.83,114.2V196Z" fill="var(--viz-s2)"><title>Mar — HTML: 55k</title></path>
+    <text x="219.33" y="214" class="viz-tick" text-anchor="middle">Mar</text>
+    <path d="M266.17,196V68.96Q266.17,64.96 270.17,64.96H283.17Q287.17,64.96 287.17,68.96V196Z" fill="var(--viz-s1)"><title>Apr — PDF: 84k</title></path>
+    <path d="M290.17,196V118.88Q290.17,114.88 294.17,114.88H307.17Q311.17,114.88 311.17,118.88V196Z" fill="var(--viz-s2)"><title>Apr — HTML: 52k</title></path>
+    <text x="288.67" y="214" class="viz-tick" text-anchor="middle">Apr</text>
+    <path d="M335.5,196V76.76Q335.5,72.76 339.5,72.76H352.5Q356.5,72.76 356.5,76.76V196Z" fill="var(--viz-s1)"><title>May — PDF: 79k</title></path>
+    <path d="M359.5,196V101.72Q359.5,97.72 363.5,97.72H376.5Q380.5,97.72 380.5,101.72V196Z" fill="var(--viz-s2)"><title>May — HTML: 63k</title></path>
+    <text x="358" y="214" class="viz-tick" text-anchor="middle">May</text>
+    <path d="M404.83,196V54.92Q404.83,50.92 408.83,50.92H421.83Q425.83,50.92 425.83,54.92V196Z" fill="var(--viz-s1)"><title>Jun — PDF: 93k</title></path>
+    <path d="M428.83,196V89.24Q428.83,85.24 432.83,85.24H445.83Q449.83,85.24 449.83,89.24V196Z" fill="var(--viz-s2)"><title>Jun — HTML: 71k</title></path>
+    <text x="427.33" y="214" class="viz-tick" text-anchor="middle">Jun</text>
+    <text x="415.33" y="43.92" class="viz-val" text-anchor="middle">93</text>
+    <text x="439.33" y="78.24" class="viz-val" text-anchor="middle">71</text>
+    <rect x="46" y="12" width="10" height="10" rx="2.5" fill="var(--viz-s1)"/>
+    <text x="62" y="21" class="viz-legend">PDF</text>
+    <rect x="104" y="12" width="10" height="10" rx="2.5" fill="var(--viz-s2)"/>
+    <text x="120" y="21" class="viz-legend">HTML</text>
+  </svg>
+  <p class="viz-hero-card__foot">
+    <code>TerraFluent.Chart.Reporting</code> &mdash; rendered server-side, no JavaScript
+  </p>
+</div>

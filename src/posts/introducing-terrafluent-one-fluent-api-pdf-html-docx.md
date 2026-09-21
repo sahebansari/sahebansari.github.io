@@ -5,24 +5,28 @@ title: "Introducing TerraFluent: One Fluent API for PDF, HTML & DOCX Reports in 
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-07-25
+updated: 2026-09-21
 image: "https://picsum.photos/960/320?random=88"
-readingTime: "10 min read"
-excerpt: "TerraFluent is my new family of zero-dependency .NET libraries that generate PDF, HTML, and DOCX reports from one consistent fluent API — barcodes, real Word charts, AES-256 encryption, and smart pagination included. MIT licensed, no watermarks, no page limits."
+readingTime: "12 min read"
+excerpt: "TerraFluent is my family of zero-dependency .NET libraries that generate PDF, HTML, and DOCX reports — plus 26 types of server-rendered SVG chart — from one consistent fluent API. Barcodes, real Word charts, AES-256 encryption, and smart pagination included. MIT licensed, no watermarks, no page limits."
 ---
 
 Every .NET team eventually hits the same wall: they need to generate documents. An invoice as a PDF. A dashboard export as HTML. A quarterly report as an editable Word file. And almost every time, that turns into three different libraries, three different mental models, a pile of native dependencies, and — more often than you'd like — a licensing invoice.
 
-I got tired of that wall. So I built **[TerraFluent](https://terrafluent.dev/)**: a small family of .NET reporting libraries that produce **PDF, HTML, and DOCX** from one consistent, fluent, code-first API. It's pure managed C#, MIT licensed, and there are no watermarks, no page limits, and no paid tiers hiding behind a "contact sales" button.
+I got tired of that wall. So I built **[TerraFluent](https://terrafluent.dev/)**: a small family of .NET reporting libraries that produce **PDF, HTML, DOCX, and SVG charts** from one consistent, fluent, code-first API. It's pure managed C#, MIT licensed, and there are no watermarks, no page limits, and no paid tiers hiding behind a "contact sales" button.
+
+> **Updated September 2026.** TerraFluent has grown a fourth package since this post first went up: `TerraFluent.Chart.Reporting`, which renders 26 chart types as self-contained SVG with no JavaScript and no browser. Current versions: Pdf 2.2.1, Html 1.2.0, Docx 1.4.0, Chart 2.0.0.
 
 This is the sibling project to [TerraPDF](https://terrapdf.com/), and everything I learned building that went straight into TerraFluent. Let me show you around.
 
 ## The idea: describe the document, not the plumbing
 
-TerraFluent ships as three focused NuGet packages, each tuned to its output format but sharing the same design philosophy:
+TerraFluent ships as four focused NuGet packages, each tuned to its output but sharing the same design philosophy:
 
 - **`TerraFluent.Pdf.Reporting`** — a pure managed C# PDF engine (PDF 1.7)
 - **`TerraFluent.Html.Reporting`** — paginated, print-ready, self-contained HTML
 - **`TerraFluent.Docx.Reporting`** — native Open XML Word documents
+- **`TerraFluent.Chart.Reporting`** — 26 chart types rendered as self-contained SVG
 
 You install only what you need:
 
@@ -30,9 +34,12 @@ You install only what you need:
 dotnet add package TerraFluent.Pdf.Reporting
 dotnet add package TerraFluent.Html.Reporting
 dotnet add package TerraFluent.Docx.Reporting
+dotnet add package TerraFluent.Chart.Reporting
 ```
 
-The core idea across all three is the same: you **declare** what the document should contain — pages, headers, columns, tables, charts — and TerraFluent handles measurement, layout, and pagination for you. No manual cursor tracking. No `y += 20`. No guessing where the page break lands.
+The packages are genuinely independent — they share no common runtime dependency, so taking one does not drag in the others.
+
+The core idea across all four is the same: you **declare** what the document should contain — pages, headers, columns, tables, charts — and TerraFluent handles measurement, layout, and pagination for you. No manual cursor tracking. No `y += 20`. No guessing where the page break lands.
 
 ## Your first PDF
 
@@ -291,6 +298,41 @@ DocxTemplate.Open("template.docx")
 
 You even get document protection ("Restrict Editing"), auto-numbered figure/table captions, floating images with text wrapping, and Code 128 barcodes rendered as vector shapes.
 
+## Charts, without a browser
+
+Charts are where most .NET reporting stacks quietly give up and shell out to a headless Chromium. `TerraFluent.Chart.Reporting` renders them server-side as plain SVG instead — no JavaScript runtime, no native binary, nothing to install in the container:
+
+```csharp
+using TerraFluent.Chart.Reporting.Builder;
+
+string svg = ChartBuilder.Create()
+    .Title("Monthly Website Visitors")
+    .Subtitle("Jan – Jun 2026")
+    .Size(700, 400)
+    .XAxis("Month", "Jan", "Feb", "Mar", "Apr", "May", "Jun")
+    .YAxis("Visitors", min: 0)
+    .Series(s => s
+        .AddLine("Visitors", new double[] { 12400, 14800, 16200, 18500, 21000, 19800 }))
+    .RenderToSvg();
+```
+
+There are **26 chart types**, grouped roughly as:
+
+| Group | Types |
+| --- | --- |
+| Standard | Line, Spline, Area, Column, Bar, Pie/Donut, Scatter, Bubble |
+| Financial | Waterfall, Candlestick, OHLC, ColumnRange, AreaRange, ErrorBar |
+| Flow & hierarchy | Sankey, Treemap, Funnel, Gantt, Stream, Parliament |
+| Statistical | BoxPlot, Radar, Heatmap, Dumbbell, DataRing |
+
+Three render modes cover the places a chart ends up:
+
+- **Static** — pure SVG, no animation, no script. This is what you embed in a PDF or an email.
+- **Animated** — SMIL animation and CSS hover effects, still with no JavaScript.
+- **Interactive** — adds embedded JavaScript for tooltips, legend toggling, and an export menu. Browser only.
+
+Besides `RenderToSvg()` there's `RenderToFile()` and `RenderToHtmlFile()`, which wraps the chart in a `<figure>` with an optional caption. Because the output is a self-contained SVG string, it drops into the other three packages: as vector graphics in a PDF, as an image in an HTML report, or embedded in a Word document.
+
 ## One matrix, wide reach
 
 TerraFluent runs where you run. Here's the framework support at a glance:
@@ -300,12 +342,13 @@ TerraFluent runs where you run. Here's the framework support at a glance:
 | `TerraFluent.Pdf.Reporting` | .NET 8, 9, 10 | Windows, Linux, macOS, containers, serverless |
 | `TerraFluent.Html.Reporting` | netstandard2.0, net10.0 | .NET Framework 4.6.1+, .NET Core 2.0+, modern .NET |
 | `TerraFluent.Docx.Reporting` | netstandard2.0, net10.0 | .NET Framework 4.6.1+, .NET Core 2.0+, modern .NET |
+| `TerraFluent.Chart.Reporting` | netstandard2.0, netstandard2.1, net6.0, net8.0, net10.0 | .NET Framework 4.6.1+, .NET Core 2.0+, modern .NET |
 
-That `netstandard2.0` target for HTML and DOCX matters: it means these libraries drop into a legacy .NET Framework 4.6.1 app just as happily as a brand-new .NET 10 minimal API or an AWS Lambda.
+That `netstandard2.0` target for HTML, DOCX, and Chart matters: it means these libraries drop into a legacy .NET Framework 4.6.1 app just as happily as a brand-new .NET 10 minimal API or an AWS Lambda.
 
 ## Why "zero dependency" is the whole point
 
-Every feature above — layout, tables, barcodes, QR codes, charts, encryption, Open XML packaging — is **pure managed code**. No native binaries. No headless browser to install. No system libraries to `apt-get` into your container image. No P/Invoke that works on your laptop and mysteriously segfaults in production.
+Every feature above — layout, tables, barcodes, QR codes, SVG charts, encryption, Open XML packaging — is **pure managed code**. No native binaries. No headless browser to install. No system libraries to `apt-get` into your container image. No P/Invoke that works on your laptop and mysteriously segfaults in production.
 
 That has real consequences:
 
@@ -318,7 +361,7 @@ When you build a document library on top of a browser or a native toolkit, all o
 
 ## From TerraPDF to TerraFluent
 
-If you've used [TerraPDF](https://terrapdf.com/), TerraFluent will feel familiar — it's the same values (fluent, dependable, dependency-free) taken to their logical conclusion: **one way of thinking about documents, three formats out the other end.** TerraPDF remains a fantastic, focused choice when PDF is all you need. TerraFluent is for when a single codebase has to speak PDF, HTML, *and* Word without three different libraries and three different headaches.
+If you've used [TerraPDF](https://terrapdf.com/), TerraFluent will feel familiar — it's the same values (fluent, dependable, dependency-free) taken to their logical conclusion: **one way of thinking about documents, four packages out the other end.** TerraPDF remains a fantastic, focused choice when PDF is all you need — and it has kept growing in its own right, with a vector canvas and font subsetting landing in 2.1 and 2.2. TerraFluent is for when a single codebase has to speak PDF, HTML, *and* Word — and draw the charts — without four different libraries and four different headaches.
 
 ## Try it
 
@@ -328,6 +371,8 @@ TerraFluent is MIT licensed and free for personal, commercial, and open-source u
 - 📄 **PDF reporting:** [terrafluent.dev/pdf](https://terrafluent.dev/pdf) · [`TerraFluent.Pdf.Reporting`](https://www.nuget.org/packages/TerraFluent.Pdf.Reporting)
 - 🌍 **HTML reporting:** [terrafluent.dev/html](https://terrafluent.dev/html) · [`TerraFluent.Html.Reporting`](https://www.nuget.org/packages/TerraFluent.Html.Reporting)
 - 📝 **DOCX reporting:** [terrafluent.dev/docx](https://terrafluent.dev/docx) · [`TerraFluent.Docx.Reporting`](https://www.nuget.org/packages/TerraFluent.Docx.Reporting)
+- 📊 **Charts:** [terrafluent.dev/chart](https://terrafluent.dev/chart) · [`TerraFluent.Chart.Reporting`](https://www.nuget.org/packages/TerraFluent.Chart.Reporting)
+- 📜 **Release notes:** [terrafluent.dev/releases](https://terrafluent.dev/releases/)
 
 Install a package, generate your first report, and let me know what you build. If you hit a rough edge or have a feature in mind, I'd genuinely love to hear it — this project gets better with real-world reports throwing real-world edge cases at it.
 

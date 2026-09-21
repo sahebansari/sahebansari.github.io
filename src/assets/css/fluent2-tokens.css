@@ -487,6 +487,19 @@ img {
     background-color: rgba(15, 15, 15, 0.85);
 }
 
+/* Once scrolling starts, drop the backdrop-filter: re-blurring the content
+   behind a sticky bar every frame is this site's main source of scroll jank.
+   The near-opaque background stands in for it (toggled by theme.js). */
+.navbar.is-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(255, 255, 255, 0.97);
+}
+
+[data-theme="dark"] .navbar.is-scrolled {
+    background-color: rgba(15, 15, 15, 0.97);
+}
+
 .navbar-container {
     display: flex;
     align-items: center;

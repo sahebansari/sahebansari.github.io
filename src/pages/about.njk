@@ -25,7 +25,7 @@ permalink: /about/
                     experiences, and practical engineering choices. I am also the author of
                     <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer">TerraPDF</a>
                     and <a href="https://terrafluent.dev/" target="_blank" rel="noopener noreferrer">TerraFluent</a>,
-                    zero-dependency C# libraries for generating professional PDF, HTML, and DOCX documents.
+                    zero-dependency C# libraries for generating professional PDF, HTML, and DOCX documents and SVG charts.
                 </p>
                 <div class="about-actions">
                     <a href="/blog/" class="btn btn--primary btn--lg">Read the blog</a>
@@ -64,12 +64,13 @@ permalink: /about/
                 <h2>TerraPDF</h2>
                 <p>
                     I created TerraPDF to make professional PDF generation in .NET feel direct and dependable.
-                    Now at v2.0, it generates invoices, reports, contracts, and certificates from a fluent,
+                    Now at v2.2, it generates invoices, reports, contracts, and certificates from a fluent,
                     code-first API — with tables, images, an automatic table of contents, headers and footers
                     with page numbering, hyperlinks and bookmarks, Code128 barcodes and QR codes, AES-256
-                    encryption, and custom TrueType font embedding with full Unicode support (including
-                    Devanagari text shaping). It runs on .NET 8, 9, and 10 with zero dependencies and no
-                    native binaries.
+                    encryption, a vector canvas that draws positioned images, dashed strokes, pie sectors and
+                    rotated text, and custom TrueType font embedding with automatic subsetting and full
+                    Unicode support (including Devanagari text shaping). It runs on .NET 8, 9, and 10 with
+                    zero dependencies and no native binaries.
                 </p>
                 <p>
                     You can explore the library at
@@ -83,11 +84,13 @@ permalink: /about/
                 <h2>TerraFluent</h2>
                 <p>
                     TerraFluent grew out of TerraPDF: a family of zero-dependency .NET reporting libraries
-                    that produce professional documents in three formats from a single, unified fluent API.
-                    It ships as three NuGet packages —
+                    that produce professional documents — and server-rendered charts — from a single, unified
+                    fluent API. It ships as four NuGet packages —
                     <strong>TerraFluent.Pdf.Reporting</strong> (a pure managed C# PDF engine),
-                    <strong>TerraFluent.Html.Reporting</strong> (paginated, print-ready HTML), and
-                    <strong>TerraFluent.Docx.Reporting</strong> (native Open XML Word documents).
+                    <strong>TerraFluent.Html.Reporting</strong> (paginated, print-ready HTML),
+                    <strong>TerraFluent.Docx.Reporting</strong> (native Open XML Word documents), and
+                    <strong>TerraFluent.Chart.Reporting</strong> (26 chart types rendered as self-contained
+                    SVG, with no JavaScript required).
                 </p>
                 <p>
                     Across the suite you get advanced table layouts with merged cells and repeating headers,
