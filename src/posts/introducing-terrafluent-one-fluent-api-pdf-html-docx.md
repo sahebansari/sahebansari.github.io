@@ -5,7 +5,7 @@ title: "Introducing TerraFluent: One Fluent API for PDF, HTML & DOCX Reports in 
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-07-25
-updated: 2026-09-21
+updated: 2026-12-18
 image: "https://picsum.photos/960/320?random=88"
 readingTime: "12 min read"
 excerpt: "TerraFluent is my family of zero-dependency .NET libraries that generate PDF, HTML, and DOCX reports — plus 26 types of server-rendered SVG chart — from one consistent fluent API. Barcodes, real Word charts, AES-256 encryption, and smart pagination included. MIT licensed, no watermarks, no page limits."
@@ -15,7 +15,7 @@ Every .NET team eventually hits the same wall: they need to generate documents. 
 
 I got tired of that wall. So I built **[TerraFluent](https://terrafluent.dev/)**: a small family of .NET reporting libraries that produce **PDF, HTML, DOCX, and SVG charts** from one consistent, fluent, code-first API. It's pure managed C#, MIT licensed, and there are no watermarks, no page limits, and no paid tiers hiding behind a "contact sales" button.
 
-> **Updated September 2026.** TerraFluent has grown a fourth package since this post first went up: `TerraFluent.Chart.Reporting`, which renders 26 chart types as self-contained SVG with no JavaScript and no browser. Current versions: Pdf 2.2.1, Html 1.2.0, Docx 1.4.0, Chart 2.0.0.
+> **Updated September 2026.** TerraFluent has grown a fourth package since this post first went up: `TerraFluent.Chart.Reporting`, which renders 26 chart types as self-contained SVG with no JavaScript and no browser. Current versions: Pdf 2.2.1, Html 1.2.0, Docx 1.4.0, Chart 2.1.0.
 
 This is the sibling project to [TerraPDF](https://terrapdf.com/), and everything I learned building that went straight into TerraFluent. Let me show you around.
 

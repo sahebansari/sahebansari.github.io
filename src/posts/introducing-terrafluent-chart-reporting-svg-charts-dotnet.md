@@ -5,6 +5,7 @@ title: "Introducing TerraFluent.Chart.Reporting: 26 Chart Types in .NET, No Brow
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-09-21
+updated: 2026-12-18
 image: "https://picsum.photos/960/320?random=104"
 readingTime: "14 min read"
 excerpt: "A new MIT-licensed .NET charting library that renders 26 chart types as self-contained SVG — server-side, with zero dependencies and no headless browser. Here's what it does, and an honest comparison with ScottPlot, OxyPlot, LiveCharts2 and the commercial suites."
@@ -113,12 +114,12 @@ Here's where I'll be straight with you, because a comparison table that says "ev
 
 **.NET already has genuinely excellent charting libraries.** ScottPlot and LiveCharts2 in particular are superb at things this library deliberately doesn't attempt. The honest question isn't "which is best" — it's "which problem are you solving."
 
-Facts below verified against NuGet in September 2026:
+Facts below verified against NuGet in September 2026; the TerraFluent.Chart version was re-checked in December 2026:
 
 | | TerraFluent.Chart | ScottPlot | OxyPlot.Core | LiveCharts2 |
 | --- | --- | --- | --- | --- |
 | **Licence** | MIT | MIT | MIT | MIT |
-| **Latest** | 2.0.0 | 5.1.59 | 2.2.0 (Sep 2024) | 2.0.5 |
+| **Latest** | 2.1.0 | 5.1.59 | 2.2.0 (Sep 2024) | 2.0.5 |
 | **Runtime dependencies** | **None** | SkiaSharp, SkiaSharp.HarfBuzz, HarfBuzzSharp + Linux native assets | **None** | LiveChartsCore, SkiaSharp, SkiaSharp.HarfBuzz |
 | **Native binaries** | No | Yes (libSkiaSharp) | No | Yes (libSkiaSharp) |
 | **Primary output** | SVG (vector, text) | Raster bitmap; SVG via `SaveSvg` | SVG, PDF | Raster via Skia |
