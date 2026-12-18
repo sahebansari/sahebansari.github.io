@@ -291,9 +291,13 @@ body {
     transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
+/* The gray scale is inverted for dark mode, so the darkest surface token is
+   --color-gray-50 here (--color-gray-950 resolves to #fafafa in dark mode).
+   The theme attribute lives on <html>, so this rule now matches the body —
+   it has to point at the dark end of the scale. */
 [data-theme="dark"] body {
     color: var(--color-text-primary);
-    background-color: var(--color-gray-950);
+    background-color: var(--color-gray-50);
 }
 
 /* Typography Scale */
