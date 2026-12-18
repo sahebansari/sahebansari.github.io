@@ -52,9 +52,40 @@
                 menuButton.focus();
             }
         });
+        window.addEventListener('resize', function () {
+            if (window.matchMedia('(min-width: 56rem)').matches &&
+                nav.classList.contains('nav-open')) {
+                setOpen(false);
+            }
+        });
     }
 
     // ── Copy buttons: <button data-copy="text"> ──
+    var copyText = function (text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+        }
+
+        return new Promise(function (resolve, reject) {
+            var textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            var copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (e) {
+                copied = false;
+            }
+            document.body.removeChild(textarea);
+            if (copied) resolve();
+            else reject(new Error('Clipboard copy is unavailable'));
+        });
+    };
+
     document.querySelectorAll('[data-copy]').forEach(function (button) {
         button.addEventListener('click', function () {
             var text = button.getAttribute('data-copy');
@@ -62,9 +93,12 @@
                 button.classList.add('is-copied');
                 setTimeout(function () { button.classList.remove('is-copied'); }, 1600);
             };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(done).catch(function () {});
-            }
+            copyText(text).then(done).catch(function () {
+                button.setAttribute('aria-label', 'Unable to copy link');
+                setTimeout(function () {
+                    button.setAttribute('aria-label', 'Copy link to this article');
+                }, 1600);
+            });
         });
     });
 
@@ -97,15 +131,19 @@
         var label = button.querySelector('span');
         button.setAttribute('aria-label', 'Copy ' + (lang ? lang + ' ' : '') + 'code');
         button.addEventListener('click', function () {
-            if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-            navigator.clipboard.writeText(code.innerText).then(function () {
+            copyText(code.innerText).then(function () {
                 button.classList.add('is-copied');
                 label.textContent = 'Copied';
                 setTimeout(function () {
                     button.classList.remove('is-copied');
                     label.textContent = 'Copy';
                 }, 1600);
-            }).catch(function () {});
+            }).catch(function () {
+                label.textContent = 'Copy failed';
+                setTimeout(function () {
+                    label.textContent = 'Copy';
+                }, 1600);
+            });
         });
     });
 

@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (!field.value.trim()) {
                 error = 'This field is required.';
-            } else if (field.type === 'email' && !field.value.includes('@')) {
+            } else if (field.type === 'email' && !isValidEmail(field.value)) {
                 error = 'Please enter a valid email address.';
             } else if (field.id === 'name' && field.value.length < 2) {
                 error = 'Name must be at least 2 characters.';
@@ -200,6 +200,18 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         return isValid;
+    }
+
+    function isValidEmail(value) {
+        if (value.length > 254) return false;
+        const parts = value.split('@');
+        if (parts.length !== 2) return false;
+        const local = parts[0];
+        const domain = parts[1];
+        if (!local || local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+        if (!domain || domain.length > 253 || domain.includes('..')) return false;
+        return /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(local) &&
+            /^(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,63}$/i.test(domain);
     }
 
     function showStatus(type, message) {
