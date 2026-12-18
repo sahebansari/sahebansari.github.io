@@ -16,6 +16,25 @@
     {% set pageTitle = title if pageType == 'home' else title + ' - ' + siteName %}
     {% set schemaType = 'BlogPosting' if pageType == 'post' or layout == 'post' else 'WebPage' %}
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Theme bootstrap: set the theme before the first paint. theme.js (loaded
+         at the end of <body>) reads the same preference and wires up the
+         toggle; doing it here as well avoids a white flash for dark-mode
+         visitors. -->
+    <script>
+    (function () {
+        try {
+            var stored = localStorage.getItem('theme');
+            var theme = (stored === 'dark' || stored === 'light')
+                ? stored
+                : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    })();
+    </script>
     <!-- Favicon -->
     <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon" sizes="any">
     <link rel="apple-touch-icon" href="/assets/images/icon-192.png">
@@ -253,7 +272,7 @@
     {% endif %}
     </head>
 
-    <body class="fluent-body" data-theme="light" style="margin: 0; padding: 0;">
+    <body class="fluent-body" style="margin: 0; padding: 0;">
     <!-- Skip Link for Accessibility -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Navigation -->
