@@ -2,12 +2,13 @@
 layout: post
 category: .NET
 title: "Introducing TerraFluent.Chart.Reporting: 26 Chart Types in .NET, No Browser Required"
+seoTitle: "TerraFluent Chart Reporting for .NET"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-09-21
 updated: 2026-12-18
 readingTime: "14 min read"
-excerpt: "A new MIT-licensed .NET charting library that renders 26 chart types as self-contained SVG — server-side, with zero dependencies and no headless browser. Here's what it does, and an honest comparison with ScottPlot, OxyPlot, LiveCharts2 and the commercial suites."
+excerpt: "Render 26 chart types as server-side SVG in .NET with TerraFluent.Chart.Reporting, then compare its features with popular charting libraries."
 ---
 
 There's a moment in almost every .NET reporting project where someone says "and we need a chart in the PDF," and the room goes quiet.

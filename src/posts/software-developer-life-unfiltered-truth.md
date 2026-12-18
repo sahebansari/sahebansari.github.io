@@ -2,11 +2,12 @@
 layout: post
 category: Career
 title: "The Unfiltered Truth: A Glimpse Into the Life of a Software Developer"
+seoTitle: "The Reality of Software Developer Life"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-01
 readingTime: "8 min read"
-excerpt: "Explore the real challenges software developers face including long hours, burnout, mental health struggles, and discover strategies for maintaining work-life balance."
+excerpt: "A candid look at pressure, isolation, burnout, and work-life balance in software development, based on the realities of the job."
 ---
 
 Being a software developer is often seen as a rewarding career with high demand and competitive salaries. However, many developers face challenges that affect both their personal and professional lives. Long hours, high-pressure deadlines, isolation, and mental health struggles paint a different picture of this profession. This blog aims to share personal experiences and shed light on these often-overlooked aspects.

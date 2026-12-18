@@ -2,12 +2,13 @@
 layout: post
 category: Programming
 title: "Securing PDF Documents: AES-256 Encryption with TerraPDF vs Other Libraries"
+seoTitle: "AES-256 PDF Encryption with TerraPDF"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-23
 updated: 2026-09-21
 readingTime: "9 min read"
-excerpt: "Build enterprise-grade encrypted PDFs with AES-256 protection by default, password controls, and fine-grained permissions in just 5 lines of code. See why TerraPDF beats iText, PdfSharp, and QuestPDF for secure document generation."
+excerpt: "Protect generated PDFs with AES-256 encryption, password controls, and permissions. See how TerraPDF compares with other .NET libraries."
 ---
 
 If you're generating confidential reports, financial statements, or sensitive invoices in .NET, you need encryption. PDFs with passwords. Restricted permissions. Copy-paste protection.

@@ -2,11 +2,12 @@
 layout: post
 category: ASP.NET
 title: OpenAPI Support in ASP.NET Core 9 and Using Swagger UI for API Documentation
+seoTitle: "OpenAPI and Swagger in ASP.NET Core 9"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-21
 readingTime: "8 min read"
-excerpt: "Learn how to leverage OpenAPI in ASP.NET Core 9 and use Swagger UI to create comprehensive and interactive API documentation for your web applications."
+excerpt: "Configure OpenAPI in ASP.NET Core 9 and use Swagger UI to explore and document your web API endpoints."
 ---
 
 ## Introduction

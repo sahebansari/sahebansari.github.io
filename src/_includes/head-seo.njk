@@ -13,7 +13,13 @@
         {% set socialImage = '/assets/images/og/default.png' %}
     {% endif %}
     {% set socialImageUrl = socialImage | absoluteUrl %}
-    {% set pageTitle = title if pageType == 'home' else title + ' - ' + siteName %}
+    {% if pageType == 'home' %}
+        {% set pageTitle = title %}
+    {% elif seoTitle %}
+        {% set pageTitle = seoTitle + ' - ' + siteName %}
+    {% else %}
+        {% set pageTitle = title + ' - ' + siteName %}
+    {% endif %}
     {% set schemaType = 'BlogPosting' if pageType == 'post' or layout == 'post' else 'WebPage' %}
     <meta charset="UTF-8">
     <meta name="color-scheme" content="light dark">
@@ -50,9 +56,7 @@
     <meta name="description" content="{{ metaDescription }}">
     <meta name="author" content="{{ author or siteName }}">
     <meta name="keywords" content="{{ category or 'TerraPDF,TerraFluent,C# PDF generation,.NET PDF library,DOCX generation,HTML reports,report generation,software engineering,web development,ASP.NET Core,architecture' }}">
-    <meta name="robots" content="{{ 'noindex, follow' if pageType == '404' else 'index, follow' }}">
-    <meta name="googlebot" content="index, follow">
-    <meta name="bingbot" content="index, follow">
+    <meta name="robots" content="{{ 'noindex, follow' if pageType == '404' or noindex == 'true' else 'index, follow' }}">
     <meta name="language" content="English">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
@@ -161,7 +165,7 @@
                 "name": "TerraFluent",
                 "url": "https://terrafluent.dev",
                 "programmingLanguage": "C#",
-                "description": "A family of four zero-dependency .NET reporting libraries for generating PDF, HTML, and DOCX documents and 26 types of server-rendered SVG charts from a single fluent API."
+                "description": "A family of five zero-dependency .NET reporting libraries for generating PDF, HTML, DOCX, server-rendered SVG charts, and barcodes from a single fluent API."
             }
         ]
     }
@@ -200,7 +204,7 @@
                     "@id": "{{ siteUrl }}{{ page.url }}"
                 },
                 "keywords": "{{ category or 'software engineering,web development' }}",
-                "wordCount": "{{ articleWordCount or (content | wordCount) }}",
+                "wordCount": {{ articleWordCount or (content | wordCount) }},
                 "inLanguage": "en-US"
             },
             {

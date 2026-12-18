@@ -2,11 +2,12 @@
 layout: post
 category: ASP.NET
 title: Implementing Key-Based and Basic Authentication in the same ASP.NET Core 9 Project
+seoTitle: "API Key and Basic Auth in ASP.NET Core 9"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-07
 readingTime: "10 min read"
-excerpt: "Learn how to implement both key-based and basic authentication in ASP.NET Core 9 to create versatile and secure API endpoints for different authentication scenarios."
+excerpt: "Implement API key and Basic authentication in one ASP.NET Core 9 app, with separate endpoint policies and sample code."
 ---
 
 ## Introduction

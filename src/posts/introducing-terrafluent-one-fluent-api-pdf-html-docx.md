@@ -2,30 +2,32 @@
 layout: post
 category: .NET
 title: "Introducing TerraFluent: One Fluent API for PDF, HTML & DOCX Reports in .NET"
+seoTitle: "TerraFluent: One API for .NET Reports"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-07-25
-updated: 2026-12-18
+updated: 2026-12-19
 readingTime: "12 min read"
-excerpt: "TerraFluent is my family of zero-dependency .NET libraries that generate PDF, HTML, and DOCX reports — plus 26 types of server-rendered SVG chart — from one consistent fluent API. Barcodes, real Word charts, AES-256 encryption, and smart pagination included. MIT licensed, no watermarks, no page limits."
+excerpt: "Explore five .NET packages for generating PDF, HTML, DOCX, SVG charts, and barcodes with one fluent API."
 ---
 
 Every .NET team eventually hits the same wall: they need to generate documents. An invoice as a PDF. A dashboard export as HTML. A quarterly report as an editable Word file. And almost every time, that turns into three different libraries, three different mental models, a pile of native dependencies, and — more often than you'd like — a licensing invoice.
 
-I got tired of that wall. So I built **[TerraFluent](https://terrafluent.dev/)**: a small family of .NET reporting libraries that produce **PDF, HTML, DOCX, and SVG charts** from one consistent, fluent, code-first API. It's pure managed C#, MIT licensed, and there are no watermarks, no page limits, and no paid tiers hiding behind a "contact sales" button.
+I got tired of that wall. So I built **[TerraFluent](https://terrafluent.dev/)**: a family of .NET libraries for **PDF, HTML, DOCX, SVG charts, and barcodes** with a consistent, fluent API. It's pure managed C#, MIT licensed, and there are no watermarks, no page limits, and no paid tiers hiding behind a "contact sales" button.
 
-> **Updated September 2026.** TerraFluent has grown a fourth package since this post first went up: `TerraFluent.Chart.Reporting`, which renders 26 chart types as self-contained SVG with no JavaScript and no browser. Current versions: Pdf 2.2.1, Html 1.2.0, Docx 1.4.0, Chart 2.1.0.
+> **Updated December 2026.** TerraFluent has grown to five packages: `TerraFluent.Pdf.Reporting`, `TerraFluent.Html.Reporting`, `TerraFluent.Docx.Reporting`, `TerraFluent.Chart.Reporting`, and `TerraFluent.Barcode`. The chart package renders 26 chart types as self-contained SVG with no JavaScript or browser. Check the [release notes](https://terrafluent.dev/releases/) for current versions.
 
 This is the sibling project to [TerraPDF](https://terrapdf.com/), and everything I learned building that went straight into TerraFluent. Let me show you around.
 
 ## The idea: describe the document, not the plumbing
 
-TerraFluent ships as four focused NuGet packages, each tuned to its output but sharing the same design philosophy:
+TerraFluent ships as five focused NuGet packages, each tuned to its output but sharing the same design philosophy:
 
 - **`TerraFluent.Pdf.Reporting`** — a pure managed C# PDF engine (PDF 1.7)
 - **`TerraFluent.Html.Reporting`** — paginated, print-ready, self-contained HTML
 - **`TerraFluent.Docx.Reporting`** — native Open XML Word documents
 - **`TerraFluent.Chart.Reporting`** — 26 chart types rendered as self-contained SVG
+- **`TerraFluent.Barcode`** — linear, 2D, and postal barcodes as PNG, JPEG, or SVG
 
 You install only what you need:
 
@@ -34,11 +36,12 @@ dotnet add package TerraFluent.Pdf.Reporting
 dotnet add package TerraFluent.Html.Reporting
 dotnet add package TerraFluent.Docx.Reporting
 dotnet add package TerraFluent.Chart.Reporting
+dotnet add package TerraFluent.Barcode
 ```
 
-The packages are genuinely independent — they share no common runtime dependency, so taking one does not drag in the others.
+The packages are independently installable, so you can choose the capabilities your project needs.
 
-The core idea across all four is the same: you **declare** what the document should contain — pages, headers, columns, tables, charts — and TerraFluent handles measurement, layout, and pagination for you. No manual cursor tracking. No `y += 20`. No guessing where the page break lands.
+The core idea across all five is the same: you **declare** what the document should contain — pages, headers, columns, tables, charts, and barcodes — and TerraFluent handles measurement, layout, and pagination for you. No manual cursor tracking. No `y += 20`. No guessing where the page break lands.
 
 ## Your first PDF
 
@@ -342,6 +345,7 @@ TerraFluent runs where you run. Here's the framework support at a glance:
 | `TerraFluent.Html.Reporting` | netstandard2.0, net10.0 | .NET Framework 4.6.1+, .NET Core 2.0+, modern .NET |
 | `TerraFluent.Docx.Reporting` | netstandard2.0, net10.0 | .NET Framework 4.6.1+, .NET Core 2.0+, modern .NET |
 | `TerraFluent.Chart.Reporting` | netstandard2.0, netstandard2.1, net6.0, net8.0, net10.0 | .NET Framework 4.6.1+, .NET Core 2.0+, modern .NET |
+| `TerraFluent.Barcode` | netstandard2.0+ | .NET Framework 4.6.1+, .NET Core 2.0+, modern .NET |
 
 That `netstandard2.0` target for HTML, DOCX, and Chart matters: it means these libraries drop into a legacy .NET Framework 4.6.1 app just as happily as a brand-new .NET 10 minimal API or an AWS Lambda.
 
@@ -360,7 +364,7 @@ When you build a document library on top of a browser or a native toolkit, all o
 
 ## From TerraPDF to TerraFluent
 
-If you've used [TerraPDF](https://terrapdf.com/), TerraFluent will feel familiar — it's the same values (fluent, dependable, dependency-free) taken to their logical conclusion: **one way of thinking about documents, four packages out the other end.** TerraPDF remains a fantastic, focused choice when PDF is all you need — and it has kept growing in its own right, with a vector canvas and font subsetting landing in 2.1 and 2.2. TerraFluent is for when a single codebase has to speak PDF, HTML, *and* Word — and draw the charts — without four different libraries and four different headaches.
+If you've used [TerraPDF](https://terrapdf.com/), TerraFluent will feel familiar — it's the same values (fluent, dependable, dependency-free) applied across five focused packages. TerraPDF remains a focused choice when PDF is all you need. TerraFluent is for a codebase that needs to create PDF, HTML, Word documents, charts, or barcodes through a consistent API.
 
 ## Try it
 

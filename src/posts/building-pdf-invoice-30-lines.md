@@ -2,12 +2,13 @@
 layout: post
 category: Programming
 title: "Building a PDF Invoice in 30 Lines of C# Code with TerraPDF"
+seoTitle: "Build a PDF Invoice in 30 C# Lines"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
 updated: 2026-09-21
 readingTime: "6 min read"
-excerpt: "Generate professional PDF invoices with just 30 lines of actual generation code using TerraPDF's fluent API. Complete working example with tables, headers, footers, totals, and multi-page support — all in a clean, declarative style."
+excerpt: "Create a multi-page PDF invoice in C# with TerraPDF, including line items, totals, headers, and footers in a concise working example."
 ---
 
 Invoices are the most common PDF use case. With traditional libraries (PdfSharp, iText), you're managing coordinates, page breaks, and table layouts manually — hundreds of lines of boilerplate.

@@ -162,6 +162,7 @@ module.exports = function(eleventyConfig) {
       .getAll()
       .filter((item) => {
         if (!item.url) return false;
+        if (String(item.data.noindex).toLowerCase() === "true") return false;
         const url = item.url;
         // Exclude XML, TXT feeds, asset paths, special files
         if (url.endsWith(".xml") || url.endsWith(".txt")) return false;

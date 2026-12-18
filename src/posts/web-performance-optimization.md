@@ -2,11 +2,12 @@
 layout: post
 category: Performance
 title: Website performance is crucial for user experience and SEO
+seoTitle: "Website Performance: Practical Improvements"
 author: Saheb Ansari
 authorRole: Technical Architect
 date: 2026-04-14
 readingTime: 6 min read
-excerpt: "Website performance is crucial for user experience and SEO. Slow websites lose visitors and rank lower in search results. Learn practical techniques to optimize your site."
+excerpt: "Improve page speed with practical techniques for images, caching, scripts, and other common website performance bottlenecks."
 ---
 
 Website performance is crucial for user experience and SEO. Slow websites lose visitors and rank lower in search results. In this guide, I'll share practical techniques to optimize your website for speed and performance.

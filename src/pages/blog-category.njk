@@ -10,6 +10,7 @@ permalink: "/blog/category/{{ group.slug }}/"
 eleventyComputed:
   title: "{{ group.name }} Articles"
   description: "{{ group.count }} article{{ 's' if group.count != 1 else '' }} filed under {{ group.name }} on Saheb Ansari's blog."
+  noindex: "{{ 'true' if group.count < 2 else 'false' }}"
 ---
 <header class="page-head">
     {% include "page-head-bg.njk" %}
