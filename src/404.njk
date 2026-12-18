@@ -1,0 +1,51 @@
+---
+layout: base
+title: "Page Not Found"
+pageType: 404
+description: "This page doesn't exist or has been moved. Head back home or browse the latest articles on Saheb Ansari's blog."
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+
+<header class="page-hero">
+    <div class="page-hero__bg" aria-hidden="true">
+        <span class="page-hero__aurora page-hero__aurora--1"></span>
+        <span class="page-hero__aurora page-hero__aurora--2"></span>
+        <span class="page-hero__grid"></span>
+    </div>
+    <div class="container page-hero__center">
+        <span class="home-eyebrow">404 — Page not found</span>
+        <h1 class="page-hero__title">This page took a <span class="home-hero__title-accent">wrong turn.</span></h1>
+        <p class="page-hero__lead">
+            The page you're looking for doesn't exist, has been moved, or the URL has a typo.
+            Let's get you back on track.
+        </p>
+        <div class="home-hero__actions justify-center">
+            <a href="/" class="btn btn--primary btn--lg">Back to home</a>
+            <a href="/blog/" class="btn btn--secondary btn--lg">Browse all posts</a>
+            <a href="/contact/" class="btn btn--ghost btn--lg">Report a broken link</a>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <div class="home-section-head">
+            <div>
+                <span class="home-eyebrow">While you're here</span>
+                <h2 class="home-section-title">Latest Writing</h2>
+            </div>
+            <a href="/blog/" class="home-section-link">
+                View all posts
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+        <div class="posts-grid">
+            {%- for post in collections.posts.slice(0, 3) -%}
+            {% set postCardClass = "post-card fade-in" %}
+            {% set delayClass = " delay-" + (loop.index0 * 100)|string %}
+            {% include "post-card.njk" %}
+            {%- endfor -%}
+        </div>
+    </div>
+</section>
