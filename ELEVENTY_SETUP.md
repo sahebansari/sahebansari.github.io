@@ -32,7 +32,8 @@ Output goes to the `_site` folder.
 sahebansari.com/
 ├── src/                          # Source directory
 │   ├── _data/
-│   │   └── site.json             # Site data (Google Analytics ID)
+│   │   ├── site.json             # Site data (Google Analytics ID)
+│   │   └── topics.json           # Curated topics -> post file slugs
 │   ├── _includes/
 │   │   ├── layouts/              # Reusable layouts (master pages)
 │   │   │   ├── base.njk          # Base layout: head/SEO/nav/footer
@@ -44,14 +45,16 @@ sahebansari.com/
 │   │   │   └── style.css           # Page-specific layouts
 │   │   ├── js/
 │   │   │   └── theme.js          # Theme toggle + navbar scroll state
-│   │   └── images/               # Logo, favicon (OG cards generated at build)
+│   │   └── images/               # Logo, favicon (generated images are built into _site)
 │   ├── posts/                    # Blog posts (Markdown, newest first)
 │   ├── pages/                    # Standalone pages
 │   │   ├── about.njk
 │   │   ├── blog.njk
 │   │   ├── contact.njk
 │   │   ├── privacy.njk
-│   │   └── copyright.njk
+│   │   ├── copyright.njk
+│   │   ├── blog-category.njk     # /blog/category/<slug>/ (paginated)
+│   │   └── blog-topic.njk        # /blog/topic/<slug>/ (paginated)
 │   ├── index.njk                 # Homepage
 │   ├── sitemap.njk               # Generates /sitemap.xml
 │   ├── robots.njk                # Generates /robots.txt
@@ -63,7 +66,9 @@ sahebansari.com/
 │   └── CNAME                     # Custom domain for GitHub Pages
 ├── scripts/                      # Build-time image generators + bundled fonts
 │   ├── generate-og.js            # 1200x630 OG card per post
+│   ├── generate-featured.js      # 1600x900 cover per post
 │   ├── generate-banner.js        # Homepage TerraFluent banner
+│   ├── generate-icons.js         # Windows tiles + PWA icons from logo.svg
 │   └── fonts/                    # Inter (OFL) for generated images
 ├── _site/                        # Generated site (output folder, gitignored)
 ├── .eleventy.js                  # Eleventy configuration, filters, collections
@@ -107,7 +112,6 @@ title: "My Blog Post"
 category: "Web Development"
 author: "Your Name"
 date: 2026-04-20
-image: "https://example.com/image.jpg"
 readingTime: "5 min read"
 ---
 
@@ -147,7 +151,6 @@ pageType: about
    category: "Web Development"
    author: "Your Name"
    date: 2026-04-20
-   image: "https://example.com/image.jpg"
    readingTime: "5 min read"
    ---
    ```
@@ -210,7 +213,8 @@ title: "Post Title"       # (Required) Post title
 category: "Category"      # (Optional) Category tag
 author: "Author Name"     # (Optional) Author name
 date: 2026-04-20         # (Required) Post date (affects sorting)
-image: "url"             # (Optional) Featured image URL
+image: "url"             # (Optional) Override the generated featured cover
+ogImage: "url"           # (Optional) Override the generated social card
 readingTime: "5 min"     # (Optional) Estimated reading time
 excerpt: "Summary"       # (Optional) Summary for listing
 authorRole: "Role"       # (Optional) Author role shown under the name
@@ -265,6 +269,31 @@ The `posts` collection automatically includes all `.md` files in `src/posts/`:
 ```
 
 Posts are sorted by date (newest first).
+
+### Category and Topic Collections
+
+- `postsByCategory` groups posts by `category` (default "Article") with a
+  URL-safe slug (`.NET` -> `net`). `src/pages/blog-category.njk` paginates it
+  into `/blog/category/<slug>/`.
+- `postsByTopic` comes from `src/_data/topics.json`, where each topic lists
+  post file slugs. `src/pages/blog-topic.njk` paginates it into
+  `/blog/topic/<slug>/`. Add a new post's slug there to put it in a topic.
+
+## 🖼️ Generated Images
+
+Before each build, an `eleventy.before` hook runs the generators in `scripts/`
+and writes PNGs into `_site/assets/images/`: social cards (`og/`), post covers
+(`featured/`), the homepage banner, and Windows/PWA icons. They are named by
+post file slug, and the layouts reference them by that convention. Nothing is
+committed; `npm run clean` removes them and the next build recreates them.
+Run one standalone with `npm run og`, `banner`, `featured` or `icons`.
+
+## 🌗 Theme
+
+`data-theme` lives on `<html>`. An inline script in the `<head>` of
+`base.njk` sets it before first paint so there is no flash;
+`src/assets/js/theme.js` handles the toggle and saves the choice to
+`localStorage`.
 
 ## 📦 Deployment
 

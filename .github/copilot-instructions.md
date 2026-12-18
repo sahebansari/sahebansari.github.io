@@ -18,10 +18,14 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
   defined locally in the tokens file.
 - **JavaScript**: vanilla - src/assets/js/theme.js (theme toggle, navbar
   scroll state). Theme preference persists in localStorage.
-- **Generated images**: scripts/generate-og.js (1200x630 OG card per post +
-  default) and scripts/generate-banner.js (homepage TerraFluent banner) run
-  from the eleventy.before hook, rasterizing SVG with @resvg/resvg-js and
-  bundled Inter fonts. Nothing binary is committed.
+- **Generated images**: four generators in scripts/ run from the
+  eleventy.before hook, rasterizing SVG with @resvg/resvg-js and bundled Inter
+  fonts, straight into _site/assets/images/: generate-og.js (1200x630 OG card
+  per post + default), generate-featured.js (1600x900 cover per post),
+  generate-banner.js (homepage TerraFluent banner) and generate-icons.js
+  (Windows tiles + PWA icons from logo.svg). OG, featured and banner are
+  incremental (skipped when newer than the post and the script). Nothing
+  binary is committed.
 - **Analytics**: Google Analytics; ID lives in src/_data/site.json.
 - **Hosting**: GitHub Pages via .github/workflows/pages.yml (Node 22,
   npm ci, npm run build, deploy _site/).
@@ -31,16 +35,20 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 - npm run start - dev server at http://localhost:8080
 - npm run build - clean + build to _site/
 - npm run watch - watch mode
-- npm run og / npm run banner - regenerate generated images standalone
+- npm run og / banner / featured / icons - run one image generator standalone
+- npm run debug - build with Eleventy debug logging
+- No tests or linters; verify with npm run build
 
 ## File Structure
 
 - src/index.njk - homepage
-- src/pages/ - about, blog, contact, privacy, copyright (explicit permalinks)
+- src/pages/ - about, blog, contact, privacy, copyright (explicit permalinks),
+  plus blog-category.njk and blog-topic.njk (paginated listing pages)
 - src/posts/ - Markdown blog posts
 - src/_includes/layouts/ - base.njk (head/SEO/nav/footer), post.njk
 - src/_includes/post-card.njk - reusable post card
 - src/_data/site.json - site data (GA ID)
+- src/_data/topics.json - curated topics, each listing post file slugs
 - src/assets/ - css/, js/, images/
 - src/sitemap.njk, robots.njk, llms.njk, feed.njk - SEO/discovery output
 - scripts/ - image generators + bundled fonts
@@ -52,12 +60,19 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 1. Create src/posts/<slug>.md with front matter: layout: post, category,
    title, author, authorRole, date, optional updated, image, readingTime,
    excerpt.
+   The file name is the URL slug and the generated image name.
 2. Posts join the posts collection (newest first) and render through post.njk;
-   the OG card generates automatically at build time.
+   the OG card and featured cover generate automatically at build time
+   (front matter image / ogImage override them).
+3. The post appears under /blog/category/<slug>/ from its category. To list it
+   under a topic (/blog/topic/<slug>/), add its file slug to
+   src/_data/topics.json.
 
 ### Styling
 - Tokens/components go in fluent2-tokens.css; page layout goes in style.css.
-- Dark mode works off the data-theme attribute on <body>.
+- Dark mode works off the data-theme attribute on <html>, set by an inline
+  script in base.njk's <head> before first paint (no flash); theme.js syncs
+  the toggle and persists the choice.
 
 ### SEO
 - base.njk emits canonical URLs, Open Graph/Twitter cards, and JSON-LD
@@ -69,7 +84,6 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 - No CSS framework, bundler, or runtime dependencies - the site is
   intentionally plain HTML/CSS/vanilla JS built by Eleventy only.
 - Do not commit generated files (_site/, generated PNGs) - build artifacts.
-- Post thumbnails currently use picsum.photos placeholders (known gap).
 
 ## Development
 

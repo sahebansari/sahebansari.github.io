@@ -8,13 +8,13 @@ branch-source deploy.
 
 1. Triggers: push to `main`, or manual `workflow_dispatch`.
 2. Checks out the repo and ensures GitHub Pages is enabled with source
-   "GitHub Actions" (`actions/configure-pages@v5`, `enablement: true`).
+   "GitHub Actions" (`actions/configure-pages@v6`, `enablement: true`).
 3. Sets up Node 22 with npm cache, then `npm ci` and `npm run build` -
    Eleventy builds into `_site/`, and the `eleventy.before` hook generates
-   the OG cards and the homepage banner.
+   the OG cards, featured covers, homepage banner and icons.
 4. Adds `_site/.nojekyll`, uploads `_site/` as the Pages artifact
-   (`actions/upload-pages-artifact@v3`).
-5. Deploys the artifact (`actions/deploy-pages@v4`) to the `github-pages`
+   (`actions/upload-pages-artifact@v5`).
+5. Deploys the artifact (`actions/deploy-pages@v5`) to the `github-pages`
    environment.
 
 The `pages` concurrency group with `cancel-in-progress: false` keeps deploys
