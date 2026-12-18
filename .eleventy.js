@@ -49,6 +49,13 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/humans.txt");
   eleventyConfig.addPassthroughCopy("src/manifest.json");
   eleventyConfig.addPassthroughCopy("src/browserconfig.xml");
+
+  // Wrap Markdown tables in a scrolling box: the table fills the article
+  // width, and on small screens the wrapper scrolls instead of the page
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.renderer.rules.table_open = () => '<div class="table-wrap">\n<table>\n';
+    md.renderer.rules.table_close = () => '</table>\n</div>\n';
+  });
   
   // Add Nunjucks filters
   eleventyConfig.addNunjucksFilter("dateFilter", (date) => {
@@ -98,6 +105,19 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addNunjucksFilter("urlencode", (str) => {
     if (!str) return '';
     return encodeURIComponent(str);
+  });
+
+  // Same slug the category pages use, so templates can link to
+  // /blog/category/<slug>/ from a post's category name.
+  eleventyConfig.addNunjucksFilter("slugify", (value) => slugify(value));
+
+  // Posts to suggest after an article: others in the same category first,
+  // then the newest of the rest. Never includes the current post.
+  eleventyConfig.addNunjucksFilter("relatedPosts", (posts, url, category, count = 3) => {
+    const others = (posts || []).filter((p) => p.url !== url);
+    const same = others.filter((p) => (p.data.category || "Article") === (category || "Article"));
+    const rest = others.filter((p) => !same.includes(p));
+    return same.concat(rest).slice(0, count);
   });
   eleventyConfig.addCollection("posts", function(collection) {
     return collection

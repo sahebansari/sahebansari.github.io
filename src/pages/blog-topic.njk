@@ -11,29 +11,26 @@ eleventyComputed:
   title: "{{ group.label | safe }}"
   description: "{{ group.description }}"
 ---
-
-<header class="page-hero">
-    <div class="page-hero__bg" aria-hidden="true">
-        <span class="page-hero__aurora page-hero__aurora--1"></span>
-        <span class="page-hero__aurora page-hero__aurora--2"></span>
-        <span class="page-hero__grid"></span>
-    </div>
-    <div class="container page-hero__center">
-        <span class="home-eyebrow">Topic</span>
-        <h1 class="page-hero__title"><span class="home-hero__title-accent">{{ group.icon }}</span> {{ group.label }}</h1>
-        <p class="page-hero__lead">{{ group.description }}</p>
-        <p class="blog-hero-count"><strong>{{ group.posts.length }}</strong>&nbsp;article{{ 's' if group.posts.length != 1 else '' }} in this topic</p>
+{%- set filterKind = 'topic' %}
+<header class="page-head">
+    {% include "page-head-bg.njk" %}
+    <div class="container page-head__inner">
+        <span class="eyebrow">Topic</span>
+        <h1 class="page-head__title"><span class="page-head__icon" aria-hidden="true">{{ group.icon }}</span> {{ group.label }}</h1>
+        <p class="page-head__lead">{{ group.description }}</p>
+        {% include "blog-filter-bar.njk" %}
     </div>
 </header>
 
-<main class="section blog-posts-page">
+<section class="section" aria-label="Articles in {{ group.label }}">
     <div class="container">
-        {% include "blog-filter-bar.njk" %}
-        <div class="posts-grid">
-            {%- for post in group.posts -%}
+        <div class="post-grid">
+            {%- for post in group.posts %}
+            {%- set cardEager = loop.index <= 3 %}
+            {%- set cardHeading = 'h2' %}
             {% include "post-card.njk" %}
-            {%- endfor -%}
+            {%- endfor %}
         </div>
-        <p class="blog-load-status"><a class="btn" href="/blog/">Back to all posts</a></p>
+        <p class="list-end"><a href="/blog/" class="btn btn--secondary"><span aria-hidden="true">←</span> All posts</a></p>
     </div>
-</main>
+</section>

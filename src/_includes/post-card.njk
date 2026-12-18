@@ -1,39 +1,21 @@
-<a href="{{ post.url }}" class="post-card" style="text-decoration: none; color: inherit;">
-    <div class="post-card-image-wrapper">
-        <img src="{{ post.data.image or ('/assets/images/featured/' + post.fileSlug + '.png') }}"
-             alt="{{ post.data.title }}"
-             class="post-card-image"
-             loading="lazy">
+{#- Article card for the home page, blog index, category/topic pages and
+    post suggestions. Expects `post`. Optional, set before including:
+    cardClass   extra classes (card--feature, card--side)
+    cardBadge   a highlighted badge before the category, e.g. "Latest"
+    cardEager   load the cover immediately (first card above the fold)
+    cardHeading heading element for the title; defaults to h3 -#}
+{%- set cardTag = cardHeading or 'h3' %}
+<article class="card{% if cardClass %} {{ cardClass }}{% endif %}">
+    <div class="card__media">
+        <img src="{{ post.data.image or ('/assets/images/featured/' + post.fileSlug + '.png') }}" alt="" width="1600" height="900"{% if not cardEager %} loading="lazy"{% endif %} decoding="async">
     </div>
-    <div class="post-card-content">
-        <div class="post-card-header">
-            <div class="post-card-meta">
-                <span class="post-card-tag">{{ post.data.category or 'Article' }}</span>
-            </div>
-            <h3 class="post-card-title">{{ post.data.title }}</h3>
+    <div class="card__body">
+        <div class="card__row">
+            {%- if cardBadge %}<span class="badge badge--hot">{{ cardBadge }}</span>{% endif %}
+            <span class="badge">{{ post.data.category or 'Article' }}</span>
         </div>
-        <p class="post-card-excerpt">
-            {{ post.data.excerpt or (post.content | stripHtml | truncate(150)) }}
-        </p>
-        <div class="post-card-footer">
-            <span class="post-card-date">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-                {{ post.date | dateFilter }}
-            </span>
-            <span class="post-card-readtime">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                {{ post.data.readingTime or '5 min read' }}
-            </span>
-        </div>
+        <{{ cardTag }} class="card__title"><a href="{{ post.url }}">{{ post.data.title }}</a></{{ cardTag }}>
+        <p class="card__excerpt">{{ post.data.excerpt or (post.content | stripHtml | truncate(160)) }}</p>
+        <p class="meta"><time datetime="{{ post.date | htmlDateString }}">{{ post.date | dateFilter }}</time><span class="meta__dot" aria-hidden="true"></span><span>{{ post.data.readingTime or '5 min read' }}</span></p>
     </div>
-    <!-- Visual indicator for accessibility -->
-    <span class="sr-only">Read more about {{ post.data.title }}</span>
-</a>
+</article>

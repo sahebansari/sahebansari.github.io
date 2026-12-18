@@ -1,6 +1,6 @@
 # Saheb Ansari - Author of TerraPDF
 
-Personal technical blog for [sahebansari.com](https://sahebansari.com), built with Eleventy, Nunjucks layouts, Markdown posts, and a custom Fluent 2-inspired design system. The site highlights Saheb Ansari as the author of [TerraPDF](https://terrapdf.com/), a zero-dependency C# PDF generation library.
+Personal technical blog for [sahebansari.com](https://sahebansari.com), built with Eleventy, Nunjucks layouts, Markdown posts, and a hand-written CSS design system. The site highlights Saheb Ansari as the author of [TerraPDF](https://terrapdf.com/), a zero-dependency C# PDF generation library.
 
 ## Features
 
@@ -27,13 +27,17 @@ Personal technical blog for [sahebansari.com](https://sahebansari.com), built wi
 |   |-- posts/                   # Markdown blog posts
 |   |-- _includes/
 |   |   |-- layouts/             # Base and post layouts
-|   |   `-- post-card.njk        # Reusable post card component
+|   |   |-- head-seo.njk         # Shared <head>: SEO, social, JSON-LD
+|   |   |-- post-card.njk        # Article card (home, blog, listings)
+|   |   |-- blog-filter-bar.njk  # Category / topic filter chips
+|   |   |-- page-head-bg.njk     # Page header decoration
+|   |   `-- connect-links.njk    # Contact link tiles (About, Contact)
 |   |-- _data/
 |   |   |-- site.json            # Site-level data (GA ID)
 |   |   `-- topics.json          # Curated topics -> post slugs
 |   |-- assets/
-|   |   |-- css/                 # Design tokens and page styles
-|   |   |-- js/                  # Theme toggle script
+|   |   |-- css/site.css         # The whole design system
+|   |   |-- js/site.js           # Theme toggle, menu, copy buttons, code windows
 |   |   `-- images/              # Logo and favicon assets
 |   |-- robots.njk               # Generates /robots.txt
 |   |-- sitemap.njk              # Generates /sitemap.xml
@@ -107,12 +111,11 @@ Social cards, covers and the banner are only regenerated when the post or genera
 
 ## Design System
 
-The styling is split across:
+All styling lives in `src/assets/css/site.css`: design tokens first (light theme in `:root`, dark theme in `[data-theme="dark"]`), then components such as the navigation, hero, page headers, article cards, filter chips, article prose and code windows, forms, and footer. Type is Geist and Geist Mono; colour comes from an indigo → violet → pink → orange gradient family.
 
-- `src/assets/css/fluent2-tokens.css` for tokens, base styles, components, forms, utilities, accessibility, and dark mode.
-- `src/assets/css/style.css` for page-specific layouts such as the homepage hero, TerraPDF promo, post cards, articles, blog listing, about page, contact page, and footer.
+Motion is deliberately light so scrolling stays smooth: CSS only, a one-time fade-in on page headers and short hover transitions. Nothing loops and nothing is tied to scroll.
 
-The theme (`data-theme` on `<html>`) is set by an inline script in the `<head>` of `base.njk` before first paint, so there is no flash; `src/assets/js/theme.js` handles the toggle and stores the preference in `localStorage`.
+The theme (`data-theme` on `<html>`) is set by an inline script in `head-seo.njk` before first paint, so there is no flash; `src/assets/js/site.js` handles the toggle and stores the preference in `localStorage`. It also wires up the mobile menu, copy buttons, and the code windows and syntax highlighting (highlight.js) in articles.
 
 ## SEO and Metadata
 

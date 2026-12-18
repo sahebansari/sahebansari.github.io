@@ -2,141 +2,145 @@
 <html lang="en">
 <head>
     {% include "head-seo.njk" %}
-    <meta name="msapplication-TileColor" content="#0078d4">
+    <meta name="msapplication-TileColor" content="#7c3aed">
+    <meta name="theme-color" content="#f8f8fd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#06050f" media="(prefers-color-scheme: dark)">
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Fonts: Geist (UI and headings) and Geist Mono (code) -->
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css">
 
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/fluent2-tokens.css">
-    <link rel="stylesheet" href="/assets/css/style.css">    
-
-    {% if highlightCode %}
-    <!-- Highlight.js, only on pages that actually contain code blocks.
-         Deferred so it never blocks the parser. -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    {%- if highlightCode %}
+    <!-- Syntax highlighting, only on pages with code. Code windows are dark in
+         both themes, so one dark palette serves both. Deferred so it never
+         blocks the parser; site.js runs it once the page has loaded. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    {% endif %}
+    {%- endif %}
+</head>
 
-    </head>
-
-    <body class="fluent-body" style="margin: 0; padding: 0;">
-    <!-- Skip Link for Accessibility -->
+<body id="top">
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <!-- Navigation -->
-    <nav class="navbar" aria-label="Main navigation">
-        <div class="navbar-container">
-            <a href="/" class="navbar-brand">
-                <img src="/assets/images/logo.svg" alt="Saheb Ansari Logo" class="navbar-brand-logo">
-                <span class="gradient-text navbar-brand-text">Saheb Ansari</span>
-            </a>
 
-            <div class="navbar-links">
-                <a href="/" class="navbar-link {% if page.url == '/' %}navbar-link--active{% endif %}">Home</a>
-                <a href="/blog/" class="navbar-link {% if page.url == '/blog/' or layout == 'post' or '/posts/' in page.url %}navbar-link--active{% endif %}">Blog</a>
-                <a href="/about/" class="navbar-link {% if page.url == '/about/' %}navbar-link--active{% endif %}">About</a>
-                <a href="/contact/" class="navbar-link {% if page.url == '/contact/' %}navbar-link--active{% endif %}">Contact</a>
-                <a href="https://terrapdf.com/" class="navbar-link navbar-link--external" target="_blank" rel="noopener noreferrer">TerraPDF</a>
-                <a href="https://terrafluent.dev/" class="navbar-link navbar-link--external" target="_blank" rel="noopener noreferrer">TerraFluent</a>
+    {%- set isBlog = layout == 'post' or '/blog/' in page.url or '/posts/' in page.url %}
+    <header class="site-nav">
+        <div class="container">
+            <div class="nav-pill">
+                <a href="/" class="brand">
+                    <img src="/assets/images/logo.svg" alt="" width="46" height="46" class="brand__logo">
+                    <span>Saheb Ansari</span>
+                </a>
 
-                <!-- Theme Toggle -->
-                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-                    <svg id="sun-icon" class="theme-toggle-icon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06L6.166 5.106a.75.75 0 00-1.061 1.06l1.592 1.591z"/>
-                    </svg>
-                    <svg id="moon-icon" class="theme-toggle-icon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59z"/>
-                    </svg>
-                </button>
+                <nav aria-label="Main navigation" class="nav-links-wrap">
+                    <ul class="nav-links">
+                        <li><a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+                        <li><a href="/blog/"{% if isBlog %} aria-current="page"{% endif %}>Blog</a></li>
+                        <li><a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+                        <li><a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
+                        <li><a href="https://terrapdf.com/" class="ext" target="_blank" rel="noopener noreferrer">TerraPDF</a></li>
+                        <li><a href="https://terrafluent.dev/" class="ext" target="_blank" rel="noopener noreferrer">TerraFluent</a></li>
+                    </ul>
+                </nav>
+
+                <div class="nav-actions">
+                    <a href="https://github.com/sahebansari" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    </a>
+                    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark theme">
+                        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    </button>
+                    <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                        <svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
             </div>
+
+            <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+                <a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+                <a href="/blog/"{% if isBlog %} aria-current="page"{% endif %}>Blog</a>
+                <a href="/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+                <a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+                <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer">TerraPDF ↗</a>
+                <a href="https://terrafluent.dev/" target="_blank" rel="noopener noreferrer">TerraFluent ↗</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <!-- Page Content -->
-    <div id="main-content" class="site-main" tabindex="-1">
+    <main id="main-content" tabindex="-1">
     {{ content | safe }}
-    </div>
+    </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
+    <footer class="site-footer">
+        <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <div class="footer-logo">
-                        <img src="/assets/images/logo.svg" alt="Saheb Ansari Logo" class="footer-logo-img">
-                        <h3 class="footer-title">Saheb Ansari</h3>
-                    </div>
-                    <p class="footer-text">Software Engineer | Architect | Author of TerraPDF &amp; TerraFluent</p>
+                    <a href="/" class="footer-seal">
+                        <img src="/assets/images/logo.svg" alt="Saheb Ansari, Innovation through coding" width="112" height="112">
+                    </a>
+                    <p>Software engineer, architect and author of TerraPDF &amp; TerraFluent. Writing about .NET, clean code and the libraries I maintain.</p>
+                    <ul class="socials" aria-label="Find me elsewhere">
+                        <li><a class="icon-btn" href="https://github.com/sahebansari" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></li>
+                        <li><a class="icon-btn" href="https://linkedin.com/in/sahebansari" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+                        <li><a class="icon-btn" href="https://twitter.com/sahebansari" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.3L1 2h6.3l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a></li>
+                        <li><a class="icon-btn" href="https://facebook.com/sahebansari" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.6-1.5 1.5-1.5H17V2h-2.5A4.5 4.5 0 0 0 10 6.5V8H7.5v3H10v11h4V11h2.6l.4-3H14z"/></svg></a></li>
+                        <li><a class="icon-btn" href="/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg></a></li>
+                    </ul>
                 </div>
-                <div>
-                    <h4 class="footer-heading">Navigation</h4>
-                    <ul class="footer-links">
+
+                <nav class="footer-col" aria-labelledby="footer-explore">
+                    <h2 id="footer-explore">Explore</h2>
+                    <ul>
                         <li><a href="/">Home</a></li>
                         <li><a href="/blog/">Blog</a></li>
                         <li><a href="/about/">About</a></li>
                         <li><a href="/contact/">Contact</a></li>
-                        <li><a href="/copyright/">Copyright</a></li>
-                        <li><a href="/privacy/">Privacy</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="footer-heading">Recent Posts</h4>
-                    <ul class="footer-links">
-                        {% set recentPosts = collections.posts.slice(0, 4) %}
-                        {% for post in recentPosts %}
-                        <li><a href="{{ post.url }}" title="{{ post.data.title }}" class="fluent-recent-post-link">{{ post.data.title | truncate(40) }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="footer-heading">Projects</h4>
-                    <ul class="footer-links">
-                        <li><a href="https://terrapdf.com">TerraPDF Website</a></li>
-                        <li><a href="https://www.nuget.org/packages/TerraPDF/">TerraPDF on NuGet</a></li>
-                        <li><a href="https://github.com/sahebansari/TerraPDF">TerraPDF on GitHub</a></li>
-                        <li><a href="https://terrafluent.dev">TerraFluent Website</a></li>
-                        <li><a href="https://www.nuget.org/packages?q=TerraFluent">TerraFluent on NuGet</a></li>
                         <li><a href="/feed.xml">RSS feed</a></li>
                     </ul>
+                </nav>
+
+                <div class="footer-col">
+                    <h2>Open source</h2>
+                    <ul>
+                        <li><a href="https://terrapdf.com">TerraPDF</a></li>
+                        <li><a href="https://www.nuget.org/packages/TerraPDF/">TerraPDF on NuGet</a></li>
+                        <li><a href="https://github.com/sahebansari/TerraPDF">TerraPDF on GitHub</a></li>
+                        <li><a href="https://terrafluent.dev">TerraFluent</a></li>
+                        <li><a href="https://www.nuget.org/packages?q=TerraFluent">TerraFluent on NuGet</a></li>
+                    </ul>
                 </div>
-                <div>
-                    <h4 class="footer-heading">Social</h4>
-                    <ul class="footer-links">
-                        <li><a href="https://twitter.com/sahebansari">Twitter</a></li>
-                        <li><a href="https://github.com/sahebansari">GitHub</a></li>
-                        <li><a href="https://linkedin.com/in/sahebansari">LinkedIn</a></li>
-                        <li><a href="https://facebook.com/sahebansari">Facebook</a></li>
+
+                <div class="footer-col footer-col--recent">
+                    <h2>Recent posts</h2>
+                    <ul>
+                        {%- for post in collections.posts.slice(0, 3) %}
+                        <li>
+                            <a href="{{ post.url }}">{{ post.data.title }}</a>
+                            <time datetime="{{ post.date | htmlDateString }}">{{ post.date | dateFilter }}</time>
+                        </li>
+                        {%- endfor %}
                     </ul>
                 </div>
             </div>
 
-            <div class="footer-divider"></div>
+            <section class="footer-disclaimer" aria-labelledby="footer-disclaimer-title">
+                <h2 id="footer-disclaimer-title">Disclaimer</h2>
+                <p>The views expressed here are my own and do not represent any employer, client or organization I am affiliated with. Articles and code samples are provided &ldquo;as is&rdquo;, without warranty; test them before using them in production. I created TerraPDF and TerraFluent, so keep that interest in mind when I write about them. Product names and logos belong to their respective owners and are used for identification only. See the <a href="/copyright/">Copyright Policy</a> and <a href="/privacy/">Privacy Policy</a> for details.</p>
+            </section>
+
             <div class="footer-bottom">
-                <p><strong>&copy; 2026 Saheb Ansari. All rights reserved.</strong></p>
-                <p>
-                    <strong>Disclaimer:</strong> The views expressed on this blog are my own and do not necessarily
-                    reflect the views of my employer or any affiliated organizations.
-                    Any logos or company names mentioned here are used solely for reference
-                    purposes and may be the trademarks or property of their respective owners.
-                </p>
+                <p>&copy; 2026 Saheb Ansari. All rights reserved. Built with Eleventy.</p>
+                <ul class="footer-legal">
+                    <li><a href="/privacy/">Privacy</a></li>
+                    <li><a href="/copyright/">Copyright</a></li>
+                    <li><a href="/sitemap.xml">Sitemap</a></li>
+                </ul>
+                <a href="#top" class="to-top">Back to top <span aria-hidden="true">↑</span></a>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="/assets/js/theme.js"></script>
-    {% if highlightCode %}
-    <script>
-        // highlight.min.js is deferred in <head>, so it has finished executing
-        // by the time DOMContentLoaded fires.
-        document.addEventListener('DOMContentLoaded', function () {
-            if (!window.hljs) return;
-            document.querySelectorAll('pre code').forEach(function (block) {
-                hljs.highlightElement(block);
-            });
-        });
-    </script>
-    {% endif %}
+    <script src="/assets/js/site.js"></script>
 </body>
 </html>

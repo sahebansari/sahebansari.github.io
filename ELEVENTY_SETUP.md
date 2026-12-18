@@ -38,13 +38,16 @@ sahebansari.com/
 │   │   ├── layouts/              # Reusable layouts (master pages)
 │   │   │   ├── base.njk          # Base layout: head/SEO/nav/footer
 │   │   │   └── post.njk          # Layout for blog posts (extends base)
-│   │   └── post-card.njk         # Reusable post card component
+│   │   ├── head-seo.njk          # Shared <head>: SEO, social, JSON-LD
+│   │   ├── post-card.njk         # Article card (home, blog, listings)
+│   │   ├── blog-filter-bar.njk   # Category / topic filter chips
+│   │   ├── page-head-bg.njk      # Page header decoration
+│   │   └── connect-links.njk     # Contact link tiles (About, Contact)
 │   ├── assets/                   # Static assets (CSS, JS, images)
 │   │   ├── css/
-│   │   │   ├── fluent2-tokens.css  # Design tokens, components, dark mode
-│   │   │   └── style.css           # Page-specific layouts
+│   │   │   └── site.css          # The whole design system (tokens, components, themes)
 │   │   ├── js/
-│   │   │   └── theme.js          # Theme toggle + navbar scroll state
+│   │   │   └── site.js           # Theme toggle, menu, copy buttons, code windows
 │   │   └── images/               # Logo, favicon (generated images are built into _site)
 │   ├── posts/                    # Blog posts (Markdown, newest first)
 │   ├── pages/                    # Standalone pages
@@ -290,9 +293,9 @@ Run one standalone with `npm run og`, `banner`, `featured` or `icons`.
 
 ## 🌗 Theme
 
-`data-theme` lives on `<html>`. An inline script in the `<head>` of
-`base.njk` sets it before first paint so there is no flash;
-`src/assets/js/theme.js` handles the toggle and saves the choice to
+`data-theme` lives on `<html>`. An inline script in `head-seo.njk`
+(included by `base.njk`) sets it before first paint so there is no flash;
+`src/assets/js/site.js` handles the toggle and saves the choice to
 `localStorage`.
 
 ## 📦 Deployment
@@ -330,9 +333,9 @@ Edit `src/_includes/layouts/base.njk`:
 
 ### Customize Styling
 
-- Keep using Fluent 2 CSS tokens
-- Edit `assets/css/style.css` for custom styles
-- Add new utility classes as needed
+- Everything is in `assets/css/site.css`; use its tokens (`--space-*`, `--text-*`, colours) rather than raw values
+- Add light-theme tokens to `:root` and their dark values to `[data-theme="dark"]`
+- Keep motion light: CSS only, no looping, scroll-driven or JavaScript animation
 
 ### Add New Filters
 
@@ -357,8 +360,8 @@ Use in templates:
 Everything in `src/assets/` is copied to `_site/assets/`:
 
 ```
-src/assets/css/style.css  →  _site/assets/css/style.css
-src/assets/js/theme.js    →  _site/assets/js/theme.js
+src/assets/css/site.css  →  _site/assets/css/site.css
+src/assets/js/site.js    →  _site/assets/js/site.js
 ```
 
 ### URL Paths
@@ -366,8 +369,8 @@ src/assets/js/theme.js    →  _site/assets/js/theme.js
 In templates, reference assets without `src/`:
 
 ```nunjucks
-<link rel="stylesheet" href="/assets/css/style.css">
-<script src="/assets/js/theme.js"></script>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js"></script>
 ```
 
 ## 🆚 Master vs Child Pages Explained
@@ -423,14 +426,13 @@ npm run build
 - [Eleventy Documentation](https://www.11ty.dev/)
 - [Nunjucks Template Syntax](https://mozilla.github.io/nunjucks/templating.html)
 - [Markdown Guide](https://www.markdownguide.org/)
-- [Fluent 2 Design System](https://fluent2.microsoft.design/)
 
 ## 🎉 You're Ready!
 
 Your Eleventy blog is set up with:
 - ✅ Master/child page templating system
 - ✅ Automatic post collection
-- ✅ Fluent 2 design system
+- ✅ Hand-written CSS design system
 - ✅ Dark mode toggle
 - ✅ GitHub Pages compatible
 
