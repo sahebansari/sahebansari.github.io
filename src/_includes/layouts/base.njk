@@ -18,6 +18,13 @@
     <meta charset="UTF-8">
     <!-- Favicon -->
     <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/images/icon-192.png">
+
+    <!-- PWA / Windows tiles. The PNG icons are generated at build time by
+         scripts/generate-icons.js, so nothing binary is committed. -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <meta name="msapplication-TileColor" content="#0078d4">
 
     <!-- Primary Meta Tags -->
     <title>{{ pageTitle }}</title>

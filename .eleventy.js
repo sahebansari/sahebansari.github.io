@@ -2,6 +2,7 @@ const path = require("path");
 const { generateOgImages } = require("./scripts/generate-og.js");
 const { generateBannerImage } = require("./scripts/generate-banner.js");
 const { generateFeaturedImages } = require("./scripts/generate-featured.js");
+const { generateIcons } = require("./scripts/generate-icons.js");
 
 module.exports = function(eleventyConfig) {
   // Generate social share images (1200x630 PNG) into the output dir before each
@@ -23,6 +24,11 @@ module.exports = function(eleventyConfig) {
     const featDir = path.resolve(__dirname, outputDir, "assets/images/featured");
     const featured = generateFeaturedImages(featDir, { incremental: true });
     console.log(`[featured] ${featured.written} image(s) generated, ${featured.skipped} up-to-date`);
+
+    // Windows tiles + PWA icons (Windows tile icons are static, so they are
+    // always rewritten rather than skipped).
+    const icons = generateIcons(imgDir);
+    console.log(`[icons] ${icons.written} icon(s) generated`);
   });
 
   // Copy assets to output

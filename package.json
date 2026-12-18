@@ -11,7 +11,8 @@
     "debug": "DEBUG=Eleventy* eleventy",
     "og": "node scripts/generate-og.js",
     "banner": "node scripts/generate-banner.js",
-    "featured": "node scripts/generate-featured.js"
+    "featured": "node scripts/generate-featured.js",
+    "icons": "node scripts/generate-icons.js"
   },
   "keywords": [
     "blog",
