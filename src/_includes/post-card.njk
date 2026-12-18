@@ -1,6 +1,6 @@
 <a href="{{ post.url }}" class="post-card" style="text-decoration: none; color: inherit;">
     <div class="post-card-image-wrapper">
-        <img src="{{ post.data.image or 'https://picsum.photos/600/400?random=5' }}"
+        <img src="{{ post.data.image or ('/assets/images/featured/' + post.fileSlug + '.png') }}"
              alt="{{ post.data.title }}"
              class="post-card-image"
              loading="lazy">

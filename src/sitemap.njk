@@ -26,9 +26,13 @@ eleventyExcludeFromCollections: true
         <priority>0.5</priority>
         <changefreq>monthly</changefreq>
         {%- endif %}
-        {%- if item.data.image and (item.pageType == 'post' or item.pageType == 'home') %}
+        {%- set itemImage = item.data.image -%}
+        {%- if not itemImage and item.data.layout == 'post' -%}
+        {%- set itemImage = 'https://sahebansari.com/assets/images/featured/' + item.fileSlug + '.png' -%}
+        {%- endif -%}
+        {%- if itemImage and (item.data.layout == 'post' or item.pageType == 'home') %}
         <image:image>
-            <image:loc>{{ item.data.image }}</image:loc>
+            <image:loc>{{ itemImage }}</image:loc>
             <image:title>{{ item.data.title }}</image:title>
         </image:image>
         {%- endif %}

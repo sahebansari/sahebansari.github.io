@@ -59,14 +59,13 @@ highlightCode: true
 </header>
 
 <!-- Featured Image -->
-{% if image %}
+{% set featuredSrc = image or ('/assets/images/featured/' + page.fileSlug + '.png') %}
 <div class="article-featured-image-wrapper">
-    <img src="{{ image }}"
+    <img src="{{ featuredSrc }}"
          alt="{{ title }}"
          class="article-featured-image"
          loading="eager">
 </div>
-{% endif %}
 
 <!-- Main Content -->
 <main>

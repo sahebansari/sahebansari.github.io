@@ -6,7 +6,6 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-23
 updated: 2026-09-21
-image: "https://picsum.photos/960/320?random=73"
 readingTime: "9 min read"
 excerpt: "Build enterprise-grade encrypted PDFs with AES-256 protection by default, password controls, and fine-grained permissions in just 5 lines of code. See why TerraPDF beats iText, PdfSharp, and QuestPDF for secure document generation."
 ---

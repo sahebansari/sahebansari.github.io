@@ -1,6 +1,7 @@
 const path = require("path");
 const { generateOgImages } = require("./scripts/generate-og.js");
 const { generateBannerImage } = require("./scripts/generate-banner.js");
+const { generateFeaturedImages } = require("./scripts/generate-featured.js");
 
 module.exports = function(eleventyConfig) {
   // Generate social share images (1200x630 PNG) into the output dir before each
@@ -17,6 +18,11 @@ module.exports = function(eleventyConfig) {
     const imgDir = path.resolve(__dirname, outputDir, "assets/images");
     const banner = generateBannerImage(imgDir, { incremental: true });
     console.log(`[banner] ${banner.written} image(s) generated, ${banner.skipped} up-to-date`);
+
+    // Per-post featured covers, same incremental rules.
+    const featDir = path.resolve(__dirname, outputDir, "assets/images/featured");
+    const featured = generateFeaturedImages(featDir, { incremental: true });
+    console.log(`[featured] ${featured.written} image(s) generated, ${featured.skipped} up-to-date`);
   });
 
   // Copy assets to output

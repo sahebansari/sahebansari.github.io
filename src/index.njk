@@ -113,7 +113,7 @@ description: "Personal website of Saheb Ansari, software engineer and technical 
         {% if featured %}
         <a href="{{ featured.url }}" class="featured-post fade-in">
             <div class="featured-post__media">
-                <img src="{{ featured.data.image or 'https://picsum.photos/900/600?random=11' }}"
+                <img src="{{ featured.data.image or ('/assets/images/featured/' + featured.fileSlug + '.png') }}"
                      alt="{{ featured.data.title }}" class="featured-post__img" loading="lazy">
             </div>
             <div class="featured-post__body">

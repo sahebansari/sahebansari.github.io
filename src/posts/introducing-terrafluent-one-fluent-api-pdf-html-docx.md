@@ -6,7 +6,6 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-07-25
 updated: 2026-12-18
-image: "https://picsum.photos/960/320?random=88"
 readingTime: "12 min read"
 excerpt: "TerraFluent is my family of zero-dependency .NET libraries that generate PDF, HTML, and DOCX reports — plus 26 types of server-rendered SVG chart — from one consistent fluent API. Barcodes, real Word charts, AES-256 encryption, and smart pagination included. MIT licensed, no watermarks, no page limits."
 ---

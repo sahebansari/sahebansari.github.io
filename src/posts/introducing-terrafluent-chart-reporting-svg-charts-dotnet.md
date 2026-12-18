@@ -6,7 +6,6 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-09-21
 updated: 2026-12-18
-image: "https://picsum.photos/960/320?random=104"
 readingTime: "14 min read"
 excerpt: "A new MIT-licensed .NET charting library that renders 26 chart types as self-contained SVG — server-side, with zero dependencies and no headless browser. Here's what it does, and an honest comparison with ScottPlot, OxyPlot, LiveCharts2 and the commercial suites."
 ---

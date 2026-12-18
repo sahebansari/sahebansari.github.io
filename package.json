@@ -10,7 +10,8 @@
     "watch": "eleventy --watch",
     "debug": "DEBUG=Eleventy* eleventy",
     "og": "node scripts/generate-og.js",
-    "banner": "node scripts/generate-banner.js"
+    "banner": "node scripts/generate-banner.js",
+    "featured": "node scripts/generate-featured.js"
   },
   "keywords": [
     "blog",
