@@ -13,7 +13,7 @@
             <h3 class="post-card-title">{{ post.data.title }}</h3>
         </div>
         <p class="post-card-excerpt">
-            {{ post.data.excerpt or (post.content | stripHtml | slice(0, 150)) + '...' }}
+            {{ post.data.excerpt or (post.content | stripHtml | truncate(150)) }}
         </p>
         <div class="post-card-footer">
             <span class="post-card-date">

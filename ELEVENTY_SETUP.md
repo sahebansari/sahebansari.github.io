@@ -31,30 +31,44 @@ Output goes to the `_site` folder.
 ```
 sahebansari.com/
 ├── src/                          # Source directory
+│   ├── _data/
+│   │   └── site.json             # Site data (Google Analytics ID)
 │   ├── _includes/
-│   │   └── layouts/              # Reusable layouts (master pages)
-│   │       ├── base.njk          # Base layout for all pages
-│   │       └── post.njk          # Layout for blog posts (extends base)
+│   │   ├── layouts/              # Reusable layouts (master pages)
+│   │   │   ├── base.njk          # Base layout: head/SEO/nav/footer
+│   │   │   └── post.njk          # Layout for blog posts (extends base)
+│   │   └── post-card.njk         # Reusable post card component
 │   ├── assets/                   # Static assets (CSS, JS, images)
 │   │   ├── css/
-│   │   │   ├── fluent2-tokens.css
-│   │   │   └── style.css
+│   │   │   ├── fluent2-tokens.css  # Design tokens, components, dark mode
+│   │   │   └── style.css           # Page-specific layouts
 │   │   ├── js/
-│   │   │   ├── theme.js
-│   │   │   └── posts.js
-│   │   └── images/
-│   ├── posts/                    # Blog posts (Markdown files)
-│   │   ├── getting-started-with-fluent-2.md
-│   │   ├── web-performance-optimization.md
-│   │   ├── building-accessible-applications.md
-│   │   └── static-site-generators-comparison.md
+│   │   │   └── theme.js          # Theme toggle + navbar scroll state
+│   │   └── images/               # Logo, favicon (OG cards generated at build)
+│   ├── posts/                    # Blog posts (Markdown, newest first)
 │   ├── pages/                    # Standalone pages
-│   │   └── about.njk
-│   └── index.njk                 # Homepage
-├── _site/                        # Generated site (output folder)
-├── .eleventy.js                  # Eleventy configuration
+│   │   ├── about.njk
+│   │   ├── blog.njk
+│   │   ├── contact.njk
+│   │   ├── privacy.njk
+│   │   └── copyright.njk
+│   ├── index.njk                 # Homepage
+│   ├── sitemap.njk               # Generates /sitemap.xml
+│   ├── robots.njk                # Generates /robots.txt
+│   ├── llms.njk                  # Generates /llms.txt
+│   ├── feed.njk                  # Generates /feed.xml (RSS)
+│   ├── manifest.json
+│   ├── browserconfig.xml
+│   ├── humans.txt
+│   └── CNAME                     # Custom domain for GitHub Pages
+├── scripts/                      # Build-time image generators + bundled fonts
+│   ├── generate-og.js            # 1200x630 OG card per post
+│   ├── generate-banner.js        # Homepage TerraFluent banner
+│   └── fonts/                    # Inter (OFL) for generated images
+├── _site/                        # Generated site (output folder, gitignored)
+├── .eleventy.js                  # Eleventy configuration, filters, collections
 ├── .eleventyignore               # Files to ignore
-├── package.json                  # npm configuration
+├── package.json                  # npm scripts and dependencies
 └── README.md                     # Main documentation
 ```
 
@@ -183,7 +197,7 @@ pageType: about
    </main>
    ```
 
-3. Access at: `/pages/my-page/`
+3. Access at: `/pages/my-page/` - or set an explicit `permalink:` like the existing pages (e.g. `/about/`)
 
 ## 🏷️ Frontmatter Variables
 
@@ -199,6 +213,8 @@ date: 2026-04-20         # (Required) Post date (affects sorting)
 image: "url"             # (Optional) Featured image URL
 readingTime: "5 min"     # (Optional) Estimated reading time
 excerpt: "Summary"       # (Optional) Summary for listing
+authorRole: "Role"       # (Optional) Author role shown under the name
+updated: 2026-05-01      # (Optional) Last-updated date (overrides date in metadata)
 ---
 ```
 
@@ -232,6 +248,9 @@ Formats dates for HTML date attributes:
 <time datetime="{{ post.date | htmlDateString }}">
 ```
 
+Other filters defined in `.eleventy.js`: `stripHtml`, `truncate`, `wordCount`,
+`rfc822`, `rfc3339`, `absoluteUrl`, `json`, `urlencode`.
+
 ## 🔄 Collections
 
 ### Posts Collection
@@ -249,12 +268,13 @@ Posts are sorted by date (newest first).
 
 ## 📦 Deployment
 
-### GitHub Pages
+### GitHub Pages (current setup)
 
-1. Push to GitHub
-2. Enable Pages in repository settings
-3. Select main branch as source
-4. Site builds automatically
+Deployment runs through GitHub Actions (`.github/workflows/pages.yml`):
+every push to `main` runs `npm ci` + `npm run build` and publishes `_site/`.
+The workflow self-enables Pages (source: GitHub Actions), so there is no
+branch-source setting to configure. The custom domain `sahebansari.com`
+comes from `src/CNAME`. See `.github/DEPLOYMENT.md` for details.
 
 ### Netlify
 
@@ -353,7 +373,7 @@ my-post.md (content)
 
 ```bash
 # Clear cache and rebuild
-rm -rf _site/
+npm run clean
 npm run build
 ```
 

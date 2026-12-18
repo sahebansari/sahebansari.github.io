@@ -123,7 +123,7 @@ description: "Personal website of Saheb Ansari, software engineer and technical 
                 </div>
                 <h3 class="featured-post__title">{{ featured.data.title }}</h3>
                 <p class="featured-post__excerpt">
-                    {{ featured.data.excerpt or (featured.content | stripHtml | slice(0, 220)) + '...' }}
+                    {{ featured.data.excerpt or (featured.content | stripHtml | truncate(220)) }}
                 </p>
                 <div class="featured-post__footer">
                     <span class="post-card-date">

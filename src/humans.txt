@@ -1,20 +1,20 @@
 /* TEAM */
 Site:     https://sahebansari.com
 Author:   Saheb Ansari
-Role:     Software Engineer | Architect | Author of TerraPDF
+Role:     Software Engineer | Architect | Author of TerraPDF & TerraFluent
 Location: India
 GitHub:   https://github.com/sahebansari
 Twitter:  https://twitter.com/sahebansari
 LinkedIn: https://linkedin.com/in/sahebansari
-Project:  https://terrapdf.com
+Projects: https://terrapdf.com | https://terrafluent.dev
 
 /* SITE INFO */
 Built with: Eleventy (11ty) static site generator
 Design:     Fluent 2 Design System
-Hosting:   GitHub Pages (or similar)
+Hosting:   GitHub Pages (deployed via GitHub Actions)
 License:   MIT License for site content (unless otherwise noted)
 Goal:      Share practical software engineering knowledge and TerraPDF development notes
-Last update: 2026-05-29
+Last update: 2026-12-18
 
 /* TECHNOLOGY STACK */
 Primary:   C#, ASP.NET Core, HTML5, CSS3, JavaScript

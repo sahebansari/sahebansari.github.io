@@ -2,77 +2,76 @@
 
 ## Project Overview
 
-This is a modern personal blogging website built with HTML5, Tailwind CSS, and vanilla JavaScript. It's optimized for GitHub Pages hosting and requires no build process.
+sahebansari.com - Saheb Ansari's personal technical blog. Built with Eleventy 3
+(static site generator), Nunjucks templates, and Markdown posts. Styling is a
+custom Fluent 2-inspired design system written in plain CSS (no Tailwind, no CSS
+framework, no bundler). Deployed to GitHub Pages via GitHub Actions on every
+push to main. Custom domain: sahebansari.com (src/CNAME).
 
 ## Technical Stack
 
-- **Frontend**: HTML5, Tailwind CSS (CDN), Vanilla JavaScript
-- **Hosting**: GitHub Pages
-- **No Backend**: Pure static site
-- **No Build Process**: Works directly with Tailwind CDN
+- **Generator**: Eleventy 3 (@11ty/eleventy), configured in .eleventy.js
+- **Templating**: Nunjucks (.njk); Markdown posts render through Nunjucks
+- **Styling**: hand-written CSS - src/assets/css/fluent2-tokens.css (tokens,
+  components, forms, dark mode) + src/assets/css/style.css (page layouts).
+  A few Tailwind-style utility classes (.flex, .items-center, .gap-*) are
+  defined locally in the tokens file.
+- **JavaScript**: vanilla - src/assets/js/theme.js (theme toggle, navbar
+  scroll state). Theme preference persists in localStorage.
+- **Generated images**: scripts/generate-og.js (1200x630 OG card per post +
+  default) and scripts/generate-banner.js (homepage TerraFluent banner) run
+  from the eleventy.before hook, rasterizing SVG with @resvg/resvg-js and
+  bundled Inter fonts. Nothing binary is committed.
+- **Analytics**: Google Analytics; ID lives in src/_data/site.json.
+- **Hosting**: GitHub Pages via .github/workflows/pages.yml (Node 22,
+  npm ci, npm run build, deploy _site/).
 
-## Key Features
+## Commands
 
-- Dark mode toggle with persistence
-- Responsive mobile-first design
-- Blog post management system
-- SEO-optimized with meta tags
-- Social sharing capabilities
-- Accessibility focused (WCAG)
+- npm run start - dev server at http://localhost:8080
+- npm run build - clean + build to _site/
+- npm run watch - watch mode
+- npm run og / npm run banner - regenerate generated images standalone
 
 ## File Structure
 
-- `index.html` - Home page with blog listings
-- `about.html` - Author/about page
-- `posts/` - Individual blog post HTML files
-- `assets/css/style.css` - Custom Tailwind utilities
-- `assets/js/theme.js` - Dark mode functionality
-- `assets/js/posts.js` - Blog post data and loading
-- `README.md` - Comprehensive documentation
+- src/index.njk - homepage
+- src/pages/ - about, blog, contact, privacy, copyright (explicit permalinks)
+- src/posts/ - Markdown blog posts
+- src/_includes/layouts/ - base.njk (head/SEO/nav/footer), post.njk
+- src/_includes/post-card.njk - reusable post card
+- src/_data/site.json - site data (GA ID)
+- src/assets/ - css/, js/, images/
+- src/sitemap.njk, robots.njk, llms.njk, feed.njk - SEO/discovery output
+- scripts/ - image generators + bundled fonts
+- _site/ - generated output (gitignored)
 
 ## Customization Guidelines
 
-### Adding Blog Posts
-1. Create new HTML in `posts/post-N.html`
-2. Use existing post as template
-3. Add entry to blogPosts array in `assets/js/posts.js`
-
-### Updating Content
-- Edit `index.html` for home page
-- Edit `about.html` for author page
-- Update footer links in both files
-- Modify social links as needed
+### Adding a blog post
+1. Create src/posts/<slug>.md with front matter: layout: post, category,
+   title, author, authorRole, date, optional updated, image, readingTime,
+   excerpt.
+2. Posts join the posts collection (newest first) and render through post.njk;
+   the OG card generates automatically at build time.
 
 ### Styling
-- Use Tailwind utility classes in HTML
-- Add custom styles to `assets/css/style.css`
-- Dark mode: use `dark:` prefix for dark mode classes
+- Tokens/components go in fluent2-tokens.css; page layout goes in style.css.
+- Dark mode works off the data-theme attribute on <body>.
 
-## Deployment Instructions
-
-1. Push to GitHub repository
-2. Enable Pages in repository settings
-3. Select `main` branch as source
-4. Site deployed at `https://username.github.io/sahebansari.com`
-
-## Performance Considerations
-
-- Tailwind CDN for minimal initial setup
-- Can be optimized with build process later
-- Lazy loading for images
-- No external JavaScript dependencies beyond Tailwind
-- Fast load times under 1-2 seconds
-
-## Development
-
-No local development server required, but optional:
-- `python -m http.server 8000`
-- `npx http-server`
-- Direct file opening in browser
+### SEO
+- base.njk emits canonical URLs, Open Graph/Twitter cards, and JSON-LD
+  (Person, BlogPosting/WebPage, WebSite, BreadcrumbList). Keep new pages
+  consistent with that pattern.
 
 ## Important Notes
 
-- All content is static HTML/CSS/JS
-- No database or backend required
-- Theme preference stored in localStorage
-- Blog posts managed via JSON array in posts.js
+- No CSS framework, bundler, or runtime dependencies - the site is
+  intentionally plain HTML/CSS/vanilla JS built by Eleventy only.
+- Do not commit generated files (_site/, generated PNGs) - build artifacts.
+- Post thumbnails currently use picsum.photos placeholders (known gap).
+
+## Development
+
+- npm install once, then npm start.
+- On Windows PowerShell, if script execution blocks npm, use npm.cmd run build.
