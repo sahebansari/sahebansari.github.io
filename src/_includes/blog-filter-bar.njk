@@ -1,0 +1,11 @@
+{# Filter bar for the blog index and its category/topic views. Every chip is a
+   real link to a generated page, so filtering works without JavaScript. #}
+<nav class="blog-filter" aria-label="Filter posts by category">
+    <span class="blog-filter__label">Filter by category</span>
+    <div class="topics__grid blog-filter__chips">
+        <a href="/blog/" class="topic-chip{% if not page.url or page.url == '/blog/' %} is-active{% endif %}"><span class="topic-chip__icon">✳️</span> All posts</a>
+        {%- for cat in collections.postsByCategory %}
+        <a href="/blog/category/{{ cat.slug }}/" class="topic-chip{% if page.url == '/blog/category/' + cat.slug + '/' %} is-active{% endif %}">{{ cat.name }} <span class="topic-chip__count">{{ cat.count }}</span></a>
+        {%- endfor %}
+    </div>
+</nav>

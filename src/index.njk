@@ -273,12 +273,9 @@ description: "Personal website of Saheb Ansari, software engineer and technical 
             </div>
         </div>
         <div class="topics__grid">
-            <a href="/blog/" class="topic-chip"><span class="topic-chip__icon">📄</span> TerraPDF &amp; PDF Generation</a>
-            <a href="/blog/" class="topic-chip"><span class="topic-chip__icon">⚙️</span> ASP.NET Core &amp; APIs</a>
-            <a href="/blog/" class="topic-chip"><span class="topic-chip__icon">🧱</span> Architecture &amp; Clean Code</a>
-            <a href="/blog/" class="topic-chip"><span class="topic-chip__icon">🎨</span> Frontend &amp; Design Systems</a>
-            <a href="/blog/" class="topic-chip"><span class="topic-chip__icon">⚡</span> Performance &amp; Accessibility</a>
-            <a href="/blog/" class="topic-chip"><span class="topic-chip__icon">🛠️</span> Tooling &amp; Workflows</a>
+            {%- for topic in collections.postsByTopic %}
+            <a href="/blog/topic/{{ topic.slug }}/" class="topic-chip"><span class="topic-chip__icon">{{ topic.icon }}</span> {{ topic.label | safe }}</a>
+            {%- endfor %}
         </div>
     </div>
 </section>

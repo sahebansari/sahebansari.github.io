@@ -1,0 +1,39 @@
+---
+layout: base
+pageType: blog
+pagination:
+  data: collections.postsByTopic
+  size: 1
+  alias: group
+  addAllPagesToCollections: true
+permalink: "/blog/topic/{{ group.slug }}/"
+eleventyComputed:
+  title: "{{ group.label | safe }}"
+  description: "{{ group.description }}"
+---
+
+<header class="page-hero">
+    <div class="page-hero__bg" aria-hidden="true">
+        <span class="page-hero__aurora page-hero__aurora--1"></span>
+        <span class="page-hero__aurora page-hero__aurora--2"></span>
+        <span class="page-hero__grid"></span>
+    </div>
+    <div class="container page-hero__center">
+        <span class="home-eyebrow">Topic</span>
+        <h1 class="page-hero__title"><span class="home-hero__title-accent">{{ group.icon }}</span> {{ group.label }}</h1>
+        <p class="page-hero__lead">{{ group.description }}</p>
+        <p class="blog-hero-count"><strong>{{ group.posts.length }}</strong>&nbsp;article{{ 's' if group.posts.length != 1 else '' }} in this topic</p>
+    </div>
+</header>
+
+<main class="section blog-posts-page">
+    <div class="container">
+        {% include "blog-filter-bar.njk" %}
+        <div class="posts-grid">
+            {%- for post in group.posts -%}
+            {% include "post-card.njk" %}
+            {%- endfor -%}
+        </div>
+        <p class="blog-load-status"><a class="btn" href="/blog/">Back to all posts</a></p>
+    </div>
+</main>

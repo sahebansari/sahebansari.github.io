@@ -1,0 +1,69 @@
+{
+  "topics": [
+    {
+      "slug": "terra-pdf",
+      "label": "TerraPDF & PDF Generation",
+      "icon": "📄",
+      "description": "Zero-dependency PDF generation in C# — invoices, encryption, library comparisons and build-your-own document pipelines.",
+      "posts": [
+        "building-pdf-invoice-30-lines",
+        "securing-pdf-documents-terrapdf-encryption",
+        "terrapdf-vs-itextsharp-vs-pdfsharp",
+        "zero-dependency-pdf-generation-dotnet"
+      ]
+    },
+    {
+      "slug": "aspnet-core",
+      "label": "ASP.NET Core & APIs",
+      "icon": "⚙️",
+      "description": "Minimal APIs, OpenAPI, authentication and transport security on ASP.NET Core 9.",
+      "posts": [
+        "exploring-aspnet-core-9-features",
+        "key-based-basic-authentication-aspnet-core-9",
+        "minimal-api-aspnet-core-9",
+        "openapi-support-aspnet-core-9-swagger",
+        "tls-1-2-security-web-api"
+      ]
+    },
+    {
+      "slug": "architecture",
+      "label": "Architecture & Clean Code",
+      "icon": "🧱",
+      "description": "Designing APIs that stay readable — fluent abstractions, boundaries and maintainable C#.",
+      "posts": [
+        "mastering-clean-code-csharp",
+        "introducing-terrafluent-one-fluent-api-pdf-html-docx"
+      ]
+    },
+    {
+      "slug": "frontend-design",
+      "label": "Frontend & Design Systems",
+      "icon": "🎨",
+      "description": "Fluent 2 design tokens, static site tooling and the markup that goes with them.",
+      "posts": [
+        "getting-started-with-fluent-2",
+        "static-site-generators-comparison"
+      ]
+    },
+    {
+      "slug": "performance-accessibility",
+      "label": "Performance & Accessibility",
+      "icon": "⚡",
+      "description": "Faster pages and pages everyone can use — Core Web Vitals, semantics and screen readers.",
+      "posts": [
+        "building-accessible-applications",
+        "web-performance-optimization"
+      ]
+    },
+    {
+      "slug": "tooling-workflows",
+      "label": "Tooling & Workflows",
+      "icon": "🛠️",
+      "description": "The libraries and day-to-day tools that keep a .NET developer moving.",
+      "posts": [
+        "introducing-terrafluent-chart-reporting-svg-charts-dotnet",
+        "tools-i-actually-use-daily-dotnet-developer"
+      ]
+    }
+  ]
+}

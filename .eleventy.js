@@ -4,6 +4,18 @@ const { generateBannerImage } = require("./scripts/generate-banner.js");
 const { generateFeaturedImages } = require("./scripts/generate-featured.js");
 const { generateIcons } = require("./scripts/generate-icons.js");
 
+// URL-safe slug for category names (".NET" -> "net", "Tools & Technology"
+// -> "tools-technology").
+function slugify(value) {
+  return String(value)
+    .trim()
+    .toLowerCase()
+    .replace(/^\.+|\.+$/g, "")
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 module.exports = function(eleventyConfig) {
   // Generate social share images (1200x630 PNG) into the output dir before each
   // build. Incremental (mtime-based) during --serve/--watch so rebuilds stay fast.
@@ -91,6 +103,38 @@ module.exports = function(eleventyConfig) {
     return collection
       .getFilteredByGlob("src/posts/**/*.md")
       .sort((a, b) => new Date(b.data.date) - new Date(a.data.date)); // descending: newest first
+  });
+
+  // Category and topic views for the blog. Each entry carries the posts
+  // that belong to it, so the pages can be generated with pagination.
+  eleventyConfig.addCollection("postsByCategory", function(collectionApi) {
+    const posts = collectionApi.getFilteredByGlob("src/posts/*.md");
+    const groups = new Map();
+    for (const post of posts) {
+      const category = post.data.category || "Article";
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(post);
+    }
+    return Array.from(groups.entries())
+      .map(([name, items]) => ({
+        name,
+        slug: slugify(name),
+        count: items.length,
+        posts: items.sort((a, b) => new Date(b.data.date) - new Date(a.data.date)),
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  });
+
+  eleventyConfig.addCollection("postsByTopic", function(collectionApi) {
+    const posts = collectionApi.getFilteredByGlob("src/posts/*.md");
+    const bySlug = new Map(posts.map((p) => [p.fileSlug, p]));
+    const topics = require("./src/_data/topics.json").topics;
+    return topics
+      .map((topic) => ({
+        ...topic,
+        posts: topic.posts.map((slug) => bySlug.get(slug)).filter(Boolean),
+      }))
+      .filter((topic) => topic.posts.length > 0);
   });
 
   eleventyConfig.addCollection("sitemap", function(collection) {

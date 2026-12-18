@@ -26,6 +26,7 @@ permalink: "/blog/"
 
 <main class="section blog-posts-page">
     <div class="container">
+        {% include "blog-filter-bar.njk" %}
         <div class="blog-pagination-status" aria-live="polite">
             <span id="blog-visible-count">4</span> of {{ collections.posts.length }} posts shown
             <div class="blog-pagination-track" aria-hidden="true">
