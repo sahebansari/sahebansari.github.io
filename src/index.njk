@@ -1,299 +1,260 @@
 ---
-layout: base
+layout: modern
 title: "Saheb Ansari - Author of TerraPDF"
 pageType: home
 description: "Personal website of Saheb Ansari, software engineer and technical writer — practical .NET engineering, and the author of TerraPDF and TerraFluent, zero-dependency C# libraries for PDF, HTML and DOCX generation."
 ---
+{%- set arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
+{%- set check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' -%}
 
-<!-- ============================================================
-     HERO — the person and the writing, with the suite alongside
-     ============================================================ -->
-<section class="home-hero">
-    <div class="home-hero__bg" aria-hidden="true">
-        <span class="home-hero__aurora home-hero__aurora--1"></span>
-        <span class="home-hero__aurora home-hero__aurora--2"></span>
-        <span class="home-hero__aurora home-hero__aurora--3"></span>
-        <span class="home-hero__grid"></span>
-    </div>
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__grid">
+        <div>
+            <a class="announce" href="/posts/introducing-terrafluent-chart-reporting-svg-charts-dotnet/">
+                <span class="badge">New</span>
+                <span class="announce__text">TerraFluent.Chart.Reporting — 26 SVG chart types</span>
+                <span aria-hidden="true">→</span>
+            </a>
 
-    <div class="container home-hero__inner">
-        <div class="home-hero__copy fade-in">
-            <span class="home-pill">
-                <span class="home-pill__dot"></span>
-                Software Engineer · Creator of TerraPDF &amp; TerraFluent
-            </span>
+            <h1 class="hero__title" id="hero-title">Build .NET software <span class="gradient-text">that lasts.</span></h1>
 
-            <h1 class="home-hero__title">
-                Learn. Build.
-                <span class="home-hero__title-accent">Share.</span>
-            </h1>
-
-            <p class="home-hero__lead">
-                Welcome to my digital garden — tutorials, deep dives and hard-won lessons
-                from building maintainable .NET systems. I also write and maintain
-                <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer">TerraPDF</a>
+            <p class="hero__lead">
+                Tutorials, deep dives and hard-won lessons from building maintainable .NET systems.
+                I also write and maintain <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer">TerraPDF</a>
                 and <a href="https://terrafluent.dev/" target="_blank" rel="noopener noreferrer">TerraFluent</a>,
                 zero-dependency C# libraries for generating documents.
             </p>
 
-            <div class="home-hero__actions">
-                <a href="#posts" class="btn btn--primary btn--lg home-cta">
-                    Explore Articles
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </a>
-                <a href="/about/" class="btn btn--secondary btn--lg">About Me</a>
+            <div class="hero__actions">
+                <a href="/blog/" class="btn btn--primary">Read the blog {{ arrow | safe }}</a>
+                <a href="https://terrapdf.com/" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">Explore TerraPDF</a>
             </div>
 
-            <dl class="home-stats">
-                <div class="home-stat">
-                    <dt class="home-stat__num">{{ collections.posts | length }}<span>+</span></dt>
-                    <dd class="home-stat__label">Articles published</dd>
-                </div>
-                <div class="home-stat">
-                    <dt class="home-stat__num">0</dt>
-                    <dd class="home-stat__label">Runtime dependencies</dd>
-                </div>
-                <div class="home-stat">
-                    <dt class="home-stat__num">.NET&nbsp;8<span>·9·10</span></dt>
-                    <dd class="home-stat__label">Fully supported</dd>
-                </div>
-                <div class="home-stat">
-                    <dt class="home-stat__num">5</dt>
-                    <dd class="home-stat__label">Open-source packages</dd>
-                </div>
+            <div class="install">
+                <span class="install__prompt" aria-hidden="true">$</span>
+                <code>dotnet add package TerraPDF</code>
+                <button type="button" class="icon-btn" data-copy="dotnet add package TerraPDF" aria-label="Copy install command">
+                    <svg class="copy-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="copy-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+            </div>
+
+            <dl class="stats">
+                <div><dt>{{ collections.posts | length }}</dt><dd>Articles published</dd></div>
+                <div><dt>0</dt><dd>Runtime dependencies</dd></div>
+                <div><dt>.NET 8–10</dt><dd>Fully supported</dd></div>
+                <div><dt>5</dt><dd>Open-source packages</dd></div>
             </dl>
         </div>
 
-        <!-- TerraFluent suite banner (generated by scripts/generate-banner.js) -->
-        <div class="home-hero__visual fade-in delay-200">
-            <a class="hero-banner" href="https://terrafluent.dev/" target="_blank" rel="noopener noreferrer">
-                <img src="/assets/images/terrafluent-banner.png"
-                     alt="TerraFluent — a zero-dependency .NET reporting suite that generates PDF, HTML and DOCX documents plus SVG charts from one fluent API. Packages: TerraFluent.Pdf.Reporting, TerraFluent.Html.Reporting, TerraFluent.Docx.Reporting and TerraFluent.Chart.Reporting. MIT licensed, cross-platform, .NET 8, 9 and 10."
-                     width="1200" height="1080" fetchpriority="high" decoding="async"
-                     class="hero-banner__img">
-                <span class="hero-banner__badge">
-                    Explore the suite
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </span>
-            </a>
-        </div>
+        <figure class="code-window" aria-label="Example: generating a PDF invoice with TerraPDF">
+            <div class="code-window__bar">
+                <span class="code-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-window__file">Invoice.cs</span>
+                <span class="code-window__lang">C#</span>
+            </div>
+<pre><code><span class="tk-k">using</span> TerraPDF.Core;
+
+<span class="tk-k">var</span> pdf = <span class="tk-t">Document</span>.<span class="tk-m">Create</span>(doc =&gt;
+{
+    doc.<span class="tk-m">Page</span>(page =&gt;
+    {
+        page.<span class="tk-m">Size</span>(<span class="tk-t">PageSize</span>.A4);
+        page.<span class="tk-m">Margin</span>(<span class="tk-n">2</span>, <span class="tk-t">Unit</span>.Centimetre);
+
+        page.<span class="tk-m">Header</span>().<span class="tk-m">Column</span>(h =&gt;
+            h.<span class="tk-m">Item</span>().<span class="tk-m">Text</span>(<span class="tk-s">"INVOICE"</span>).<span class="tk-m">Bold</span>().<span class="tk-m">FontSize</span>(<span class="tk-n">22</span>));
+
+        page.<span class="tk-m">Footer</span>().<span class="tk-m">AlignCenter</span>().<span class="tk-m">Text</span>(t =&gt;
+        {
+            t.<span class="tk-m">Span</span>(<span class="tk-s">"Page "</span>); t.<span class="tk-m">CurrentPageNumber</span>();
+        });
+    });
+}).<span class="tk-m">PublishPdf</span>();
+
+<span class="tk-t">File</span>.<span class="tk-m">WriteAllBytes</span>(<span class="tk-s">"invoice.pdf"</span>, pdf);</code></pre>
+            <figcaption class="code-window__out"><b>✓</b> invoice.pdf · zero dependencies, no native binaries</figcaption>
+        </figure>
     </div>
 </section>
 
-<!-- ============================================================
-     TECH MARQUEE
-     ============================================================ -->
-<div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-        {% set techList = ["C#", ".NET 8 / 9 / 10", "ASP.NET Core", "Clean Architecture", "TerraPDF", "TerraFluent", "PDF Generation", "DOCX Reporting", "Minimal APIs", "OpenAPI", "Accessibility", "Performance", "Design Systems", "Fluent 2"] %}
-        {% for tech in techList %}
-        <span class="marquee__item">{{ tech }}</span>
-        {% if not loop.last %}<span class="marquee__sep">◆</span>{% endif %}
-        {% endfor %}
-    </div>
-</div>
-
-<!-- ============================================================
-     LATEST WRITING — the point of the site, so it leads
-     ============================================================ -->
-<section id="posts" class="section">
+<section class="section" aria-labelledby="latest-title">
     <div class="container">
-        <div class="home-section-head">
+        <div class="section-head">
             <div>
-                <span class="home-eyebrow">From the blog</span>
-                <h2 class="home-section-title">Latest Writing</h2>
+                <span class="eyebrow">Blog</span>
+                <h2 class="section-head__title" id="latest-title">Latest articles</h2>
             </div>
-            <a href="/blog/" class="home-section-link">
-                View all posts
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
+            <a href="/blog/" class="link-arrow">View all {{ collections.posts | length }} posts →</a>
         </div>
 
-        {% set featured = collections.posts[0] %}
-        {% if featured %}
-        <a href="{{ featured.url }}" class="featured-post fade-in">
-            <div class="featured-post__media">
-                <img src="{{ featured.data.image or ('/assets/images/featured/' + featured.fileSlug + '.png') }}"
-                     alt="{{ featured.data.title }}" class="featured-post__img" loading="lazy">
+        {% set lead = collections.posts[0] %}
+        {% if lead %}
+        <article class="card card--feature">
+            <div class="card__media">
+                <img src="{{ lead.data.image or ('/assets/images/featured/' + lead.fileSlug + '.png') }}" alt="" width="1600" height="900" decoding="async">
             </div>
-            <div class="featured-post__body">
-                <div class="featured-post__meta">
-                    <span class="post-card-tag">{{ featured.data.category or 'Article' }}</span>
-                    <span class="featured-post__flag">Latest</span>
+            <div class="card__body">
+                <div class="card__row">
+                    <span class="badge">Latest</span>
+                    <span class="badge badge--neutral">{{ lead.data.category or 'Article' }}</span>
                 </div>
-                <h3 class="featured-post__title">{{ featured.data.title }}</h3>
-                <p class="featured-post__excerpt">
-                    {{ featured.data.excerpt or (featured.content | stripHtml | truncate(220)) }}
-                </p>
-                <div class="featured-post__footer">
-                    <span class="post-card-date">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        {{ featured.date | dateFilter }}
-                    </span>
-                    <span class="post-card-readtime">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                        {{ featured.data.readingTime or '5 min read' }}
-                    </span>
-                    <span class="featured-post__read">Read article →</span>
-                </div>
+                <h3 class="card__title"><a href="{{ lead.url }}">{{ lead.data.title }}</a></h3>
+                <p class="card__excerpt">{{ lead.data.excerpt or (lead.content | stripHtml | truncate(220)) }}</p>
+                <p class="meta"><time datetime="{{ lead.date | htmlDateString }}">{{ lead.date | dateFilter }}</time><span class="meta__dot" aria-hidden="true"></span><span>{{ lead.data.readingTime or '5 min read' }}</span></p>
             </div>
-        </a>
+        </article>
         {% endif %}
 
-        <div class="posts-grid">
-            {%- for post in collections.posts.slice(1, 7) -%}
-            {% set postCardClass = "post-card fade-in" %}
-            {% set delayClass = " delay-" + (loop.index0 * 100)|string %}
-            {% include "post-card.njk" %}
-            {%- endfor -%}
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================
-     THE LIBRARIES — TerraFluent suite, then TerraPDF
-     ============================================================ -->
-<section class="section libs">
-    <div class="container">
-        <div class="home-section-head">
-            <div>
-                <span class="home-eyebrow">Open source</span>
-                <h2 class="home-section-title">The Libraries</h2>
-            </div>
-            <a href="https://github.com/sahebansari" target="_blank" rel="noopener noreferrer" class="home-section-link">
-                All repositories
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-        </div>
-
-        <!-- TerraFluent: the suite -->
-        <div class="lib-panel">
-            <div class="lib-panel__glow" aria-hidden="true"></div>
-
-            <div class="lib-panel__intro">
-                <div class="lib-panel__head">
-                    <img src="/assets/images/terra_fluent_logo.png" alt="" class="lib-panel__logo" loading="lazy">
-                    <div>
-                        <h3 class="lib-panel__title">TerraFluent</h3>
-                        <p class="lib-panel__tagline">One fluent API · four focused packages</p>
-                    </div>
+        <div class="card-grid">
+            {%- for post in collections.posts.slice(1, 7) %}
+            <article class="card">
+                <div class="card__media">
+                    <img src="{{ post.data.image or ('/assets/images/featured/' + post.fileSlug + '.png') }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
                 </div>
-                <p class="lib-panel__desc">
-                    A reporting suite for .NET that speaks four formats without four mental models.
-                    Advanced table layouts with merged cells and repeating headers, native barcodes
-                    and QR codes, AES-256 encryption, smart pagination, and streaming async output —
-                    cross-platform on Windows, Linux, macOS, containers and serverless.
-                </p>
-                <div class="lib-panel__actions">
-                    <a href="https://terrafluent.dev/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Visit TerraFluent</a>
-                    <a href="https://www.nuget.org/packages?q=TerraFluent" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Browse on NuGet ↗</a>
+                <div class="card__body">
+                    <div class="card__row"><span class="badge badge--neutral">{{ post.data.category or 'Article' }}</span></div>
+                    <h3 class="card__title"><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+                    <p class="card__excerpt">{{ post.data.excerpt or (post.content | stripHtml | truncate(160)) }}</p>
+                    <p class="meta"><time datetime="{{ post.date | htmlDateString }}">{{ post.date | dateFilter }}</time><span class="meta__dot" aria-hidden="true"></span><span>{{ post.data.readingTime or '5 min read' }}</span></p>
                 </div>
-            </div>
-
-            <ul class="pkg-list">
-                <li class="pkg-row">
-                    <span class="pkg-row__badge pkg-row__badge--pdf">PDF</span>
-                    <span class="pkg-row__body">
-                        <span class="pkg-row__name">TerraFluent.Pdf.Reporting</span>
-                        <span class="pkg-row__note">Pure C# engine · AES-256 · .NET 8/9/10</span>
-                    </span>
-                    <span class="pkg-row__ver">2.2.1</span>
-                </li>
-                <li class="pkg-row">
-                    <span class="pkg-row__badge pkg-row__badge--html">HTML</span>
-                    <span class="pkg-row__body">
-                        <span class="pkg-row__name">TerraFluent.Html.Reporting</span>
-                        <span class="pkg-row__note">Paginated, print-ready · netstandard2.0+</span>
-                    </span>
-                    <span class="pkg-row__ver">1.2.0</span>
-                </li>
-                <li class="pkg-row">
-                    <span class="pkg-row__badge pkg-row__badge--docx">DOCX</span>
-                    <span class="pkg-row__body">
-                        <span class="pkg-row__name">TerraFluent.Docx.Reporting</span>
-                        <span class="pkg-row__note">Native Open XML Word · netstandard2.0+</span>
-                    </span>
-                    <span class="pkg-row__ver">1.4.0</span>
-                </li>
-                <li class="pkg-row pkg-row--new">
-                    <span class="pkg-row__badge pkg-row__badge--svg">SVG</span>
-                    <span class="pkg-row__body">
-                        <span class="pkg-row__name">TerraFluent.Chart.Reporting <span class="pkg-row__flag">New</span></span>
-                        <span class="pkg-row__note">26 chart types, zero JS · netstandard2.0+</span>
-                    </span>
-                    <span class="pkg-row__ver">2.1.0</span>
-                </li>
-            </ul>
-        </div>
-
-        <!-- TerraPDF: the focused one -->
-        <div class="lib-strip">
-            <div class="lib-strip__main">
-                <div class="lib-strip__head">
-                    <img src="https://github.com/sahebansari/TerraPDF/raw/master/logo.png"
-                         alt="" class="lib-strip__logo" loading="lazy">
-                    <div>
-                        <h3 class="lib-strip__title">TerraPDF <span class="lib-strip__ver">v2.5.1</span></h3>
-                        <p class="lib-strip__tagline">When PDF is all you need</p>
-                    </div>
-                </div>
-                <p class="lib-strip__desc">
-                    The focused, single-package PDF generator that started it all. Invoices, reports,
-                    contracts and certificates from a fluent, code-first API — tables, an automatic
-                    table of contents, barcodes and QR codes, AES-256 encryption, a vector canvas,
-                    and custom TrueType fonts with full Unicode including Devanagari shaping.
-                </p>
-                <div class="lib-strip__actions">
-                    <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Visit TerraPDF</a>
-                    <a href="https://www.nuget.org/packages/TerraPDF/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">NuGet ↗</a>
-                    <a href="https://github.com/sahebansari/TerraPDF" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">GitHub ↗</a>
-                </div>
-            </div>
-            <ul class="lib-strip__badges">
-                <li>.NET 8 · 9 · 10</li>
-                <li>MIT licensed</li>
-                <li>Zero dependencies</li>
-                <li>AES-256</li>
-                <li>Unicode fonts</li>
-                <li>Vector canvas</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================
-     TOPICS RAIL
-     ============================================================ -->
-<section class="section topics">
-    <div class="container">
-        <div class="home-section-head home-section-head--center">
-            <div>
-                <span class="home-eyebrow">Explore by theme</span>
-                <h2 class="home-section-title">What I Write About</h2>
-            </div>
-        </div>
-        <div class="topics__grid">
-            {%- for topic in collections.postsByTopic %}
-            <a href="/blog/topic/{{ topic.slug }}/" class="topic-chip"><span class="topic-chip__icon">{{ topic.icon }}</span> {{ topic.label | safe }}</a>
+            </article>
             {%- endfor %}
         </div>
     </div>
 </section>
 
-<!-- ============================================================
-     CLOSING CTA
-     ============================================================ -->
-<section class="home-cta-band">
-    <div class="container home-cta-band__inner">
-        <div class="home-cta-band__glow" aria-hidden="true"></div>
-        <h2 class="home-cta-band__title">Let's build something worth reading about.</h2>
-        <p class="home-cta-band__text">
-            New tutorials, deep dives, and release notes for TerraPDF and TerraFluent
-            land here regularly. Read the latest, or reach out if you'd like to collaborate.
-        </p>
-        <div class="home-cta-band__actions">
-            <a href="/blog/" class="btn btn--lg home-cta-band__primary">Start reading</a>
-            <a href="/contact/" class="btn btn--lg home-cta-band__ghost">Get in touch</a>
+<section class="section band" aria-labelledby="libs-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Open source</span>
+                <h2 class="section-head__title" id="libs-title">Libraries I build and maintain</h2>
+                <p class="section-head__sub">MIT licensed, zero dependencies, cross-platform on .NET 8, 9 and 10.</p>
+            </div>
+            <a href="https://github.com/sahebansari" class="link-arrow" target="_blank" rel="noopener noreferrer">All repositories ↗</a>
+        </div>
+
+        <div class="libs">
+            <article class="lib">
+                <div class="lib__head">
+                    <img src="/assets/images/terra_fluent_logo.png" alt="" width="48" height="48" class="lib__logo" loading="lazy">
+                    <div>
+                        <h3 class="lib__name">TerraFluent <span class="badge badge--neutral">Suite</span></h3>
+                        <p class="lib__tag">One fluent API · four focused packages</p>
+                    </div>
+                </div>
+                <p class="lib__desc">
+                    A reporting suite for .NET that speaks four formats without four mental models.
+                    Advanced table layouts with merged cells and repeating headers, native barcodes
+                    and QR codes, AES-256 encryption, smart pagination, and streaming async output —
+                    cross-platform on Windows, Linux, macOS, containers and serverless.
+                </p>
+                <ul class="pkgs">
+                    <li class="pkg">
+                        <span class="pkg__chip pkg__chip--pdf">PDF</span>
+                        <span><span class="pkg__name">TerraFluent.<wbr>Pdf.<wbr>Reporting</span><span class="pkg__note">Pure C# engine · AES-256 · .NET 8/9/10</span></span>
+                        <span class="pkg__ver">2.2.1</span>
+                    </li>
+                    <li class="pkg">
+                        <span class="pkg__chip pkg__chip--html">HTML</span>
+                        <span><span class="pkg__name">TerraFluent.<wbr>Html.<wbr>Reporting</span><span class="pkg__note">Paginated, print-ready · netstandard2.0+</span></span>
+                        <span class="pkg__ver">1.2.0</span>
+                    </li>
+                    <li class="pkg">
+                        <span class="pkg__chip pkg__chip--docx">DOCX</span>
+                        <span><span class="pkg__name">TerraFluent.<wbr>Docx.<wbr>Reporting</span><span class="pkg__note">Native Open XML Word · netstandard2.0+</span></span>
+                        <span class="pkg__ver">1.4.0</span>
+                    </li>
+                    <li class="pkg">
+                        <span class="pkg__chip pkg__chip--svg">SVG</span>
+                        <span><span class="pkg__name">TerraFluent.<wbr>Chart.<wbr>Reporting <span class="badge">New</span></span><span class="pkg__note">26 chart types, zero JS · netstandard2.0+</span></span>
+                        <span class="pkg__ver">2.1.0</span>
+                    </li>
+                </ul>
+                <div class="lib__actions">
+                    <a href="https://terrafluent.dev/" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Visit TerraFluent {{ arrow | safe }}</a>
+                    <a href="https://www.nuget.org/packages?q=TerraFluent" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">NuGet ↗</a>
+                </div>
+            </article>
+
+            <article class="lib">
+                <div class="lib__head">
+                    <img src="https://github.com/sahebansari/TerraPDF/raw/master/logo.png" alt="" width="48" height="48" class="lib__logo" loading="lazy">
+                    <div>
+                        <h3 class="lib__name">TerraPDF <span class="badge badge--neutral">v2.5.1</span></h3>
+                        <p class="lib__tag">When PDF is all you need</p>
+                    </div>
+                </div>
+                <p class="lib__desc">
+                    The focused, single-package PDF generator that started it all. Invoices, reports,
+                    contracts and certificates from a fluent, code-first API.
+                </p>
+                <ul class="checks">
+                    <li>{{ check | safe }} Tables &amp; auto TOC</li>
+                    <li>{{ check | safe }} Barcodes &amp; QR codes</li>
+                    <li>{{ check | safe }} AES-256 encryption</li>
+                    <li>{{ check | safe }} Vector canvas</li>
+                    <li>{{ check | safe }} Unicode TrueType fonts</li>
+                    <li>{{ check | safe }} Devanagari shaping</li>
+                    <li>{{ check | safe }} Zero dependencies</li>
+                    <li>{{ check | safe }} MIT licensed</li>
+                </ul>
+                <ul class="tags" aria-label="Typical documents">
+                    <li>Invoices</li><li>Reports</li><li>Contracts</li><li>Certificates</li>
+                </ul>
+                <div class="install">
+                    <span class="install__prompt" aria-hidden="true">$</span>
+                    <code>dotnet add package TerraPDF</code>
+                    <button type="button" class="icon-btn" data-copy="dotnet add package TerraPDF" aria-label="Copy install command">
+                        <svg class="copy-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <svg class="copy-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                </div>
+                <div class="lib__actions">
+                    <a href="https://terrapdf.com/" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Visit TerraPDF {{ arrow | safe }}</a>
+                    <a href="https://www.nuget.org/packages/TerraPDF/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">NuGet ↗</a>
+                    <a href="https://github.com/sahebansari/TerraPDF" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="topics-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Topics</span>
+                <h2 class="section-head__title" id="topics-title">What I write about</h2>
+            </div>
+        </div>
+        <ul class="topic-grid">
+            {%- for topic in collections.postsByTopic %}
+            <li>
+                <a href="/blog/topic/{{ topic.slug }}/" class="topic">
+                    <span class="topic__icon" aria-hidden="true">{{ topic.icon }}</span>
+                    <span>
+                        <span class="topic__name">{{ topic.label | safe }}</span>
+                        <span class="topic__desc">{{ topic.description }}</span>
+                        <span class="topic__count">{{ topic.posts.length }} article{{ 's' if topic.posts.length != 1 }} →</span>
+                    </span>
+                </a>
+            </li>
+            {%- endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="container" aria-labelledby="cta-title">
+    <div class="cta">
+        <span class="eyebrow">Get in touch</span>
+        <h2 class="cta__title" id="cta-title">Have a question or a project in mind?</h2>
+        <p class="cta__text">Ask about TerraPDF or TerraFluent, suggest a topic, or reach out about speaking and collaboration. I usually reply within a couple of days.</p>
+        <div class="hero__actions">
+            <a href="/contact/" class="btn btn--primary">Contact me {{ arrow | safe }}</a>
+            <a href="/about/" class="btn btn--secondary">About me</a>
         </div>
     </div>
 </section>
