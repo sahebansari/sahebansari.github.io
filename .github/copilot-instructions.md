@@ -77,9 +77,10 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 - Everything goes in site.css; use its tokens, not raw values.
 - Pages render inside base.njk's <main> (never add another). Inner pages start
   with <header class="page-head"> and continue in <section class="section">
-  blocks; long text goes in .prose (46rem measure); blog posts add
-  .prose--wide to span the full container width. Markdown tables are wrapped
-  in a scrolling .table-wrap by a markdown-it rule in .eleventy.js.
+  blocks; long text goes in .prose (46rem measure); blog posts use
+  .prose--wide for full-width content, with narrower centered code windows.
+  Markdown tables are wrapped in a scrolling .table-wrap by a markdown-it
+  rule in .eleventy.js.
 - Dark mode works off the data-theme attribute on <html>, set by an inline
   script in head-seo.njk before first paint (no flash); site.js syncs the
   toggle and persists the choice.

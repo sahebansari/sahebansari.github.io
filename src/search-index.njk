@@ -1,0 +1,17 @@
+---
+permalink: /search-index.json
+eleventyExcludeFromCollections: true
+---
+[
+{%- for post in collections.posts %}
+    {%- set title = post.data.title %}
+    {%- set excerpt = post.data.excerpt or "" %}
+    {%- set category = post.data.category or "Article" %}
+    {
+        "title": {{ title | json | safe }},
+        "excerpt": {{ excerpt | json | safe }},
+        "category": {{ category | json | safe }},
+        "url": {{ post.url | json | safe }}
+    }{% if not loop.last %},{% endif %}
+{%- endfor %}
+]

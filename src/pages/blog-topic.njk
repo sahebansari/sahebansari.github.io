@@ -16,7 +16,7 @@ eleventyComputed:
     {% include "page-head-bg.njk" %}
     <div class="container page-head__inner">
         <span class="eyebrow">Topic</span>
-        <h1 class="page-head__title"><span class="page-head__icon" aria-hidden="true">{{ group.icon }}</span> {{ group.label }}</h1>
+        <h1 class="page-head__title"><span class="page-head__icon" aria-hidden="true">{{ group.icon | topicIcon | safe }}</span> {{ group.label }}</h1>
         <p class="page-head__lead">{{ group.description }}</p>
         {% include "blog-filter-bar.njk" %}
     </div>

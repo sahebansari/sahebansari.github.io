@@ -57,6 +57,11 @@ highlightCode: true
         <img src="{{ image or ('/assets/images/featured/' + page.fileSlug + '.png') }}" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
     </figure>
 
+    <nav class="article-toc" data-article-toc aria-label="On this page" hidden>
+        <h2>In this article</h2>
+        <ol></ol>
+    </nav>
+
     <article class="prose prose--wide">
         {{ content | safe }}
     </article>
@@ -84,14 +89,15 @@ highlightCode: true
     </footer>
 </div>
 
-{%- set related = collections.posts | relatedPosts(page.url, category, 3) %}
+{%- set relatedTopic = collections.postsByTopic | topicForPost(page.fileSlug) %}
+{%- set related = collections.posts | relatedPosts(page.url, category, collections.postsByTopic, page.fileSlug, 3) %}
 {%- if related.length %}
 <section class="section" aria-labelledby="related-title">
     <div class="container">
         <div class="section-head">
             <div>
                 <span class="eyebrow">Keep reading</span>
-                <h2 class="section-head__title" id="related-title">More <span class="gradient-text">articles</span></h2>
+                <h2 class="section-head__title" id="related-title">{% if relatedTopic %}More on <span class="gradient-text">{{ relatedTopic.label }}</span>{% else %}More <span class="gradient-text">articles</span>{% endif %}</h2>
             </div>
             <a href="/blog/" class="btn btn--secondary">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>

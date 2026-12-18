@@ -17,12 +17,31 @@ permalink: "/blog/"
 
 <section class="section" aria-label="All articles">
     <div class="container">
-        <div class="post-grid">
+        <div class="blog-tools">
+            <div class="post-search" data-post-search hidden>
+                <div class="post-search__controls">
+                    <svg class="post-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    <input id="post-search" class="form-input" type="search" placeholder="Search titles, summaries, and categories" aria-label="Search articles" aria-controls="post-results" aria-describedby="post-search-count">
+                    <button class="post-search__clear" type="button" data-search-clear aria-label="Clear search" title="Clear search" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <p id="post-search-count" class="post-search__count" role="status" aria-live="polite"></p>
+            </div>
+            <p class="post-search__error" data-search-error role="status" hidden>Search is temporarily unavailable. You can still browse all articles below.</p>
+        </div>
+        <p class="post-search__empty" data-search-empty hidden>No articles match that search. Try another term or clear your search.</p>
+        <div class="post-grid" id="post-results">
             {%- for post in collections.posts %}
             {%- set cardEager = loop.index <= 3 %}
             {%- set cardHeading = 'h2' %}
             {% include "post-card.njk" %}
             {%- endfor %}
         </div>
+        <div class="post-pagination" data-post-pagination hidden>
+            <p class="post-pagination__status" data-post-pagination-status role="status" aria-live="polite"></p>
+            <button class="btn btn--secondary" type="button" data-load-more hidden>Load more articles</button>
+        </div>
+        <p class="feed-prompt">Prefer a feed reader? <a href="/feed/">Learn how to follow new articles with RSS</a>.</p>
     </div>
 </section>

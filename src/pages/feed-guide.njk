@@ -1,0 +1,32 @@
+---
+layout: base
+title: "Follow by RSS"
+pageType: feed
+description: "Follow Saheb Ansari's latest articles in your RSS reader. The feed includes full article text and updates whenever a new post is published."
+permalink: /feed/
+---
+<header class="page-head">
+    {% include "page-head-bg.njk" %}
+    <div class="container page-head__inner">
+        <span class="eyebrow">RSS</span>
+        <h1 class="page-head__title">Follow along, <span class="gradient-text">your way.</span></h1>
+        <p class="page-head__lead">Get new articles in your feed reader—no newsletter signup required.</p>
+        <div class="page-head__actions">
+            <a href="/feed.xml" class="btn btn--primary btn--lg">Open the RSS feed</a>
+        </div>
+    </div>
+</header>
+
+<section class="section" aria-labelledby="rss-how-title">
+    <div class="container">
+        <article class="prose">
+            <h2 id="rss-how-title">How to subscribe</h2>
+            <ol>
+                <li>Open your preferred RSS reader.</li>
+                <li>Choose its option to add a feed, then paste <a href="https://sahebansari.com/feed.xml">https://sahebansari.com/feed.xml</a>.</li>
+                <li>New articles will appear in your reader when they are published.</li>
+            </ol>
+            <p>The feed includes each article’s full text, so you can read it in your feed reader without visiting the site.</p>
+        </article>
+    </div>
+</section>

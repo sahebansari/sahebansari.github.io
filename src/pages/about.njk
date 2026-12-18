@@ -128,7 +128,7 @@ permalink: /about/
             {%- for topic in collections.postsByTopic %}
             <li>
                 <a href="/blog/topic/{{ topic.slug }}/" class="topic">
-                    <span class="topic__icon" aria-hidden="true">{{ topic.icon }}</span>
+                    <span class="topic__icon" aria-hidden="true">{{ topic.icon | topicIcon | safe }}</span>
                     <span class="topic__name">{{ topic.label }}</span>
                     <span class="topic__desc">{{ topic.description }}</span>
                     <span class="topic__count">{{ topic.posts.length }} article{{ 's' if topic.posts.length != 1 }}</span>

@@ -152,15 +152,15 @@ document.addEventListener('DOMContentLoaded', function() {
             })
             .then(response => {
                 if (response.ok) {
-                    showStatus('success', '✓ Message sent successfully! I\'ll get back to you soon.');
+                    showStatus('success', 'Message sent successfully! I\'ll get back to you soon.');
                     form.reset();
                     charCount.textContent = '0 / 5000 characters';
                 } else {
-                    showStatus('error', '✗ Something went wrong. Please try again.');
+                    showStatus('error', 'Something went wrong. Please try again.');
                 }
             })
             .catch(error => {
-                showStatus('error', '✗ Network error. Please check your connection.');
+                showStatus('error', 'Network error. Please check your connection.');
             })
             .finally(() => {
                 submitBtn.disabled = false;

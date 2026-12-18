@@ -3,7 +3,7 @@
     {
       "slug": "terra-pdf",
       "label": "TerraPDF & PDF Generation",
-      "icon": "📄",
+      "icon": "document",
       "description": "Zero-dependency PDF generation in C# — invoices, encryption, library comparisons and build-your-own document pipelines.",
       "posts": [
         "building-pdf-invoice-30-lines",
@@ -15,7 +15,7 @@
     {
       "slug": "aspnet-core",
       "label": "ASP.NET Core & APIs",
-      "icon": "⚙️",
+      "icon": "settings",
       "description": "Minimal APIs, OpenAPI, authentication and transport security on ASP.NET Core 9.",
       "posts": [
         "exploring-aspnet-core-9-features",
@@ -28,7 +28,7 @@
     {
       "slug": "architecture",
       "label": "Architecture & Clean Code",
-      "icon": "🧱",
+      "icon": "blocks",
       "description": "Designing APIs that stay readable — fluent abstractions, boundaries and maintainable C#.",
       "posts": [
         "mastering-clean-code-csharp",
@@ -38,7 +38,7 @@
     {
       "slug": "frontend-design",
       "label": "Frontend & Design Systems",
-      "icon": "🎨",
+      "icon": "palette",
       "description": "Fluent 2 design tokens, static site tooling and the markup that goes with them.",
       "posts": [
         "getting-started-with-fluent-2",
@@ -48,7 +48,7 @@
     {
       "slug": "performance-accessibility",
       "label": "Performance & Accessibility",
-      "icon": "⚡",
+      "icon": "bolt",
       "description": "Faster pages and pages everyone can use — Core Web Vitals, semantics and screen readers.",
       "posts": [
         "building-accessible-applications",
@@ -58,7 +58,7 @@
     {
       "slug": "tooling-workflows",
       "label": "Tooling & Workflows",
-      "icon": "🛠️",
+      "icon": "tools",
       "description": "The libraries and day-to-day tools that keep a .NET developer moving.",
       "posts": [
         "introducing-terrafluent-chart-reporting-svg-charts-dotnet",

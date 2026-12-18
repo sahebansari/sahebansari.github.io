@@ -102,6 +102,90 @@
         });
     });
 
+    // ── Blog search: progressively enhance the complete article list ──
+    var searchPanel = document.querySelector('[data-post-search]');
+    var searchInput = document.getElementById('post-search');
+    var searchCount = document.getElementById('post-search-count');
+    var searchEmpty = document.querySelector('[data-search-empty]');
+    var searchClear = document.querySelector('[data-search-clear]');
+    var searchError = document.querySelector('[data-search-error]');
+    var pagination = document.querySelector('[data-post-pagination]');
+    var paginationStatus = document.querySelector('[data-post-pagination-status]');
+    var loadMoreButton = document.querySelector('[data-load-more]');
+    var searchCards = Array.prototype.slice.call(
+        document.querySelectorAll('#post-results > .card')
+    );
+    var pageSize = 9;
+    var visibleCardCount = pageSize;
+    var matchingCards = searchCards;
+    var renderPostList = function () {
+        var visibleCards = new Set(matchingCards.slice(0, visibleCardCount));
+        searchCards.forEach(function (card) {
+            card.hidden = !visibleCards.has(card);
+        });
+
+        if (pagination && paginationStatus && loadMoreButton) {
+            var visibleCount = visibleCards.size;
+            paginationStatus.textContent = 'Showing ' + visibleCount + ' of ' + matchingCards.length + ' articles';
+            loadMoreButton.hidden = visibleCount >= matchingCards.length;
+            pagination.hidden = searchCards.length <= pageSize || matchingCards.length === 0;
+        }
+    };
+
+    if (pagination && paginationStatus && loadMoreButton && searchCards.length > pageSize) {
+        pagination.hidden = false;
+        loadMoreButton.hidden = false;
+        loadMoreButton.addEventListener('click', function () {
+            visibleCardCount += pageSize;
+            renderPostList();
+        });
+        renderPostList();
+    }
+
+    if (searchPanel && searchInput && searchCount && searchEmpty && searchClear && searchError) {
+        fetch('/search-index.json')
+            .then(function (response) {
+                if (!response.ok) throw new Error('Unable to load the article search index');
+                return response.json();
+            })
+            .then(function (searchIndex) {
+                var searchablePosts = searchIndex.map(function (post) {
+                    return {
+                        url: post.url,
+                        text: [post.title, post.excerpt, post.category].join(' ').toLocaleLowerCase()
+                    };
+                });
+
+                searchPanel.hidden = false;
+                searchInput.addEventListener('input', function () {
+                    var terms = searchInput.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+                    var matches = searchablePosts.filter(function (post) {
+                        return terms.every(function (term) {
+                            return post.text.indexOf(term) !== -1;
+                        });
+                    });
+                    var matchingUrls = new Set(matches.map(function (post) { return post.url; }));
+                    matchingCards = searchCards.filter(function (card) {
+                        var link = card.querySelector('.card__title a');
+                        return link && matchingUrls.has(link.getAttribute('href'));
+                    });
+                    visibleCardCount = pageSize;
+                    renderPostList();
+                    searchCount.textContent = terms.length ? matches.length + ' articles found' : '';
+                    searchEmpty.hidden = matches.length !== 0;
+                    searchClear.hidden = terms.length === 0;
+                });
+                searchClear.addEventListener('click', function () {
+                    searchInput.value = '';
+                    searchInput.dispatchEvent(new Event('input'));
+                    searchInput.focus();
+                });
+            })
+            .catch(function () {
+                searchError.hidden = false;
+            });
+    }
+
     // ── Code windows: each <pre> in an article gets a title bar with its
     //    language and a copy button ──
     var copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -146,6 +230,37 @@
             });
         });
     });
+
+    // ── Article table of contents from the post's section headings ──
+    var toc = document.querySelector('[data-article-toc]');
+    var article = document.querySelector('.prose');
+    if (toc && article) {
+        var headings = article.querySelectorAll('h2');
+        if (headings.length >= 3) {
+            var tocList = toc.querySelector('ol');
+            Array.prototype.forEach.call(headings, function (heading) {
+                var id = heading.id;
+                if (!id) {
+                    var baseId = heading.textContent.trim().toLocaleLowerCase()
+                        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+                    id = baseId;
+                    var suffix = 2;
+                    while (document.getElementById(id)) {
+                        id = baseId + '-' + suffix++;
+                    }
+                    heading.id = id;
+                }
+
+                var item = document.createElement('li');
+                var link = document.createElement('a');
+                link.href = '#' + id;
+                link.textContent = heading.textContent.trim();
+                item.appendChild(link);
+                tocList.appendChild(item);
+            });
+            toc.hidden = false;
+        }
+    }
 
     // ── Syntax highlighting: highlight.js is deferred, so it is ready by
     //    DOMContentLoaded (only pages with code load it) ──
