@@ -742,6 +742,10 @@ main > section.section:last-of-type {
   white-space: nowrap;
 }
 
+.announce__text-short {
+  display: none;
+}
+
 .announce__arrow {
   transition: transform var(--fast) var(--ease);
 }
@@ -830,6 +834,41 @@ main > section.section:last-of-type {
 .install .icon-btn svg {
   width: 15px;
   height: 15px;
+}
+
+@media (max-width: 40rem) {
+  .announce {
+    min-height: 2.5rem;
+  }
+
+  .announce__text-full {
+    display: none;
+  }
+
+  .announce__text-short {
+    display: inline;
+  }
+
+  .announce__arrow {
+    display: none;
+  }
+
+  .hero__actions {
+    width: min(100%, 22rem);
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .install {
+    width: min(100%, 22rem);
+  }
+
+  .install code {
+    flex: 1;
+  }
 }
 
 .copy-done,

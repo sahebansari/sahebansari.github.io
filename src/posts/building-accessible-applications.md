@@ -1,7 +1,7 @@
 ---
 layout: post
 category: Accessibility
-title: Web accessibility ensures that websites are usable by everyone
+title: "Web Accessibility: Building Websites for Everyone"
 seoTitle: "Web Accessibility: Build for Everyone"
 author: Saheb Ansari
 authorRole: Technical Architect

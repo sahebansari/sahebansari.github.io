@@ -1,7 +1,7 @@
 ---
 layout: post
 category: Blogging
-title: Blogging Your Passions - Finding Creative Inspiration in Daily Life
+title: "Blogging Your Passions: Finding Inspiration in Everyday Life"
 seoTitle: "Find Blog Ideas in Daily Life"
 author: Saheb Ansari
 authorRole: Software Engineer

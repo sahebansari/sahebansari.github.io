@@ -1,7 +1,7 @@
 ---
 layout: post
 category: ASP.NET
-title: Minimal API in ASP.NET Core 9 - A Deep Dive with Benefits and Comparisons
+title: "ASP.NET Core 9 Minimal APIs: Benefits and Practical Comparisons"
 seoTitle: "ASP.NET Core 9 Minimal APIs"
 author: Saheb Ansari
 authorRole: Software Engineer

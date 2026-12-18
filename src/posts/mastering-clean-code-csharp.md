@@ -1,7 +1,7 @@
 ---
 layout: post
 category: Programming
-title: Mastering Clean Code - Best Practices for Error-free, Readable, and Lightweight C# Programming
+title: "Mastering Clean Code in C#: Practices for Readable, Reliable Software"
 seoTitle: "Clean Code Best Practices for C#"
 author: Saheb Ansari
 authorRole: Software Engineer

@@ -1,7 +1,7 @@
 ---
 layout: post
 category: Performance
-title: Website performance is crucial for user experience and SEO
+title: "Web Performance: Improving Speed, User Experience, and SEO"
 seoTitle: "Website Performance: Practical Improvements"
 author: Saheb Ansari
 authorRole: Technical Architect

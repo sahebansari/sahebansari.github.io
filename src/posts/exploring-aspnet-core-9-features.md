@@ -1,7 +1,7 @@
 ---
 layout: post
 category: ASP.NET
-title: Exploring the Unique Features of ASP.NET Core 9 - A Comprehensive Guide with Examples
+title: "Exploring ASP.NET Core 9: Features and Examples"
 seoTitle: "ASP.NET Core 9: Key Features"
 author: Saheb Ansari
 authorRole: Software Engineer
