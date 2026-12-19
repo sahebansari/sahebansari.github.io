@@ -11,9 +11,9 @@
     <link rel="stylesheet" href="/assets/css/site.css">
 
     {%- if highlightCode %}
-    <!-- Syntax highlighting, only on pages with code. Code windows are dark in
-         both themes, so one dark palette serves both. Deferred so it never
-         blocks the parser; site.js runs it once the page has loaded. -->
+    <!-- Syntax highlighting, only on pages with code. Visual Studio-style
+         token colors are applied in site.css. Deferred so it never blocks the
+         parser; site.js runs it once the page has loaded. -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
     {%- endif %}
     {%- if mermaid %}
