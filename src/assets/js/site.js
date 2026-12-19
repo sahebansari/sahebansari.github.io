@@ -34,6 +34,24 @@
         syncThemeLabel();
     }
 
+    // ── Random hero punch line on page refresh ──
+    var heroTitle = document.querySelector('[data-punch-line]');
+    var punchLineOne = document.querySelector('[data-punch-line-one]');
+    var punchLineTwo = document.querySelector('[data-punch-line-two]');
+    var punchLineData = document.getElementById('hero-punch-lines');
+    if (heroTitle && punchLineOne && punchLineTwo && punchLineData) {
+        try {
+            var punchLines = JSON.parse(punchLineData.textContent);
+            if (punchLines.length) {
+                var punchLineIndex = Math.floor(Math.random() * punchLines.length);
+                punchLineOne.textContent = punchLines[punchLineIndex].lineOne;
+                punchLineTwo.textContent = punchLines[punchLineIndex].lineTwo;
+            }
+        } catch (e) {
+            // Keep the default punch line if the embedded data cannot be parsed.
+        }
+    }
+
     // ── Mobile menu ──
     var nav = document.querySelector('.site-nav');
     var menuButton = document.getElementById('menu-toggle');
@@ -197,6 +215,7 @@
         code.classList.forEach(function (name) {
             if (name.indexOf('language-') === 0) lang = name.slice(9);
         });
+        if (lang === 'mermaid') return;
 
         var figure = document.createElement('figure');
         figure.className = 'code-block';
@@ -265,6 +284,34 @@
     // ── Syntax highlighting: highlight.js is deferred, so it is ready by
     //    DOMContentLoaded (only pages with code load it) ──
     document.addEventListener('DOMContentLoaded', function () {
+        if (window.mermaid) {
+            var dark = root.getAttribute('data-theme') === 'dark';
+            window.mermaid.initialize({
+                startOnLoad: false,
+                securityLevel: 'strict',
+                theme: dark ? 'dark' : 'neutral'
+            });
+
+            var mermaidBlocks = Array.prototype.slice.call(
+                document.querySelectorAll('.prose pre code.language-mermaid')
+            );
+            mermaidBlocks.forEach(function (code) {
+                var pre = code.closest('pre');
+                var diagram = document.createElement('div');
+                diagram.className = 'mermaid';
+                diagram.textContent = code.textContent;
+                pre.replaceWith(diagram);
+            });
+
+            if (mermaidBlocks.length && window.mermaid.run) {
+                window.mermaid.run({
+                    nodes: document.querySelectorAll('.prose .mermaid')
+                });
+            } else if (mermaidBlocks.length && window.mermaid.init) {
+                window.mermaid.init(undefined, document.querySelectorAll('.prose .mermaid'));
+            }
+        }
+
         if (!window.hljs) return;
         document.querySelectorAll('.prose pre code').forEach(function (block) {
             window.hljs.highlightElement(block);

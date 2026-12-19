@@ -22,7 +22,8 @@
         "key-based-basic-authentication-aspnet-core-9",
         "minimal-api-aspnet-core-9",
         "openapi-support-aspnet-core-9-swagger",
-        "tls-1-2-security-web-api"
+        "tls-1-2-security-web-api",
+        "building-mcp-server-dotnet-existing-api"
       ]
     },
     {

@@ -22,7 +22,7 @@
   --text-xl: 1.25rem;
   --text-2xl: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
   --text-3xl: clamp(2rem, 1.45rem + 2.2vw, 3rem);
-  --text-hero: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
+  --text-hero: clamp(1.75rem, 0.5rem + 5vw, 4.5rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -68,7 +68,7 @@
   --text: #0c0b1d;
   --text-2: #3d3b58;
   --muted: #6a6884;
-  --code-bg: #29273f;
+  --code-bg: #ffffff;
   --accent: #7c3aed;
   --accent-text: #6d28d9;
   --accent-soft: #f3eeff;
@@ -768,7 +768,7 @@ main > section.section:last-of-type {
 }
 
 .hero__lead {
-  max-width: 40rem;
+  max-width: 46rem;
   margin-top: var(--space-6);
   font-size: var(--text-lead);
   line-height: 1.65;
@@ -886,7 +886,7 @@ main > section.section:last-of-type {
    cheap to paint and never moves while scrolling. The sides fade into the
    hero; on narrow screens the SVG crops to its centre. */
 .art {
-  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  margin-top: 0;
 }
 
 .art svg {
@@ -902,7 +902,7 @@ main > section.section:last-of-type {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
-  margin: clamp(3rem, 2rem + 3vw, 4.5rem) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -966,17 +966,18 @@ main > section.section:last-of-type {
 .lib-card__icon {
   display: inline-grid;
   place-items: center;
-  min-width: 3rem;
-  height: 2rem;
-  padding-inline: var(--space-2);
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
   border-radius: var(--radius-sm);
   background: linear-gradient(135deg, var(--c1), var(--c2));
   box-shadow: 0 6px 16px -6px var(--c1);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
   color: #fff;
+}
+
+.lib-card__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .lib-card__name {
@@ -1571,13 +1572,30 @@ main > section.section:last-of-type {
 .cta {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  padding: clamp(3rem, 2rem + 5vw, 6rem) clamp(1.5rem, 1rem + 4vw, 5rem);
-  border: 1px solid var(--accent-border);
+  overflow: visible;
+  padding: 1rem;
+  border: 0;
   border-radius: var(--radius-xl);
-  background: var(--cta-bg);
-  box-shadow: 0 30px 70px -45px rgba(124, 58, 237, 0.45);
+  background: transparent;
   text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .cta {
+    padding: 3rem;
+  }
+}
+
+/* Softly blend the CTA panel into the page background. */
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--cta-bg);
+  filter: blur(28px);
+  pointer-events: none;
 }
 
 /* Dot pattern */
@@ -1742,10 +1760,8 @@ main > section.section:last-of-type {
   max-width: 24rem;
   margin-inline: auto;
   padding: var(--space-10) var(--space-8);
-  border: 1px solid var(--glass-border);
   border-radius: var(--radius-xl);
-  background: var(--glass);
-  box-shadow: var(--shadow-md);
+  background: transparent;
   text-align: center;
 }
 
@@ -2561,7 +2577,24 @@ main > section.section:last-of-type {
   margin-top: 1.75em;
 }
 
-/* Code windows keep a dark syntax palette, softened for the light theme. */
+.mermaid {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  margin-top: 1.75em;
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Code windows use a light palette in the day theme. */
 .prose pre {
   overflow-x: auto;
   padding: 1.1rem 1.25rem;
@@ -2574,6 +2607,173 @@ main > section.section:last-of-type {
   tab-size: 4;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+:root:not([data-theme="dark"]) .prose pre {
+  color: #24292f;
+  scrollbar-color: rgba(36, 41, 47, 0.28) transparent;
+}
+
+:root:not([data-theme="dark"]) .hljs {
+  color: #24292f;
+}
+
+/* Visual Studio-style token colors: light theme */
+:root:not([data-theme="dark"]) .hljs {
+  color: #000000;
+}
+
+:root:not([data-theme="dark"]) .hljs-keyword,
+:root:not([data-theme="dark"]) .hljs-selector-tag,
+:root:not([data-theme="dark"]) .hljs-literal,
+:root:not([data-theme="dark"]) .hljs-meta,
+:root:not([data-theme="dark"]) .hljs-meta .hljs-keyword,
+:root:not([data-theme="dark"]) .hljs-type,
+:root:not([data-theme="dark"]) .hljs-built_in,
+:root:not([data-theme="dark"]) .hljs-section,
+:root:not([data-theme="dark"]) .hljs-name,
+:root:not([data-theme="dark"]) .hljs-doctag,
+:root:not([data-theme="dark"]) .hljs-template-tag,
+:root:not([data-theme="dark"]) .hljs-template-variable {
+  color: #0000ff;
+}
+
+:root:not([data-theme="dark"]) .hljs-title,
+:root:not([data-theme="dark"]) .hljs-title.class_,
+:root:not([data-theme="dark"]) .hljs-title.class_.inherited__,
+:root:not([data-theme="dark"]) .hljs-title.function_,
+:root:not([data-theme="dark"]) .hljs-property,
+:root:not([data-theme="dark"]) .hljs-attr,
+:root:not([data-theme="dark"]) .hljs-attribute,
+:root:not([data-theme="dark"]) .hljs-selector-id,
+:root:not([data-theme="dark"]) .hljs-selector-class,
+:root:not([data-theme="dark"]) .hljs-selector-attr,
+:root:not([data-theme="dark"]) .hljs-variable,
+:root:not([data-theme="dark"]) .hljs-variable.language_,
+:root:not([data-theme="dark"]) .hljs-params {
+  color: #795e26;
+}
+
+:root:not([data-theme="dark"]) .hljs-string,
+:root:not([data-theme="dark"]) .hljs-regexp,
+:root:not([data-theme="dark"]) .hljs-meta .hljs-string,
+:root:not([data-theme="dark"]) .hljs-symbol,
+:root:not([data-theme="dark"]) .hljs-char.escape_,
+:root:not([data-theme="dark"]) .hljs-addition {
+  color: #a31515;
+}
+
+:root:not([data-theme="dark"]) .hljs-number {
+  color: #098658;
+}
+
+:root:not([data-theme="dark"]) .hljs-comment,
+:root:not([data-theme="dark"]) .hljs-code,
+:root:not([data-theme="dark"]) .hljs-quote,
+:root:not([data-theme="dark"]) .hljs-formula {
+  color: #008000;
+  font-style: italic;
+}
+
+:root:not([data-theme="dark"]) .hljs-tag,
+:root:not([data-theme="dark"]) .hljs-name,
+:root:not([data-theme="dark"]) .hljs-punctuation,
+:root:not([data-theme="dark"]) .hljs-subst,
+:root:not([data-theme="dark"]) .hljs-bullet,
+:root:not([data-theme="dark"]) .hljs-link {
+  color: #800000;
+}
+
+:root:not([data-theme="dark"]) .hljs-deletion {
+  color: #a31515;
+  background: #ffebe9;
+}
+
+:root:not([data-theme="dark"]) .hljs-emphasis {
+  font-style: italic;
+}
+
+:root:not([data-theme="dark"]) .hljs-strong {
+  font-weight: 700;
+}
+
+/* Visual Studio-style token colors: dark theme */
+[data-theme="dark"] .hljs {
+  color: #d4d4d4;
+}
+
+[data-theme="dark"] .hljs-keyword,
+[data-theme="dark"] .hljs-selector-tag,
+[data-theme="dark"] .hljs-literal,
+[data-theme="dark"] .hljs-meta,
+[data-theme="dark"] .hljs-meta .hljs-keyword,
+[data-theme="dark"] .hljs-type,
+[data-theme="dark"] .hljs-built_in,
+[data-theme="dark"] .hljs-section,
+[data-theme="dark"] .hljs-name,
+[data-theme="dark"] .hljs-doctag,
+[data-theme="dark"] .hljs-template-tag,
+[data-theme="dark"] .hljs-template-variable {
+  color: #569cd6;
+}
+
+[data-theme="dark"] .hljs-title,
+[data-theme="dark"] .hljs-title.class_,
+[data-theme="dark"] .hljs-title.class_.inherited__,
+[data-theme="dark"] .hljs-title.function_,
+[data-theme="dark"] .hljs-property,
+[data-theme="dark"] .hljs-attr,
+[data-theme="dark"] .hljs-attribute,
+[data-theme="dark"] .hljs-selector-id,
+[data-theme="dark"] .hljs-selector-class,
+[data-theme="dark"] .hljs-selector-attr,
+[data-theme="dark"] .hljs-variable,
+[data-theme="dark"] .hljs-variable.language_,
+[data-theme="dark"] .hljs-params {
+  color: #dcdcaa;
+}
+
+[data-theme="dark"] .hljs-string,
+[data-theme="dark"] .hljs-regexp,
+[data-theme="dark"] .hljs-meta .hljs-string,
+[data-theme="dark"] .hljs-symbol,
+[data-theme="dark"] .hljs-char.escape_,
+[data-theme="dark"] .hljs-addition {
+  color: #ce9178;
+}
+
+[data-theme="dark"] .hljs-number {
+  color: #b5cea8;
+}
+
+[data-theme="dark"] .hljs-comment,
+[data-theme="dark"] .hljs-code,
+[data-theme="dark"] .hljs-quote,
+[data-theme="dark"] .hljs-formula {
+  color: #6a9955;
+  font-style: italic;
+}
+
+[data-theme="dark"] .hljs-tag,
+[data-theme="dark"] .hljs-name,
+[data-theme="dark"] .hljs-punctuation,
+[data-theme="dark"] .hljs-subst,
+[data-theme="dark"] .hljs-bullet,
+[data-theme="dark"] .hljs-link {
+  color: #d4d4d4;
+}
+
+[data-theme="dark"] .hljs-deletion {
+  color: #f44747;
+  background: rgba(244, 71, 71, 0.12);
+}
+
+[data-theme="dark"] .hljs-emphasis {
+  font-style: italic;
+}
+
+[data-theme="dark"] .hljs-strong {
+  font-weight: 700;
 }
 
 /* Block display stops the trailing newline in each code block from
@@ -2597,6 +2797,11 @@ main > section.section:last-of-type {
   box-shadow: 0 24px 48px -30px rgba(49, 31, 120, 0.55);
 }
 
+:root:not([data-theme="dark"]) .code-block {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
 [data-theme="dark"] .code-block {
   border-color: var(--border);
 }
@@ -2615,6 +2820,12 @@ main > section.section:last-of-type {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: #a9a6cf;
+}
+
+:root:not([data-theme="dark"]) .code-block__bar {
+  border-bottom-color: var(--border);
+  background: var(--surface-2);
+  color: #57606a;
 }
 
 .code-block__dots {
@@ -2655,9 +2866,21 @@ main > section.section:last-of-type {
   transition: background var(--fast), color var(--fast), border-color var(--fast);
 }
 
+:root:not([data-theme="dark"]) .code-block__copy {
+  border-color: var(--border);
+  background: var(--surface);
+  color: #57606a;
+}
+
 .code-block__copy:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
+}
+
+:root:not([data-theme="dark"]) .code-block__copy:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .code-block__copy svg {

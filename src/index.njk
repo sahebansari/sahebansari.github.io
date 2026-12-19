@@ -23,16 +23,18 @@ description: "Saheb Ansari writes about .NET engineering and builds TerraPDF and
             <span class="announce__arrow" aria-hidden="true">→</span>
         </a>
 
-        <h1 class="hero__title" id="hero-title">
-            <span class="hero__line">Build .NET software</span>
-            <span class="hero__line gradient-text">that lasts.</span>
+        <h1 class="hero__title" id="hero-title" data-punch-line>
+            <span class="hero__line" data-punch-line-one>I build for clarity.</span>
+            <span class="hero__line gradient-text" data-punch-line-two>I learn in public.</span>
         </h1>
+        <script type="application/json" id="hero-punch-lines">{{ site.heroPunchLines | json | safe }}</script>
 
         <p class="hero__lead">
-            Tutorials, deep dives and hard-won lessons from building maintainable .NET systems.
-            I also write and maintain <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer">TerraPDF</a>
-            and <a href="https://terrafluent.dev/" target="_blank" rel="noopener noreferrer">TerraFluent</a>,
-            zero-dependency C# libraries for generating documents.
+            I'm Saheb Ansari, a software engineer and technical writer who values thoughtful architecture,
+            understandable code and work that still makes sense years later. I share what I learn through
+            practical <a href="/blog/">articles</a>, while building zero-dependency C# libraries like
+            <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer">TerraPDF</a>
+            and <a href="https://terrafluent.dev/" target="_blank" rel="noopener noreferrer">TerraFluent</a>.
         </p>
 
         <div class="hero__actions">
@@ -176,19 +178,33 @@ description: "Saheb Ansari writes about .NET engineering and builds TerraPDF and
         </div>
 
         {%- set libCards = [
-            { kind: "terrapdf", icon: "PDF", name: "TerraPDF", href: "https://terrapdf.com/", url: "terrapdf.com", desc: "Clean PDFs straight from C#: invoices, reports, tables, QR codes, custom fonts and AES-256 encryption." },
-            { kind: "pdf", icon: "PDF", name: "TerraFluent.<wbr>Pdf.<wbr>Reporting", href: "https://terrafluent.dev/pdf/", url: "terrafluent.dev/pdf", desc: "True PDF 1.7 files from a pure managed C# engine, with no native binaries." },
-            { kind: "html", icon: "HTML", name: "TerraFluent.<wbr>Html.<wbr>Reporting", href: "https://terrafluent.dev/html/", url: "terrafluent.dev/html", desc: "Paginated, print-ready HTML reports, with no PDF engine required." },
-            { kind: "docx", icon: "DOCX", name: "TerraFluent.<wbr>Docx.<wbr>Reporting", href: "https://terrafluent.dev/docx/", url: "terrafluent.dev/docx", desc: "Native Word documents written directly as Open XML, no Word install needed." },
-            { kind: "svg", icon: "SVG", name: "TerraFluent.<wbr>Chart.<wbr>Reporting", href: "https://terrafluent.dev/chart/", url: "terrafluent.dev/chart", desc: "26 chart types rendered server-side as self-contained SVG, with zero JavaScript.", isNew: true },
-            { kind: "barcode", icon: "QR", name: "TerraFluent.<wbr>Barcode", href: "https://terrafluent.dev/barcode/", url: "terrafluent.dev/barcode", desc: "Twenty linear, 2D and postal symbologies, QR codes included, as PNG, JPEG or SVG." }
+            { kind: "terrapdf", name: "TerraPDF", href: "https://terrapdf.com/", url: "terrapdf.com", desc: "Clean PDFs straight from C#: invoices, reports, tables, QR codes, custom fonts and AES-256 encryption." },
+            { kind: "pdf", name: "TerraFluent.<wbr>Pdf.<wbr>Reporting", href: "https://terrafluent.dev/pdf/", url: "terrafluent.dev/pdf", desc: "True PDF 1.7 files from a pure managed C# engine, with no native binaries." },
+            { kind: "html", name: "TerraFluent.<wbr>Html.<wbr>Reporting", href: "https://terrafluent.dev/html/", url: "terrafluent.dev/html", desc: "Paginated, print-ready HTML reports, with no PDF engine required." },
+            { kind: "docx", name: "TerraFluent.<wbr>Docx.<wbr>Reporting", href: "https://terrafluent.dev/docx/", url: "terrafluent.dev/docx", desc: "Native Word documents written directly as Open XML, no Word install needed." },
+            { kind: "svg", name: "TerraFluent.<wbr>Chart.<wbr>Reporting", href: "https://terrafluent.dev/chart/", url: "terrafluent.dev/chart", desc: "26 chart types rendered server-side as self-contained SVG, with zero JavaScript.", isNew: true },
+            { kind: "barcode", name: "TerraFluent.<wbr>Barcode", href: "https://terrafluent.dev/barcode/", url: "terrafluent.dev/barcode", desc: "Twenty linear, 2D and postal symbologies, QR codes included, as PNG, JPEG or SVG." }
         ] %}
         <ul class="lib-cards" aria-label="Libraries I build and maintain">
             {%- for lib in libCards %}
             <li>
                 <a class="lib-card lib-card--{{ lib.kind }}" href="{{ lib.href }}" target="_blank" rel="noopener noreferrer">
                     <span class="lib-card__top">
-                        <span class="lib-card__icon" aria-hidden="true">{{ lib.icon }}</span>
+                        <span class="lib-card__icon" aria-hidden="true">
+                            {%- if lib.kind == "terrapdf" %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.75h8l4 4V20a.75.75 0 0 1-.75.75h-11.5A.75.75 0 0 1 5 20V4.5a.75.75 0 0 1 1-.75Z"/><path d="M14 4v4h4M8 12h8M8 15h5"/><path d="m15.5 17 .9.9 1.8-2"/></svg>
+                            {%- elif lib.kind == "pdf" %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.75h8l4 4V20a.75.75 0 0 1-.75.75h-11.5A.75.75 0 0 1 5 20V4.5a.75.75 0 0 1 1-.75Z"/><path d="M14 4v4h4M8 17v-4h2a1.5 1.5 0 0 1 0 3H8m5 1v-4h1a2 2 0 0 1 0 4h-1Z"/></svg>
+                            {%- elif lib.kind == "html" %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8h17M7 6.25h.01M10 6.25h.01m3.5 5.25-2.5 2.25 2.5 2.25m3-4.5 2.5 2.25-2.5 2.25"/></svg>
+                            {%- elif lib.kind == "docx" %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.75h8l4 4V20a.75.75 0 0 1-.75.75h-11.5A.75.75 0 0 1 5 20V4.5a.75.75 0 0 1 1-.75Z"/><path d="M14 4v4h4M8 12h8M8 15h8M8 18h5"/></svg>
+                            {%- elif lib.kind == "svg" %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M5.5 17V11m4 6V7m4 10v-4m4 4V5"/><path d="m5.5 9 4-4 4 6 4-8"/></svg>
+                            {%- else %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zm4 0h2m-6 4h2m2-2v4m2-4h-2"/></svg>
+                            {%- endif %}
+                        </span>
                         {%- if lib.isNew %}<span class="badge badge--hot">New</span>{% endif %}
                     </span>
                     <span class="lib-card__name">{{ lib.name | safe }}</span>

@@ -14,8 +14,10 @@
     <!-- Syntax highlighting, only on pages with code. Code windows are dark in
          both themes, so one dark palette serves both. Deferred so it never
          blocks the parser; site.js runs it once the page has loaded. -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    {%- endif %}
+    {%- if mermaid %}
+    <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     {%- endif %}
 </head>
 

@@ -1,3 +1,41 @@
 {
-  "googleAnalyticsId": "G-5P7BGH4MKD"
+  "googleAnalyticsId": "G-5P7BGH4MKD",
+  "heroPunchLines": [
+    {
+      "lineOne": "I build for clarity.",
+      "lineTwo": "I learn in public."
+    },
+    {
+      "lineOne": "I turn .NET complexity",
+      "lineTwo": "into clear libraries."
+    },
+    {
+      "lineOne": "I build useful libraries.",
+      "lineTwo": "I share the lessons."
+    },
+    {
+      "lineOne": "Thoughtful code.",
+      "lineTwo": "Practical engineering."
+    },
+    {
+      "lineOne": "I design for the future.",
+      "lineTwo": "I build for today."
+    },
+    {
+      "lineOne": "Open source, open lessons.",
+      "lineTwo": "Better software together."
+    },
+    {
+      "lineOne": "Good libraries start",
+      "lineTwo": "with careful engineering."
+    },
+    {
+      "lineOne": "Complex problems.",
+      "lineTwo": "Simple, dependable solutions."
+    },
+    {
+      "lineOne": "Build. Write. Share.",
+      "lineTwo": "Make knowledge useful."
+    }
+  ]
 }
