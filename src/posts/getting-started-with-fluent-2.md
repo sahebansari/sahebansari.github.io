@@ -1,12 +1,13 @@
 ---
 layout: post
 category: Design System
-title: Fluent 2 is Microsoft's modern design system that provides a comprehensive set of design tokens and components
+title: "Getting Started with Fluent 2: Design Tokens and Components"
+seoTitle: "Fluent 2 Design System: Getting Started"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-04-15
 readingTime: "5 min read"
-excerpt: "Fluent 2 is Microsoft's modern design system providing comprehensive design tokens and components. Learn how to get started implementing Fluent 2 in your projects."
+excerpt: "Learn the basics of Fluent 2 design tokens and components, and how to use them to build a consistent interface."
 ---
 
 Fluent 2 is Microsoft's modern design system that provides a comprehensive set of design tokens and components. This guide will help you get started with implementing Fluent 2 in your projects.

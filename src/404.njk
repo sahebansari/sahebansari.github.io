@@ -6,21 +6,17 @@ description: "This page doesn't exist or has been moved. Head back home or brows
 permalink: /404.html
 eleventyExcludeFromCollections: true
 ---
-
-<header class="page-hero">
-    <div class="page-hero__bg" aria-hidden="true">
-        <span class="page-hero__aurora page-hero__aurora--1"></span>
-        <span class="page-hero__aurora page-hero__aurora--2"></span>
-        <span class="page-hero__grid"></span>
-    </div>
-    <div class="container page-hero__center">
-        <span class="home-eyebrow">404 — Page not found</span>
-        <h1 class="page-hero__title">This page took a <span class="home-hero__title-accent">wrong turn.</span></h1>
-        <p class="page-hero__lead">
+<header class="page-head page-head--404">
+    {% include "page-head-bg.njk" %}
+    <div class="container page-head__inner">
+        <p class="big-code gradient-text" aria-hidden="true">404</p>
+        <span class="eyebrow">Page not found</span>
+        <h1 class="page-head__title">This page took a <span class="gradient-text">wrong turn.</span></h1>
+        <p class="page-head__lead">
             The page you're looking for doesn't exist, has been moved, or the URL has a typo.
             Let's get you back on track.
         </p>
-        <div class="home-hero__actions justify-center">
+        <div class="page-head__actions">
             <a href="/" class="btn btn--primary btn--lg">Back to home</a>
             <a href="/blog/" class="btn btn--secondary btn--lg">Browse all posts</a>
             <a href="/contact/" class="btn btn--ghost btn--lg">Report a broken link</a>
@@ -28,24 +24,19 @@ eleventyExcludeFromCollections: true
     </div>
 </header>
 
-<section class="section">
+<section class="section" aria-labelledby="latest-title">
     <div class="container">
-        <div class="home-section-head">
+        <div class="section-head">
             <div>
-                <span class="home-eyebrow">While you're here</span>
-                <h2 class="home-section-title">Latest Writing</h2>
+                <span class="eyebrow">While you're here</span>
+                <h2 class="section-head__title" id="latest-title">Latest <span class="gradient-text">articles</span></h2>
             </div>
-            <a href="/blog/" class="home-section-link">
-                View all posts
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
+            <a href="/blog/" class="btn btn--secondary">View all posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="posts-grid">
-            {%- for post in collections.posts.slice(0, 3) -%}
-            {% set postCardClass = "post-card fade-in" %}
-            {% set delayClass = " delay-" + (loop.index0 * 100)|string %}
+        <div class="post-grid">
+            {%- for post in collections.posts.slice(0, 3) %}
             {% include "post-card.njk" %}
-            {%- endfor -%}
+            {%- endfor %}
         </div>
     </div>
 </section>

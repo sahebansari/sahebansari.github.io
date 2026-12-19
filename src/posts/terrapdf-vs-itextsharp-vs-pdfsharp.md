@@ -2,12 +2,13 @@
 layout: post
 category: Programming
 title: "TerraPDF vs iTextSharp vs PdfSharp: A Comprehensive .NET PDF Library Comparison (2026)"
+seoTitle: "TerraPDF vs iText vs PdfSharp (2026)"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
 updated: 2026-09-21
 readingTime: "12 min read"
-excerpt: "Compare three leading .NET PDF libraries: TerraPDF 2.2 (modern MIT-licensed), iTextSharp/iText 7 (powerful but AGPL), and PdfSharp (classic open-source). We examine licensing, performance, API design, and real-world use cases with accurate, up-to-date facts."
+excerpt: "Compare TerraPDF, iText, and PdfSharp on licensing, features, API design, and use cases for generating PDFs in .NET."
 ---
 
 Choosing the right PDF library for your .NET applications can significantly impact performance, maintainability, and project costs. In this comprehensive comparison, we examine TerraPDF, iTextSharp (iText 7), and PdfSharp across multiple dimensions including licensing models, API design, performance characteristics, and feature sets—with accurate, verified information about each.

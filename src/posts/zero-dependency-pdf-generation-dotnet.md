@@ -2,12 +2,13 @@
 layout: post
 category: Programming
 title: "Zero-Dependency PDF Generation in .NET: Building PDFs Without External Libraries"
+seoTitle: "Zero-Dependency PDF Generation in .NET"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
 updated: 2026-09-21
 readingTime: "8 min read"
-excerpt: "Learn how to generate PDF files in .NET without relying on third-party libraries. Understand the PDF specification, build a lightweight PDF generator from scratch, or use TerraPDF — a real zero-dependency library that's production-ready."
+excerpt: "Learn how PDF files work, build a basic generator with the .NET Base Class Library, or use a production-ready zero-dependency library."
 ---
 
 Most .NET developers reach for PdfSharp, iTextSharp, or commercial libraries when they need to generate PDFs. But what if you could create PDFs without any external dependencies? In this article, we explore two approaches: building your own minimal PDF generator from scratch using only the .NET Base Class Library (BCL), and using TerraPDF—a real, production-ready zero-dependency library.

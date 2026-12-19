@@ -1,12 +1,13 @@
 ---
 layout: post
 category: ASP.NET
-title: Exploring the Unique Features of ASP.NET Core 9 - A Comprehensive Guide with Examples
+title: "Exploring ASP.NET Core 9: Features and Examples"
+seoTitle: "ASP.NET Core 9: Key Features"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-30
 readingTime: "12 min read"
-excerpt: "Discover the unique and powerful features of ASP.NET Core 9 that enhance developer productivity, performance, and modern web application development capabilities."
+excerpt: "Explore ASP.NET Core 9 features with examples, including updates that improve developer productivity and modern web development."
 ---
 
 ASP.NET Core 9, the latest iteration of Microsoft's robust web framework, brings a plethora of enhancements aimed at improving developer productivity, performance, and the overall experience of building modern web applications. This article will highlight the most intriguing features of ASP.NET Core 9, complete with example code to demonstrate their capabilities.

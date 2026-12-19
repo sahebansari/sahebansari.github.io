@@ -16,6 +16,15 @@ function slugify(value) {
     .replace(/^-+|-+$/g, "");
 }
 
+const topicIcons = {
+  document: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(.96)"/></svg>',
+  blocks: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 12v9M8 5l8 4"/></svg>',
+  palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.2-2.5H18a3 3 0 0 0 3-3c0-5.1-4-9.2-9-9.2Z"/><path d="M7.5 12h.01M9 7.5h.01M14 7.5h.01M17 11h.01"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>',
+  tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3.1 3.1-3-3 3.1-3.1Z"/></svg>'
+};
+
 module.exports = function(eleventyConfig) {
   // Generate social share images (1200x630 PNG) into the output dir before each
   // build. Incremental (mtime-based) during --serve/--watch so rebuilds stay fast.
@@ -49,6 +58,42 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/humans.txt");
   eleventyConfig.addPassthroughCopy("src/manifest.json");
   eleventyConfig.addPassthroughCopy("src/browserconfig.xml");
+
+  // Wrap Markdown tables in a scrolling box: the table fills the article
+  // width, and on small screens the wrapper scrolls instead of the page
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.renderer.rules.table_open = () => '<div class="table-wrap">\n<table>\n';
+    md.renderer.rules.table_close = () => '</table>\n</div>\n';
+
+    const inlineIcons = {
+      "✅": ["check", "Yes", '<path d="m5 12 4 4L19 6"/>'],
+      "❌": ["cross", "No", '<path d="m18 6-12 12M6 6l12 12"/>'],
+      "⚠️": ["warning", "Caution", '<path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/>'],
+      "🚀": ["launch", "Launch", '<path d="M5 19c2.2-.3 3.8-1.1 5-2.5M14 10l-4 4"/><path d="M14 3c3.5-.8 5.8-.4 7-1-.6 2-.2 5.5-1 8.5L13 17l-6-6 7-8Z"/><path d="M5 13c-2 .2-3 1.2-3 3 1.8 0 2.8-1 3-3Zm6 6c.2 2 1.2 3 3 3 0-1.8-1-2.8-3-3Z"/>'],
+      "🌟": ["star", "Star", '<path d="m12 3 2.6 5.4 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3Z"/>'],
+      "😊": ["smile", "Smile", '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>'],
+      "🌐": ["globe", "Website", '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>'],
+      "📄": ["document", "Document", '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'],
+      "🌍": ["globe", "Globe", '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>'],
+      "📝": ["note", "Notes", '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m13 11 7-7 2 2-7 7-4 1 1-3Z"/>'],
+      "📊": ["chart", "Chart", '<path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/>'],
+      "📜": ["scroll", "Release notes", '<path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 7h8M7 11h10M7 15h7"/>'],
+      "🖼️": ["image", "Showcase", '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>'],
+      "📦": ["package", "Package", '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"/>'],
+      "📈": ["chart", "Chart", '<path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/>']
+    };
+    const iconPattern = new RegExp("(" + Object.keys(inlineIcons).join("|") + ")", "g");
+    md.renderer.rules.text = (tokens, index) =>
+      tokens[index].content.split(iconPattern).map((part) => {
+        const icon = Object.prototype.hasOwnProperty.call(inlineIcons, part)
+          ? inlineIcons[part]
+          : null;
+        if (!icon) return md.utils.escapeHtml(part);
+        return `<span class="content-icon content-icon--${icon[0]}" role="img" aria-label="${icon[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon[2]}</svg></span>`;
+      }).join("");
+  });
+
+  eleventyConfig.addNunjucksFilter("topicIcon", (name) => topicIcons[name] || "");
   
   // Add Nunjucks filters
   eleventyConfig.addNunjucksFilter("dateFilter", (date) => {
@@ -99,6 +144,34 @@ module.exports = function(eleventyConfig) {
     if (!str) return '';
     return encodeURIComponent(str);
   });
+
+  // Same slug the category pages use, so templates can link to
+  // /blog/category/<slug>/ from a post's category name.
+  eleventyConfig.addNunjucksFilter("slugify", (value) => slugify(value));
+
+  // Posts from the same curated topic come first, then the same category,
+  // followed by the newest of the rest. Never includes the current post.
+  eleventyConfig.addNunjucksFilter("relatedPosts", (posts, url, category, topics, fileSlug, count = 3) => {
+    const others = (posts || []).filter((p) => p.url !== url);
+    const topicPosts = (topics || [])
+      .filter((topic) => topic.posts.some((post) => post.fileSlug === fileSlug))
+      .reduce((related, topic) => related.concat(topic.posts), []);
+    const topical = Array.from(new Map(
+      topicPosts
+        .filter((post) => post.url !== url)
+        .map((post) => [post.url, post])
+    ).values())
+      .sort((a, b) => new Date(b.data.date) - new Date(a.data.date));
+    const same = others.filter((post) =>
+      (post.data.category || "Article") === (category || "Article") && !topical.includes(post)
+    );
+    const rest = others.filter((post) => !topical.includes(post) && !same.includes(post));
+    return topical.concat(same, rest).slice(0, count);
+  });
+
+  eleventyConfig.addNunjucksFilter("topicForPost", (topics, fileSlug) =>
+    (topics || []).find((topic) => topic.posts.some((post) => post.fileSlug === fileSlug))
+  );
   eleventyConfig.addCollection("posts", function(collection) {
     return collection
       .getFilteredByGlob("src/posts/**/*.md")
@@ -142,6 +215,7 @@ module.exports = function(eleventyConfig) {
       .getAll()
       .filter((item) => {
         if (!item.url) return false;
+        if (String(item.data.noindex).toLowerCase() === "true") return false;
         const url = item.url;
         // Exclude XML, TXT feeds, asset paths, special files
         if (url.endsWith(".xml") || url.endsWith(".txt")) return false;

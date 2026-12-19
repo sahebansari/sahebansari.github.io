@@ -1,12 +1,13 @@
 ---
 layout: post
 category: Technology
-title: "Are you TLS 1.2 ready? Force your secure Web API to use TLS 1.2"
+title: "Making Your Web API TLS 1.2 Ready"
+seoTitle: "Configure TLS 1.2 for ASP.NET APIs"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-09
 readingTime: "5 min read"
-excerpt: "Learn how to upgrade your web APIs to use TLS 1.2 security protocol and fix connection errors caused by TLS version mismatches with modern browsers."
+excerpt: "Configure TLS 1.2 for web APIs and troubleshoot connection errors caused by mismatched protocol versions."
 ---
 
 ## What is TLS?

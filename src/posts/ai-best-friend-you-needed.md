@@ -2,11 +2,12 @@
 layout: post
 category: AI
 title: "AI: The New Best Friend You Never Knew You Needed"
+seoTitle: "How AI Helps in Everyday Life"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-10
 readingTime: "7 min read"
-excerpt: "Discover how Artificial Intelligence is transforming everyday life at home and work, making you more productive and freeing up time for the important things."
+excerpt: "See how AI can help with everyday tasks at home and work, save time, and make room for the things that matter most."
 ---
 
 Hey there, future-dweller!

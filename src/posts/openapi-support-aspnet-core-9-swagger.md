@@ -1,12 +1,13 @@
 ---
 layout: post
 category: ASP.NET
-title: OpenAPI Support in ASP.NET Core 9 and Using Swagger UI for API Documentation
+title: "OpenAPI in ASP.NET Core 9: Building API Documentation with Swagger"
+seoTitle: "OpenAPI and Swagger in ASP.NET Core 9"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-21
 readingTime: "8 min read"
-excerpt: "Learn how to leverage OpenAPI in ASP.NET Core 9 and use Swagger UI to create comprehensive and interactive API documentation for your web applications."
+excerpt: "Configure OpenAPI in ASP.NET Core 9 and use Swagger UI to explore and document your web API endpoints."
 ---
 
 ## Introduction
@@ -93,7 +94,7 @@ app.UseSwaggerUI(c =>
 
 ### What is `EnableDeepLinking()`?
 
-The `EnableDeepLinking()` function in Swagger UI is a nifty feature that allows you to enable deep linking for tags and operations. This means each tag and operation in your API documentation will have a unique URL that can be bookmarked and shared. When you navigate to a specific tag or operation using its URL, Swagger UI will automatically expand and highlight the corresponding section. This is super handy for large APIs, as it lets users quickly access and share specific parts of the documentation.
+The `EnableDeepLinking()` function enables deep links for tags and operations in Swagger UI. Each tag and operation then receives a shareable URL. When you open that URL, Swagger UI expands and highlights the matching section, making it easier to navigate and share large API documentation.
 
 ## Providing Descriptions for Endpoints
 

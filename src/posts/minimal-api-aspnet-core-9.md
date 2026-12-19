@@ -1,12 +1,13 @@
 ---
 layout: post
 category: ASP.NET
-title: Minimal API in ASP.NET Core 9 - A Deep Dive with Benefits and Comparisons
+title: "ASP.NET Core 9 Minimal APIs: Benefits and Practical Comparisons"
+seoTitle: "ASP.NET Core 9 Minimal APIs"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-30
 readingTime: "9 min read"
-excerpt: "Explore Minimal APIs in ASP.NET Core 9 - a lightweight, high-performance alternative to MVC that simplifies API development with reduced boilerplate code."
+excerpt: "See how ASP.NET Core 9 Minimal APIs compare with MVC, and when their lighter, lower-boilerplate approach fits an application."
 ---
 
 Minimal APIs in ASP.NET Core 9 have significantly transformed the landscape of web service development for programmers. These APIs present a streamlined and lightweight alternative to the traditional Model-View-Controller (MVC) architecture, allowing developers to build applications that not only perform better but also require less overhead.

@@ -10,29 +10,27 @@ permalink: "/blog/category/{{ group.slug }}/"
 eleventyComputed:
   title: "{{ group.name }} Articles"
   description: "{{ group.count }} article{{ 's' if group.count != 1 else '' }} filed under {{ group.name }} on Saheb Ansari's blog."
+  noindex: "{{ 'true' if group.count < 2 else 'false' }}"
 ---
-
-<header class="page-hero">
-    <div class="page-hero__bg" aria-hidden="true">
-        <span class="page-hero__aurora page-hero__aurora--1"></span>
-        <span class="page-hero__aurora page-hero__aurora--2"></span>
-        <span class="page-hero__grid"></span>
-    </div>
-    <div class="container page-hero__center">
-        <span class="home-eyebrow">Category</span>
-        <h1 class="page-hero__title">{{ group.name }}</h1>
-        <p class="page-hero__lead">{{ group.count }} article{{ 's' if group.count != 1 else '' }} filed under {{ group.name }}.</p>
+<header class="page-head">
+    {% include "page-head-bg.njk" %}
+    <div class="container page-head__inner">
+        <span class="eyebrow">Category</span>
+        <h1 class="page-head__title">{{ group.name }}</h1>
+        <p class="page-head__lead">{{ group.count }} article{{ 's' if group.count != 1 else '' }} filed under {{ group.name }}.</p>
+        {% include "blog-filter-bar.njk" %}
     </div>
 </header>
 
-<main class="section blog-posts-page">
+<section class="section" aria-label="{{ group.name }} articles">
     <div class="container">
-        {% include "blog-filter-bar.njk" %}
-        <div class="posts-grid">
-            {%- for post in group.posts -%}
+        <div class="post-grid">
+            {%- for post in group.posts %}
+            {%- set cardEager = loop.index <= 3 %}
+            {%- set cardHeading = 'h2' %}
             {% include "post-card.njk" %}
-            {%- endfor -%}
+            {%- endfor %}
         </div>
-        <p class="blog-load-status"><a class="btn" href="/blog/">Back to all posts</a></p>
+        <p class="list-end"><a href="/blog/" class="btn btn--secondary"><span aria-hidden="true">←</span> All posts</a></p>
     </div>
-</main>
+</section>

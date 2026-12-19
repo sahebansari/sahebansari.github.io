@@ -1,12 +1,13 @@
 ---
 layout: post
 category: Accessibility
-title: Web accessibility ensures that websites are usable by everyone
+title: "Web Accessibility: Building Websites for Everyone"
+seoTitle: "Web Accessibility: Build for Everyone"
 author: Saheb Ansari
 authorRole: Technical Architect
 date: 2026-04-13
 readingTime: 7 min read
-excerpt: "Web accessibility ensures websites are usable by everyone, including people with disabilities. Building accessible applications benefits all users and is often a legal requirement."
+excerpt: "Learn practical ways to make web apps more accessible with semantic HTML, keyboard support, and clear feedback for every user."
 ---
 
 Web accessibility ensures that websites are usable by everyone, including people with disabilities. Building accessible web applications benefits all users and is often a legal requirement.
