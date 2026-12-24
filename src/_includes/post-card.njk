@@ -3,11 +3,12 @@
     cardClass   extra classes (card--feature, card--side)
     cardBadge   a highlighted badge before the category, e.g. "Latest"
     cardEager   load the cover immediately (first card above the fold)
+    cardPriority prioritize the cover request (the page's likely LCP image)
     cardHeading heading element for the title; defaults to h3 -#}
 {%- set cardTag = cardHeading or 'h3' %}
 <article class="card{% if cardClass %} {{ cardClass }}{% endif %}">
     <div class="card__media">
-        <img src="{{ post.data.image or ('/assets/images/featured/' + post.fileSlug + '.png') }}" alt="" width="1600" height="900"{% if not cardEager %} loading="lazy"{% endif %} decoding="async">
+        <img src="{{ post.data.image or ('/assets/images/featured/' + post.fileSlug + '.png') }}" alt="" width="1600" height="900"{% if cardPriority %} fetchpriority="high"{% endif %}{% if not cardEager %} loading="lazy"{% endif %} decoding="async">
     </div>
     <div class="card__body">
         <div class="card__row">

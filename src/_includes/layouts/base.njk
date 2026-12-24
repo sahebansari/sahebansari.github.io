@@ -6,8 +6,10 @@
     <meta name="theme-color" content="#f8f8fd" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#06050f" media="(prefers-color-scheme: dark)">
 
-    <!-- Fonts: Geist (UI and headings) and Geist Mono (code) -->
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    {% if highlightCode %}
+    <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    {% endif %}
     <link rel="stylesheet" href="/assets/css/site.css">
 
     {%- if highlightCode %}

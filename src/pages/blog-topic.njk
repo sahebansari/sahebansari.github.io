@@ -27,6 +27,7 @@ eleventyComputed:
         <div class="post-grid">
             {%- for post in group.posts %}
             {%- set cardEager = loop.index <= 3 %}
+            {%- set cardPriority = loop.first %}
             {%- set cardHeading = 'h2' %}
             {% include "post-card.njk" %}
             {%- endfor %}
