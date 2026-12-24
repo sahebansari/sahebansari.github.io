@@ -72,10 +72,11 @@
     <link rel="alternate" type="application/rss+xml" title="Saheb Ansari - Articles" href="{{ siteUrl }}/feed.xml">
     <link rel="alternate" type="text/plain" title="llms.txt" href="{{ siteUrl }}/llms.txt">
 
-    <!-- Preconnect / DNS prefetch for performance and SEO -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Only code pages use the syntax-highlighter CDN. -->
+    {% if highlightCode %}
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    {% endif %}
+    <!-- DNS prefetch for external links. -->
     <link rel="dns-prefetch" href="https://github.com">
 
     <!-- Open Graph / Facebook -->

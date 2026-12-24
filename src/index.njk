@@ -233,6 +233,7 @@ description: "Saheb Ansari writes about .NET engineering and builds TerraPDF and
             {%- set cardClass = 'card--feature' if loop.first else ('card--side' if loop.index <= 3 else '') %}
             {%- set cardBadge = 'Latest' if loop.first else '' %}
             {%- set cardEager = loop.first %}
+            {%- set cardPriority = loop.first %}
             {% include "post-card.njk" %}
             {%- endfor %}
         </div>

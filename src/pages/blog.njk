@@ -34,6 +34,7 @@ permalink: "/blog/"
         <div class="post-grid" id="post-results">
             {%- for post in collections.posts %}
             {%- set cardEager = loop.index <= 3 %}
+            {%- set cardPriority = loop.first %}
             {%- set cardHeading = 'h2' %}
             {% include "post-card.njk" %}
             {%- endfor %}
