@@ -6,7 +6,6 @@ seoTitle: "How AI Helps in Everyday Life"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-10
-readingTime: "7 min read"
 excerpt: "See how AI can help with everyday tasks at home and work, save time, and make room for the things that matter most."
 ---
 
@@ -41,5 +40,7 @@ Now, let's peek into the future. AI could be the driving force behind flying car
 Ever wished you had more time to binge-watch cat videos or scroll through memes? With AI taking over the mundane tasks, you'll have more free time for the important things in life. Plus, AI can even help you discover new hobbies or connect with people who share your quirky interests.
 
 So, there you have it – AI isn't just about robots and algorithms; it's about making life easier, more fun, and a whole lot smarter. Embrace the AI revolution, and who knows, you might just find your new best friend in a machine.
+
+If you write code, [developer tools for 2026](/posts/tools-i-actually-use-daily-dotnet-developer/) looks at where AI helps at work.
 
 Until next time, keep calm and let AI handle it!

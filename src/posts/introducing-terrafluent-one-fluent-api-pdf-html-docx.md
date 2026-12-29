@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-07-25
 updated: 2026-12-29
-readingTime: "12 min read"
 excerpt: "Explore five .NET packages for generating PDF, HTML, DOCX, SVG charts, and barcodes with one fluent API."
 ---
 
@@ -18,6 +17,11 @@ I got tired of that wall. So I built **[TerraFluent](https://terrafluent.dev/)**
 > **Updated December 2026.** TerraFluent has grown to five packages: `TerraFluent.Pdf.Reporting`, `TerraFluent.Html.Reporting`, `TerraFluent.Docx.Reporting`, `TerraFluent.Chart.Reporting`, and `TerraFluent.Barcode`. The chart package renders 26 chart types as self-contained SVG with no JavaScript or browser. Check the [release notes](https://terrafluent.dev/releases/) for current versions.
 
 This is the sibling project to [TerraPDF](https://terrapdf.com/), and everything I learned building that went straight into TerraFluent. Let me show you around.
+
+<figure class="post-figure post-figure--page">
+<img src="/assets/images/projects/terrafluent-pdf.webp" alt="PDF sales report with horizontal bars, a table and a QR code" width="720" height="1018" loading="lazy" decoding="async">
+<figcaption>A sales report made with TerraFluent.Pdf.Reporting. The <a href="/projects/terrafluent/">case study</a> shows the same data as Word and HTML.</figcaption>
+</figure>
 
 ## The idea: describe the document, not the plumbing
 

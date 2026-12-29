@@ -6,7 +6,7 @@ Personal technical blog for [sahebansari.com](https://sahebansari.com), built wi
 
 - Eleventy 3 static site generation
 - Markdown-based blog posts, with category and curated topic listing pages
-- Build-time generated social cards, post covers, banner and icons (nothing binary committed)
+- Build-time generated social cards, post covers and icons (nothing binary committed)
 - Nunjucks layouts and includes
 - Custom responsive CSS with light and dark themes
 - SEO metadata, Open Graph, Twitter cards, and JSON-LD structured data
@@ -30,7 +30,7 @@ Personal technical blog for [sahebansari.com](https://sahebansari.com), built wi
 |   |   |-- layouts/             # Base and post layouts
 |   |   |-- head-seo.njk         # Shared <head>: SEO, social, JSON-LD
 |   |   |-- post-card.njk        # Article card (home, blog, listings)
-|   |   |-- blog-filter-bar.njk  # Category / topic filter chips
+|   |   |-- blog-filter-bar.njk  # Topic filter chips
 |   |   |-- page-head-bg.njk     # Page header decoration
 |   |   `-- connect-links.njk    # Contact link tiles (About, Contact)
 |   |-- _data/
@@ -91,7 +91,6 @@ title: "Your Post Title"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2026-05-29
-readingTime: "6 min read"
 excerpt: "Short summary for cards, metadata, and social previews."
 ---
 ```
@@ -104,13 +103,12 @@ Posts are collected in `.eleventy.js`, sorted newest first, and rendered through
 
 An `eleventy.before` hook runs the generators in `scripts/`, which rasterize SVG to PNG with `@resvg/resvg-js` and the bundled Inter fonts, writing straight into `_site/assets/images/`:
 
-- `og/<slug>.png` and `og/default.png` - 1200x630 social cards
+- `og/<slug>.png`, `og/project-<name>.png` and `og/default.png` - 1200x630 social cards
 - `featured/<slug>-<width>.webp` - post covers at 480, 800, 1200 and 1600 px, resized with `sharp`; pages pick one through `srcset`
 - `featured/<slug>.png` - the full 1600x900 cover, for the image sitemap
-- the homepage TerraFluent banner
 - Windows tile and PWA icons from `src/assets/images/logo.svg`
 
-Social cards, covers and the banner are only regenerated when the post or generator script changed. Run one generator standalone with `npm run og`, `banner`, `featured` or `icons`.
+Social cards and covers are only regenerated when the post or generator script changed. Run one generator standalone with `npm run og`, `featured` or `icons`.
 
 ## Design System
 
@@ -151,5 +149,5 @@ npm run build   # Clean and build _site
 npm run watch   # Watch source files
 npm run clean   # Remove _site
 npm run debug   # Build with Eleventy debug logging
-npm run og      # Also: banner, featured, icons - run one image generator
+npm run og      # Also: featured, icons - run one image generator
 ```

@@ -6,7 +6,6 @@ seoTitle: "Build an MCP Server in .NET for an Existing API"
 author: Saheb Ansari
 authorRole: Technical Architect
 date: 2026-12-19
-readingTime: "14 min read"
 excerpt: "Learn how to wrap an existing ASP.NET Core API as an MCP server, expose safe tools to AI assistants, and keep credentials and business rules under server control."
 mermaid: true
 ---
@@ -597,3 +596,5 @@ You do not need to rewrite an existing API to make it available in an MCP workfl
 Start with one read-only operation. Give it a clear name and description, validate every input, keep secrets server-side, and test the complete tool flow. Once that foundation is working, add more tools incrementally.
 
 The real advantage is not just that an AI can call an endpoint. It is that your team gets a consistent, auditable, and controlled integration surface while the existing API continues to own the application rules.
+
+If the API itself still needs protecting, start with [API key and Basic authentication in ASP.NET Core 10](/posts/key-based-basic-authentication-aspnet-core-9/).

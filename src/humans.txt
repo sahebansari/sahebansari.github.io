@@ -10,11 +10,11 @@ Projects: https://terrapdf.com | https://terrafluent.dev
 
 /* SITE INFO */
 Built with: Eleventy (11ty) static site generator
-Design:     Fluent 2 Design System
+Design:     Hand-written CSS, Geist type
 Hosting:   GitHub Pages (deployed via GitHub Actions)
-License:   MIT License for site content (unless otherwise noted)
+License:   Site content is copyright Saheb Ansari, see https://sahebansari.com/copyright/
 Goal:      Share practical software engineering knowledge and TerraPDF development notes
-Last update: 2026-12-18
+Last update: 2026-12-30
 
 /* TECHNOLOGY STACK */
 Primary:   C#, ASP.NET Core, HTML5, CSS3, JavaScript

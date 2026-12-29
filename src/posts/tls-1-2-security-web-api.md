@@ -1,64 +1,118 @@
 ---
 layout: post
 category: Technology
-title: "Making Your Web API TLS 1.2 Ready"
-seoTitle: "Configure TLS 1.2 for ASP.NET APIs"
+title: "Making Your Web API TLS 1.2 and TLS 1.3 Ready"
+seoTitle: "Configure TLS 1.2 and 1.3 for .NET APIs"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-09
-readingTime: "5 min read"
-excerpt: "Configure TLS 1.2 for web APIs and troubleshoot connection errors caused by mismatched protocol versions."
+updated: 2026-12-30
+excerpt: "Move .NET web APIs to TLS 1.2 and 1.3: what to change in .NET Framework and ASP.NET Core, how to test it, and how to fix connection errors."
 ---
+
+> **Updated December 2026.** The first version of this article covered only .NET Framework, and its example still allowed TLS 1.0 and 1.1. This version leaves the old protocols out and adds TLS 1.3 and ASP.NET Core.
 
 ## What is TLS?
 
-Transport Layer Security (TLS) is an industry security standard to help protect data transmitted over the internet. The newest version of TLS, 1.2 provides enhanced security and it is the current standard.
+Transport Layer Security (TLS) protects data sent between a client and a server. When they connect, both sides agree on a version. If they have none in common, the connection fails.
 
-## .NET Framework & TLS
+| Version | Status |
+| --- | --- |
+| TLS 1.0 and 1.1 | Formally deprecated in 2021 by [RFC 8996](https://www.rfc-editor.org/rfc/rfc8996). Turn them off. |
+| TLS 1.2 | Still secure when used with modern cipher suites. Keep it for compatibility. |
+| TLS 1.3 | The current version, defined in 2018. It is faster to connect and drops the old, weak options. |
 
-The .NET framework uses common language runtime, used as an execution engine and class library providing reusable code. Older versions of .NET do not support the newer TLS 1.2 so it is recommended to also upgrade .NET to at least 4.5 if you are using an older version of Windows. The .NET 4.5 supports TLS 1.2 but it is not the default protocol so you need to opt-in to use the latest TLS 1.2.
+The goal for most APIs is simple: accept TLS 1.2 and 1.3, and nothing older.
 
-## Forcing a Secure Website and Web API to Use TLS 1.2
+## The Error You Will See
 
-With the recent upgrade of TLS 1.0 and 1.1 to TLS 1.2, older TLS 1.0 and TLS 1.1 are now deprecated. So, you have to force your websites and services to run over TLS 1.2.
+When a .NET Framework application calls a service that no longer accepts old versions, you usually get this:
 
-### The Problem
-
-You might get the below error due to TLS upgrade. The latest browsers by default will make a call to service (API) using TLS1.2 and your API will not accept the request with the new TLS version. So to fix this issue you have to force your API to accept the request with new TLS 1.2 version.
-
-**Error:**
-
-```
-GET - An unhandled exception occurred. 
-System.InvalidOperationException: An error occurred while processing this request.
+```text
+System.Net.WebException: The underlying connection was closed:
+An unexpected error occurred on a send.
 --->
-Microsoft.OData.Client.DataServiceTransportException: The underlying connection was closed: 
-An unexpected error occurred on a send. 
---->
-System.Net.WebException: The underlying connection was closed: 
-An unexpected error occurred on a send. 
---->
-System.IO.IOException: Unable to read data from the transport connection: 
-An existing connection was forcibly closed by the remote host. 
+System.IO.IOException: Unable to read data from the transport connection:
+An existing connection was forcibly closed by the remote host.
 --->
 System.Net.Sockets.SocketException: An existing connection was forcibly closed by the remote host
 ```
 
-### The Solution
+The message does not mention TLS, which makes it hard to recognise. If the same URL opens in a browser but fails from your code, check the TLS version first.
 
-To fix this issue, add the following lines to your `global.asax` file:
+## Outgoing Calls from .NET Framework
+
+The best fix is to let Windows choose the version. That is the default when your application targets .NET Framework 4.7 or later, so retarget the project if you can:
+
+```xml
+<system.web>
+  <compilation targetFramework="4.8" />
+  <httpRuntime targetFramework="4.8" />
+</system.web>
+```
+
+Check the `httpRuntime` value in particular. An old value there keeps the old network defaults, even when the project is compiled for a newer version.
+
+Then search your code for `ServicePointManager.SecurityProtocol` and remove it. A line that was added years ago to turn on TLS 1.2 now stops the application from using TLS 1.3.
+
+If you cannot retarget yet, set TLS 1.2 explicitly when the application starts, in `Global.asax`:
 
 ```csharp
-protected void Application_Start()  
-{  
-     ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls 
-                | SecurityProtocolType.Tls11 
-                | SecurityProtocolType.Tls12;  
+protected void Application_Start()
+{
+    // Only for applications that cannot target .NET Framework 4.7 or later
+    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
 }
 ```
 
-This configuration tells your application to support TLS 1.0, 1.1, and 1.2, ensuring compatibility with modern browsers and services that require TLS 1.2.
+Do not add `Tls` or `Tls11` to that line. This setting affects the calls your application **makes**. It does not change which versions your own API accepts.
 
-## Best Practice
+## Incoming Requests on IIS
 
-While supporting multiple TLS versions maintains backward compatibility, it's recommended to eventually deprecate older versions and move exclusively to TLS 1.2 or higher for enhanced security. Make sure your infrastructure, clients, and servers are all aligned on the latest TLS versions to maintain the highest security standards.
+For an API hosted in IIS, Windows handles TLS, not your code. Turn off TLS 1.0 and 1.1 for the server in the Windows registry or through group policy, and test on a staging server first, because it affects every site on the machine.
+
+TLS 1.3 needs Windows Server 2022 or later. On older servers, TLS 1.2 is the newest version you can offer.
+
+## ASP.NET Core
+
+ASP.NET Core also uses the operating system's defaults, so on an up-to-date server there may be nothing to change. If you want to be explicit when Kestrel handles HTTPS itself, set the versions in `Program.cs`:
+
+```csharp
+using System.Security.Authentication;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.ConfigureHttpsDefaults(https =>
+    {
+        https.SslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13;
+    });
+});
+```
+
+If the application runs behind IIS, Nginx or a cloud load balancer, that component handles TLS. Set the minimum version there instead.
+
+`HttpClient` needs no setting for outgoing calls. It uses the operating system's defaults too.
+
+## Test It
+
+Use `curl` to check each version against your own server. The first two commands should connect, and the third should fail:
+
+```bash
+curl -sv --tlsv1.2 --tls-max 1.2 https://api.example.com/health
+curl -sv --tlsv1.3 https://api.example.com/health
+curl -sv --tlsv1.1 --tls-max 1.1 https://api.example.com/health
+```
+
+The third command can also fail because your own computer blocks TLS 1.1. For a public address, an online scanner such as [SSL Labs](https://www.ssllabs.com/ssltest/) checks the server without that problem.
+
+## Checklist
+
+1. Target .NET Framework 4.7 or later, or a supported version of .NET.
+2. Remove old `ServicePointManager.SecurityProtocol` lines.
+3. Turn off TLS 1.0 and 1.1 wherever HTTPS ends: IIS, Kestrel or the load balancer.
+4. Tell the owners of older clients before you do it, because those clients will stop connecting.
+5. Test every version, not only the one you expect to work.
+
+TLS protects the connection, but it doesn't tell you who is calling. For that, see [API key and Basic authentication in ASP.NET Core 10](/posts/key-based-basic-authentication-aspnet-core-9/).

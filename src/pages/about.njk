@@ -124,7 +124,6 @@ permalink: /about/
                     developer can actually use.
                 </p>
                 <p>Pick a topic to start with:</p>
-                {%- set filterKind = 'topic' %}
                 {% include "blog-filter-bar.njk" %}
             </div>
         </div>
@@ -143,3 +142,9 @@ permalink: /about/
         {% include "connect-links.njk" %}
     </div>
 </section>
+
+{% set ctaTitle = 'Want to <span class="gradient-text">talk code?</span>' %}
+{% set ctaText = "Ask about my libraries, an article, or a project you are planning." %}
+{% set ctaUrl = '/projects/' %}
+{% set ctaLabel = 'See my projects' %}
+{% include "cta.njk" %}

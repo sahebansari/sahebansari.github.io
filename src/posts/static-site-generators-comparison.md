@@ -6,7 +6,6 @@ seoTitle: "Static Site Generators: A Practical Guide"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-04-12
-readingTime: 6 min read
 excerpt: "Compare popular static site generators and learn when a prebuilt site fits a blog, documentation site, or project."
 ---
 
@@ -249,5 +248,7 @@ Static Site Generators are powerful tools for building fast, secure, and maintai
 - Version-controlled content
 - Cost-effective hosting
 - Simplified deployment
+
+This site runs on Eleventy. Once yours is live, these [web performance techniques](/posts/web-performance-optimization/) are the next step.
 
 Choose the SSG that best fits your needs and project requirements. Happy building!

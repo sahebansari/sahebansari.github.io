@@ -6,7 +6,6 @@ seoTitle: "Web Accessibility: Build for Everyone"
 author: Saheb Ansari
 authorRole: Technical Architect
 date: 2026-04-13
-readingTime: 7 min read
 excerpt: "Learn practical ways to make web apps more accessible with semantic HTML, keyboard support, and clear feedback for every user."
 ---
 
@@ -197,5 +196,7 @@ Essential tools:
 ## Conclusion
 
 Building accessible web applications is not just a technical requirement—it's about respecting and including all users. Start by using semantic HTML, then add ARIA attributes and test with real assistive technologies. Remember that accessibility is an ongoing process, not a one-time task.
+
+Speed is part of accessibility too: see [practical ways to improve web performance](/posts/web-performance-optimization/).
 
 Make your websites inclusive and welcoming for everyone!

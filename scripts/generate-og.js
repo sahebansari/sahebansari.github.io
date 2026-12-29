@@ -3,6 +3,8 @@
  *
  *   - og/default.png       → site-wide card (home + all non-post pages)
  *   - og/<post-slug>.png   → one branded card per blog post (title + category)
+ *   - og/project-<name>.png → one card per case study (PROJECTS below); the
+ *                            page points to it with `ogImage`
  *
  * Social platforms (Facebook, LinkedIn, X, Slack, WhatsApp) do NOT render SVG,
  * so these are rasterised to PNG. Generation runs automatically at build time
@@ -28,6 +30,12 @@ const FONT_FILES = [
   path.join(FONT_DIR, 'Inter-Regular.ttf'),
   path.join(FONT_DIR, 'Inter-SemiBold.ttf'),
   path.join(FONT_DIR, 'Inter-Bold.ttf'),
+];
+
+// Case study cards
+const PROJECTS = [
+  { file: 'project-terrapdf.png', title: 'Building TerraPDF: a PDF library in pure C#' },
+  { file: 'project-terrafluent.png', title: 'Growing TerraFluent: five .NET reporting packages' },
 ];
 
 const W = 1200;
@@ -210,9 +218,21 @@ function generateOgImages(outDir, { incremental = false, log = () => {} } = {}) 
     log('✓ og/default.png');
   }
 
+  // Case study cards (also depend only on this script)
+  for (const { file, title } of PROJECTS) {
+    const outPath = path.join(outDir, file);
+    if (incremental && upToDate(outPath, scriptMtime)) {
+      skipped++;
+      continue;
+    }
+    fs.writeFileSync(outPath, renderPng(postCard(title, 'Case study')));
+    written++;
+    log(`✓ og/${file}`);
+  }
+
   // Per-post cards
   const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md'));
-  const valid = new Set(['default.png']);
+  const valid = new Set(['default.png', ...PROJECTS.map((project) => project.file)]);
   for (const file of files) {
     const slug = file.replace(/\.md$/, '');
     valid.add(`${slug}.png`);

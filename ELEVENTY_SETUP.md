@@ -41,7 +41,7 @@ sahebansari.com/
 │   │   │   └── post.njk          # Layout for blog posts (extends base)
 │   │   ├── head-seo.njk          # Shared <head>: SEO, social, JSON-LD
 │   │   ├── post-card.njk         # Article card (home, blog, listings)
-│   │   ├── blog-filter-bar.njk   # Category / topic filter chips
+│   │   ├── blog-filter-bar.njk   # Topic filter chips
 │   │   ├── page-head-bg.njk      # Page header decoration
 │   │   └── connect-links.njk     # Contact link tiles (About, Contact)
 │   ├── assets/                   # Static assets (CSS, JS, images)
@@ -72,7 +72,6 @@ sahebansari.com/
 ├── scripts/                      # Build-time image generators + bundled fonts
 │   ├── generate-og.js            # 1200x630 OG card per post
 │   ├── generate-featured.js      # post covers (WebP sizes + PNG)
-│   ├── generate-banner.js        # Homepage TerraFluent banner
 │   ├── generate-icons.js         # Windows tiles + PWA icons from logo.svg
 │   └── fonts/                    # Inter (OFL) for generated images
 ├── _site/                        # Generated site (output folder, gitignored)
@@ -117,7 +116,6 @@ title: "My Blog Post"
 category: "Web Development"
 author: "Your Name"
 date: 2026-04-20
-readingTime: "5 min read"
 ---
 
 # My Blog Post Content
@@ -156,7 +154,6 @@ pageType: about
    category: "Web Development"
    author: "Your Name"
    date: 2026-04-20
-   readingTime: "5 min read"
    ---
    ```
 
@@ -220,7 +217,6 @@ author: "Author Name"     # (Optional) Author name
 date: 2026-04-20         # (Required) Post date (affects sorting)
 image: "url"             # (Optional) Override the generated featured cover
 ogImage: "url"           # (Optional) Override the generated social card
-readingTime: "5 min"     # (Optional) Estimated reading time
 excerpt: "Summary"       # (Optional) Summary for listing
 authorRole: "Role"       # (Optional) Author role shown under the name
 updated: 2026-05-01      # (Optional) Last-updated date (overrides date in metadata)
@@ -288,10 +284,10 @@ Posts are sorted by date (newest first).
 
 Before each build, an `eleventy.before` hook runs the generators in `scripts/`
 and writes PNGs into `_site/assets/images/`: social cards (`og/`), post covers
-(`featured/`), the homepage banner, and Windows/PWA icons. They are named by
+(`featured/`), and Windows/PWA icons. They are named by
 post file slug, and the layouts reference them by that convention. Nothing is
 committed; `npm run clean` removes them and the next build recreates them.
-Run one standalone with `npm run og`, `banner`, `featured` or `icons`.
+Run one standalone with `npm run og`, `featured` or `icons`.
 
 ## 🌗 Theme
 

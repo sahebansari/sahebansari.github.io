@@ -1,10 +1,16 @@
 ---
 layout: base
 title: "TerraFluent Case Study"
+seoTitle: "TerraFluent Case Study: Five .NET Packages"
 pageType: project
 highlightCode: true
 description: "How TerraFluent grew from one PDF library into five .NET packages for PDF, HTML, Word, charts and barcodes, and what keeping them independent costs."
 permalink: /projects/terrafluent/
+ogImage: /assets/images/og/project-terrafluent.png
+software:
+  name: TerraFluent
+  url: https://terrafluent.dev/
+  description: "Five zero-dependency .NET packages that generate PDF, HTML and Word documents, SVG charts and barcodes."
 ---
 {%- set arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
 <header class="page-head page-head--split">
@@ -246,3 +252,9 @@ table.AddRow(region.Name, $"${region.Revenue}K");{% endfilter %}</code></pre>
         </div>
     </div>
 </section>
+
+{% set ctaTitle = 'Reports in <span class="gradient-text">more than one format?</span>' %}
+{% set ctaText = "Tell me what you need to produce, or what TerraFluent is missing." %}
+{% set ctaUrl = '/projects/terrapdf/' %}
+{% set ctaLabel = 'TerraPDF case study' %}
+{% include "cta.njk" %}

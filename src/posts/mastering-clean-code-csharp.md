@@ -6,7 +6,6 @@ seoTitle: "Clean Code Best Practices for C#"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-15
-readingTime: "10 min read"
 excerpt: "Improve C# readability and maintenance with practical guidance on naming, formatting, error handling, and performance."
 ---
 
@@ -105,3 +104,5 @@ Refactor your code frequently to eliminate duplication, improve performance, and
 ## Conclusion
 
 Writing clean code in C# goes beyond adhering to a set of guidelines. It requires a mindset that prioritizes readability, error handling, and code optimization. By following best practices, using meaningful naming conventions, maintaining proper indentation, and employing efficient error handling, you can ensure your code is clean, easy to understand, and performs optimally. Remember, clean code benefits not only you but also the other developers who work on the project. So, strive for clean code and become a better programmer.
+
+For a longer example of these ideas in a real library, see [four design choices in TerraPDF and what they cost](/projects/terrapdf/).

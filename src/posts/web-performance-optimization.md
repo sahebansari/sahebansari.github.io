@@ -6,7 +6,6 @@ seoTitle: "Website Performance: Practical Improvements"
 author: Saheb Ansari
 authorRole: Technical Architect
 date: 2026-04-14
-readingTime: 6 min read
 excerpt: "Improve page speed with practical techniques for images, caching, scripts, and other common website performance bottlenecks."
 ---
 
@@ -145,5 +144,7 @@ Here's a performance checklist for a typical web project:
 ## Conclusion
 
 Website performance optimization is an ongoing process. Start with the most impactful optimizations and continuously monitor your metrics. Small improvements can add up to significant performance gains, resulting in better user experience and improved business metrics.
+
+A static site gives you a head start on most of this. [Choosing a static site generator](/posts/static-site-generators-comparison/) compares the main options.
 
 Remember: Fast websites create happy users and rank higher in search results!

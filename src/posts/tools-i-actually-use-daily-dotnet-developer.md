@@ -6,7 +6,6 @@ seoTitle: "Developer Tools Worth Trying in 2026"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2026-07-30
-readingTime: "7 min read"
 excerpt: "A practical look at developer tools gaining traction in 2026, why teams use them, and whether they belong in your workflow."
 ---
 
@@ -59,5 +58,7 @@ Not everything trending is worth chasing immediately:
 ## The Actual Takeaway
 
 The common thread across everything actually worth adopting here: it removes real friction, not imagined friction. Agentic AI removes the friction of mechanical busywork. Bun and uv remove the friction of slow tooling. Bruno removes the friction of an account wall. That's the filter I'd apply to any "trending" tool before installing it — does it solve something that's actually been annoying you, or does it just look good in a demo video?
+
+If agents are what interests you most, here is [how to connect one to an API you already have](/posts/building-mcp-server-dotnet-existing-api/).
 
 What's on your radar that I didn't mention? Genuinely curious what's caught your attention lately.

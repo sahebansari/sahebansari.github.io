@@ -1,21 +1,10 @@
-{#- Filter chips for the blog index and its category/topic pages. Every chip
-    is a real link to a generated page, so filtering works without
-    JavaScript. Topic pages set filterKind = "topic" to list topics instead
-    of categories. -#}
-{%- if filterKind == 'topic' %}
+{#- Topic chips for the blog index, topic and category pages, and the about
+    page. Every chip is a real link to a generated page, so filtering works
+    without JavaScript. -#}
 <nav class="chips" aria-label="Browse posts by topic">
-    <a href="/blog/" class="chip">All posts <span class="chip__count">{{ collections.posts.length }}</span></a>
+    <a href="/blog/" class="chip"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>All posts <span class="chip__count">{{ collections.posts.length }}</span></a>
     {%- for t in collections.postsByTopic %}
     {%- set here = page.url == '/blog/topic/' + t.slug + '/' %}
     <a href="/blog/topic/{{ t.slug }}/" class="chip"{% if here %} aria-current="page"{% endif %}><span class="chip__icon" aria-hidden="true">{{ t.icon | topicIcon | safe }}</span> {{ t.label }} <span class="chip__count">{{ t.posts.length }}</span></a>
     {%- endfor %}
 </nav>
-{%- else %}
-<nav class="chips" aria-label="Filter posts by category">
-    <a href="/blog/" class="chip"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>All posts <span class="chip__count">{{ collections.posts.length }}</span></a>
-    {%- for cat in collections.postsByCategory %}
-    {%- set here = page.url == '/blog/category/' + cat.slug + '/' %}
-    <a href="/blog/category/{{ cat.slug }}/" class="chip"{% if here %} aria-current="page"{% endif %}>{{ cat.name }} <span class="chip__count">{{ cat.count }}</span></a>
-    {%- endfor %}
-</nav>
-{%- endif %}

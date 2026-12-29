@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-21
 updated: 2026-12-29
-readingTime: "7 min read"
 excerpt: "Generate OpenAPI 3.1 documents in ASP.NET Core 10 and use Swagger UI to explore and test your web API endpoints."
 ---
 
@@ -210,5 +209,7 @@ app.MapScalarApiReference(); // opens at /scalar
 ## Conclusion
 
 In ASP.NET Core 10, two lines give you an OpenAPI 3.1 document, and one small package gives you Swagger UI. Add XML comments and typed results, and your documentation stays close to your code, where it is easiest to keep up to date.
+
+The same description also helps when you [offer your API to AI assistants through an MCP server](/posts/building-mcp-server-dotnet-existing-api/).
 
 Happy coding! 😊

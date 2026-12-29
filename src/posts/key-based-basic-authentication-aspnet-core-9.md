@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-07
 updated: 2026-12-29
-readingTime: "9 min read"
 excerpt: "Implement API key and Basic authentication in one ASP.NET Core 10 app, with separate endpoint policies, safe secrets and sample code."
 ---
 
@@ -327,6 +326,7 @@ Response: `{ "message": "You accessed this using Basic Authentication!" }`
 2. Store a hash of each key rather than the key itself.
 3. Add rate limiting to slow down guessing. ASP.NET Core has it built in, through `AddRateLimiter`.
 4. Never write the `Authorization` or `X-Api-Key` header to your logs.
+5. Accept only [TLS 1.2 or 1.3](/posts/tls-1-2-security-web-api/), because both schemes send the secret with every request.
 
 ## Wrapping Up
 

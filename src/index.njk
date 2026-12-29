@@ -1,6 +1,6 @@
 ---
 layout: base
-title: "Saheb Ansari - Author of TerraPDF"
+title: "Saheb Ansari - .NET Engineer, Author of TerraPDF & TerraFluent"
 pageType: home
 description: "Saheb Ansari writes about .NET engineering and builds TerraPDF and TerraFluent, C# libraries for PDF, HTML, DOCX, chart, and barcode generation."
 ---
@@ -242,7 +242,7 @@ description: "Saheb Ansari writes about .NET engineering and builds TerraPDF and
             </div>
         </div>
         <ul class="topic-grid">
-            {%- for topic in collections.postsByTopic %}
+            {%- for topic in collections.postsByTopic.slice(0, 6) %}
             <li>
                 <a href="/blog/topic/{{ topic.slug }}/" class="topic">
                     <span class="topic__icon" aria-hidden="true">{{ topic.icon | topicIcon | safe }}</span>
@@ -256,14 +256,8 @@ description: "Saheb Ansari writes about .NET engineering and builds TerraPDF and
     </div>
 </section>
 
-<section class="container" aria-labelledby="cta-title">
-    <div class="cta">
-        <span class="eyebrow">Get in touch</span>
-        <h2 class="cta__title" id="cta-title">Have a question or a <span class="gradient-text">project in mind?</span></h2>
-        <p class="cta__text">Ask about TerraPDF or TerraFluent, suggest a topic, or reach out about speaking and collaboration. I usually reply within a couple of days.</p>
-        <div class="hero__actions">
-            <a href="/contact/" class="btn btn--primary btn--lg">Contact me {{ arrow | safe }}</a>
-            <a href="/about/" class="btn btn--secondary btn--lg">About me</a>
-        </div>
-    </div>
-</section>
+{% set ctaTitle = 'Have a question or a <span class="gradient-text">project in mind?</span>' %}
+{% set ctaText = "Ask about TerraPDF or TerraFluent, suggest a topic, or reach out about speaking and collaboration. I usually reply within a couple of days." %}
+{% set ctaUrl = '/about/' %}
+{% set ctaLabel = 'About me' %}
+{% include "cta.njk" %}

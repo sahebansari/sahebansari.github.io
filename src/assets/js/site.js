@@ -250,37 +250,6 @@
         });
     });
 
-    // ── Article table of contents from the post's section headings ──
-    var toc = document.querySelector('[data-article-toc]');
-    var article = document.querySelector('.prose');
-    if (toc && article) {
-        var headings = article.querySelectorAll('h2');
-        if (headings.length >= 3) {
-            var tocList = toc.querySelector('ol');
-            Array.prototype.forEach.call(headings, function (heading) {
-                var id = heading.id;
-                if (!id) {
-                    var baseId = heading.textContent.trim().toLocaleLowerCase()
-                        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
-                    id = baseId;
-                    var suffix = 2;
-                    while (document.getElementById(id)) {
-                        id = baseId + '-' + suffix++;
-                    }
-                    heading.id = id;
-                }
-
-                var item = document.createElement('li');
-                var link = document.createElement('a');
-                link.href = '#' + id;
-                link.textContent = heading.textContent.trim();
-                item.appendChild(link);
-                tocList.appendChild(item);
-            });
-            toc.hidden = false;
-        }
-    }
-
     // ── Syntax highlighting: highlight.js is deferred, so it is ready by
     //    DOMContentLoaded (only pages with code load it) ──
     document.addEventListener('DOMContentLoaded', function () {

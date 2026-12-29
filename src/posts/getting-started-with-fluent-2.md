@@ -6,7 +6,6 @@ seoTitle: "Fluent 2 Design System: Getting Started"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-04-15
-readingTime: "5 min read"
 excerpt: "Learn the basics of Fluent 2 design tokens and components, and how to use them to build a consistent interface."
 ---
 
@@ -154,5 +153,7 @@ document.body.setAttribute('data-theme', 'dark');
 ## Conclusion
 
 Fluent 2 provides a robust foundation for building consistent, accessible, and beautiful applications. By leveraging its design tokens and guidelines, you can create professional interfaces that work seamlessly across platforms. Whether you're building for enterprise or consumer applications, Fluent 2 offers the flexibility and polish needed for modern web design.
+
+Components are only half the work, so pair them with these [web accessibility basics](/posts/building-accessible-applications/).
 
 Start exploring Fluent 2 today and elevate your design system to the next level!

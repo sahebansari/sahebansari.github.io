@@ -19,13 +19,13 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
   [data-copy] copy buttons, article code windows, highlight.js). Theme
   preference persists in localStorage. Motion is CSS only and light: no
   looping, scroll-driven or JavaScript animation.
-- **Generated images**: four generators in scripts/ run from the
+- **Generated images**: three generators in scripts/ run from the
   eleventy.before hook, rasterizing SVG with @resvg/resvg-js and bundled Inter
   fonts, straight into _site/assets/images/: generate-og.js (1200x630 OG card
   per post + default), generate-featured.js (cover per post: WebP at
   four widths for pages via sharp, 1600x900 PNG for the sitemap),
-  generate-banner.js (homepage TerraFluent banner) and generate-icons.js
-  (Windows tiles + PWA icons from logo.svg). OG, featured and banner are
+  and generate-icons.js
+  (Windows tiles + PWA icons from logo.svg). OG and featured are
   incremental (skipped when newer than the post and the script). Nothing
   binary is committed.
 - **Analytics**: Google Analytics; ID lives in src/_data/site.json.
@@ -37,7 +37,7 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 - npm run start - dev server at http://localhost:8080
 - npm run build - clean + build to _site/
 - npm run watch - watch mode
-- npm run og / banner / featured / icons - run one image generator standalone
+- npm run og / featured / icons - run one image generator standalone
 - npm run debug - build with Eleventy debug logging
 - No tests or linters; verify with npm run build
 
@@ -67,7 +67,7 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 
 ### Adding a blog post
 1. Create src/posts/<slug>.md with front matter: layout: post, category,
-   title, author, authorRole, date, optional updated, image, readingTime,
+   title, author, authorRole, date, optional updated, image,
    excerpt.
    The file name is the URL slug and the generated image name.
 2. Posts join the posts collection (newest first) and render through post.njk;

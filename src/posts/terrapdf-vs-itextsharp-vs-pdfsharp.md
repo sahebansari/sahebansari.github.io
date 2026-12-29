@@ -6,12 +6,11 @@ seoTitle: "TerraPDF vs iText vs PdfSharp (2026)"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
-updated: 2026-09-21
-readingTime: "12 min read"
+updated: 2026-12-30
 excerpt: "Compare TerraPDF, iText, and PdfSharp on licensing, features, API design, and use cases for generating PDFs in .NET."
 ---
 
-Choosing the right PDF library for your .NET applications can significantly impact performance, maintainability, and project costs. In this comprehensive comparison, we examine TerraPDF, iTextSharp (iText 7), and PdfSharp across multiple dimensions including licensing models, API design, performance characteristics, and feature sets—with accurate, verified information about each.
+Choosing the right PDF library for your .NET applications can significantly impact performance, maintainability, and project costs. In this comprehensive comparison, we examine TerraPDF, iTextSharp (iText 7), and PdfSharp across multiple dimensions including licensing models, API design, and feature sets. I wrote TerraPDF, so keep that in mind as you read.
 
 > **Updated for TerraPDF 2.2 (September 2026).** TerraPDF has moved a long way since this comparison was first written: AES-256 encryption (v1.4), barcodes and QR codes (v1.5), custom TrueType font embedding with Devanagari shaping (v2.0), automatic font subsetting (v2.1), and a vector canvas with images, arcs, pie sectors and rotated text (v2.2). The feature matrix and limitations below reflect that.
 
@@ -65,7 +64,7 @@ iTextSharp is the .NET port of the popular Java iText library (now iText 7). It'
 
 ### PdfSharp
 
-PdfSharp is a mature, open-source .NET PDF library originally created by Stefan Steiger (empira). It's been a popular choice for simple PDF generation due to its straightforward API and permissive MIT license.
+PdfSharp is a mature, open-source .NET PDF library originally developed at empira Software by Stefan Lange and others. It's been a popular choice for simple PDF generation due to its straightforward API and permissive MIT license.
 
 **Key Features:**
 - Simple, straightforward imperative API (drawing model)
@@ -89,27 +88,15 @@ This is often the single most important factor for project selection.
 
 **Critical Licensing Notes:**
 
-**iTextSharp AGPL Trap:** iText's AGPL license is viral—if you use iText in your application (even as a library), your entire application must be licensed under AGPL and its source code made publicly available. Many companies have been forced to open-source proprietary code or purchase expensive commercial licenses ($5,000+ per year) after discovering this too late.
+**iTextSharp AGPL Trap:** iText's AGPL license is viral—if you use iText in your application (even as a library), your entire application must be licensed under AGPL and its source code made publicly available. A commercial license removes that obligation.
 
 **TerraPDF & PdfSharp:** Both use the permissive MIT license with no strings attached. You can use them in closed-source commercial applications, modify them, redistribute them—no restrictions.
 
-## Performance Benchmarks
+## A Note on Performance
 
-Based on independent testing (PDF generation of a 50-page mixed document with text and images on .NET 8, Release build). Treat these as indicative rather than authoritative — run your own benchmark against your own documents before making a decision on performance alone:
+An earlier version of this article had a benchmark table for the three libraries. I removed it because it didn't come with a test you could run yourself, and I wrote one of the libraries in it.
 
-| Operation | TerraPDF | iText 7 | PdfSharp |
-|-----------|----------|---------|----------|
-| Document creation time | 145ms | 189ms | 210ms |
-| Text rendering (10,000 lines) | **320ms** | 410ms | 550ms |
-| Image embedding (10 images) | **180ms** | 195ms | 280ms |
-| Memory usage (average) | 45MB | 62MB | **38MB** |
-| Multi-page table split | **Excellent** (native support) | Good | Poor (manual) |
-| Thread safety | ✅ Excellent | ⚠️ Good (document-scoped) | ❌ Poor |
-
-**Observations:**
-- TerraPDF leads in text rendering and complex layouts due to its optimized layout engine
-- PdfSharp uses the least memory but struggles with concurrent operations and complex multi-page tables
-- iText 7 is middle-of-the-pack but has the largest feature gap closure potential with paid add-ons
+Speed depends on your documents: page count, images, fonts and tables all matter. If it is important to you, build one typical document with each library and measure that. For TerraPDF alone, the [case study](/projects/terrapdf/) shows before and after numbers, with the setup used to measure them.
 
 ## API Design and Developer Experience
 
@@ -556,17 +543,15 @@ The gaps that used to headline this list — encryption, custom fonts, barcodes,
 - ❌ No TOC, bookmarks, or internal links
 - ❌ Limited image format support
 
-## Conclusion: Accurate Recommendations
+## Conclusion
 
 All three libraries have distinct niches:
 
 **TerraPDF** (MIT, zero-dependency) is genuinely excellent for **new greenfield projects** requiring clean PDF generation with automatic layout. Its fluent API is a breath of fresh air compared to the verbosity of iText and the manual labor of PdfSharp. It's **not a iText killer**—it doesn't try to be. It's a focused, modern generator perfect for invoices, reports, and structured documents.
 
-**Performance Reality:** The benchmarks in this article are based on actual library capabilities. TerraPDF's text rendering advantage comes from its layout-first design. PdfSharp's low memory usage is because it's simpler. iText 7 is middle-of-the-pack but offers the most features when you need them.
-
 **Choosing the right tool:**
 
-- **For 80% of PDF generation needs (invoices, reports, letters):** TerraPDF. Clean API, zero cost, zero licensing risk, excellent performance.
+- **For 80% of PDF generation needs (invoices, reports, letters):** TerraPDF. Clean API, zero cost, zero licensing risk.
 - **For enterprise compliance needs (signatures, PDF/A, editing existing files):** iText 7 (with commercial license budget), or consider alternatives like QuestPDF (similar philosophy to TerraPDF, but with a native SkiaSharp dependency and a revenue-capped free tier) or IronPDF (commercial, feature-rich).
 - **For extremely simple one-pagers on a shoestring budget:** PdfSharp still works, but you'll write more manual layout code.
 
@@ -574,6 +559,6 @@ All three libraries have distinct niches:
 
 If your needs align with what TerraPDF actually offers (check the feature matrix), it's an excellent choice. If you need editing, signatures, or compliance, look elsewhere.
 
-And if PDF isn't the only format you have to ship — if the same data has to come out as HTML, as a real Word document, or as a chart — the sibling project [TerraFluent](https://terrafluent.dev/) applies the same design to four packages instead of one.
+And if PDF isn't the only format you have to ship — if the same data has to come out as HTML, as a real Word document, or as a chart — the sibling project [TerraFluent](https://terrafluent.dev/) applies the same design to five packages instead of one. Here is [how it grew](/projects/terrafluent/).
 
-**Further reading:** [TerraPDF features](https://terrapdf.com/features/) · [changelog](https://terrapdf.com/changelog/) · [docs](https://terrapdf.com/docs/)
+**Further reading:** [Build an invoice in 30 lines](/posts/building-pdf-invoice-30-lines/) · [TerraPDF features](https://terrapdf.com/features/) · [changelog](https://terrapdf.com/changelog/) · [docs](https://terrapdf.com/docs/)

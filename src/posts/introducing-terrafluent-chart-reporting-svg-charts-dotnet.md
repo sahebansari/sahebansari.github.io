@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-09-21
 updated: 2026-12-29
-readingTime: "14 min read"
 excerpt: "Render 26 chart types as server-side SVG in .NET with TerraFluent.Chart.Reporting, then compare its features with popular charting libraries."
 ---
 
@@ -15,7 +14,7 @@ There's a moment in almost every .NET reporting project where someone says "and 
 
 Because that's the point where a perfectly clean C# codebase acquires a headless Chromium. Or a native rendering dependency that works on the dev laptop and mysteriously doesn't in the Alpine container. Or a third-party licence with a seat count attached.
 
-**[TerraFluent.Chart.Reporting](https://terrafluent.dev/chart/) 2.0 is my answer to that moment.** It's a fluent, MIT-licensed .NET library that renders **26 chart types as self-contained SVG**, entirely in managed C#. No JavaScript runtime. No native binaries. No browser. It's the fourth package in the [TerraFluent](https://terrafluent.dev/) suite, and it's out now.
+**[TerraFluent.Chart.Reporting](https://terrafluent.dev/chart/) 2.0 is my answer to that moment.** It's a fluent, MIT-licensed .NET library that renders **26 chart types as self-contained SVG**, entirely in managed C#. No JavaScript runtime. No native binaries. No browser. It's the fourth package in the [TerraFluent](https://terrafluent.dev/) suite, and it's out now. The [introduction to TerraFluent](/posts/introducing-terrafluent-one-fluent-api-pdf-html-docx/) covers the others.
 
 ```bash
 dotnet add package TerraFluent.Chart.Reporting
@@ -36,6 +35,11 @@ string svg = ChartBuilder.Create()
         .AddLine("Visitors", new double[] { 12400, 14800, 16200, 18500, 21000, 19800 }))
     .RenderToSvg();
 ```
+
+<figure class="post-figure">
+<img src="/assets/images/posts/terrafluent-line-chart.webp" alt="Line chart of monthly website visitors from January to June 2026, peaking at 21,000 in May" width="1400" height="800" loading="lazy" decoding="async">
+<figcaption>The chart this code produces</figcaption>
+</figure>
 
 That `svg` is a complete, standalone `<svg>` document. Write it to a file, inline it in a Razor page, or place it in an HTML report and print that to PDF. It renders the same on every machine because nothing outside your process participated in drawing it.
 
