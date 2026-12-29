@@ -20,5 +20,13 @@ module.exports = {
       const words = prose.trim().match(/\S+/g);
       return words ? words.length : 0;
     },
+    // 220 words a minute, and 30 lines of code a minute
+    readingTime: (data) => {
+      const raw = (data.page && data.page.rawInput) || "";
+      const codeLines = (raw.match(/```[\s\S]*?```/g) || [])
+        .reduce((sum, block) => sum + block.split("\n").filter((line) => line.trim()).length - 2, 0);
+      const minutes = Math.max(1, Math.round((data.articleWordCount || 0) / 220 + codeLines / 30));
+      return `${minutes} min read`;
+    },
   },
 };

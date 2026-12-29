@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-30
 updated: 2026-12-29
-readingTime: "8 min read"
 excerpt: "A tour of what is new in ASP.NET Core 10, with working examples: validation, server-sent events, OpenAPI 3.1, JSON Patch and more."
 ---
 
@@ -220,3 +219,5 @@ Microsoft keeps the full lists in [What's new in ASP.NET Core 10](https://learn.
 ## Conclusion
 
 ASP.NET Core 10 removes a lot of small jobs from API projects: validation, streaming, documentation and correct status codes now work with little or no extra code. If you are still on .NET 8 or 9, both went out of support in November 2026, so this is a good time to move.
+
+To see these features in a small working service, read [ASP.NET Core 10 Minimal APIs](/posts/minimal-api-aspnet-core-9/).

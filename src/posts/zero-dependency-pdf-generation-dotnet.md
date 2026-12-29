@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
 updated: 2026-09-21
-readingTime: "8 min read"
 excerpt: "Learn how PDF files work, build a basic generator with the .NET Base Class Library, or use a production-ready zero-dependency library."
 ---
 
@@ -213,7 +212,7 @@ While educational and lightweight, roll-your-own has hard limits:
 
 **TerraPDF** is a real, open-source (MIT) library that is genuinely zero-dependency: no external runtime packages, no native binaries, just a single managed DLL. It targets .NET 8, 9, and 10, and works cross-platform.
 
-#### Installation
+### Installation
 
 **🚀 TerraPDF NuGet Package:** [https://www.nuget.org/packages/TerraPDF/](https://www.nuget.org/packages/TerraPDF/)
 
@@ -440,7 +439,7 @@ Use TerraPDF when:
 
 TerraPDF hits the sweet spot: MIT-licensed, zero external dependencies, modern fluent API, and sufficient features for 80% of PDF generation use cases.
 
-If you also need the same content as HTML or a Word document, the sibling suite [TerraFluent](https://terrafluent.dev/) applies the identical approach across four packages.
+If you also need the same content as HTML or a Word document, the sibling suite [TerraFluent](https://terrafluent.dev/) applies the identical approach across five packages. [How TerraFluent grew](/projects/terrafluent/) covers what they share and what I kept separate.
 
 ## When to Use a Different Library
 
@@ -512,4 +511,4 @@ For **zero-dependency PDF generation in .NET**:
 
 The "zero-dependency" space in .NET PDF has changed: **TerraPDF makes DIY PDF generation largely unnecessary for real projects.** You get zero dependencies plus a full-featured API, which is the best of both worlds.
 
-Use the DIY approach to learn, then switch to TerraPDF for production.
+Use the DIY approach to learn, then switch to TerraPDF for production. The [30-line invoice tutorial](/posts/building-pdf-invoice-30-lines/) is a good first project, and the [case study](/projects/terrapdf/) explains how the layout engine works.

@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-23
 updated: 2026-09-21
-readingTime: "9 min read"
 excerpt: "Protect generated PDFs with AES-256 encryption, password controls, and permissions. See how TerraPDF compares with other .NET libraries."
 ---
 
@@ -463,7 +462,7 @@ If you're building .NET applications that generate confidential PDFs—financial
 
 5 lines. AES-256 by default. All major viewers. MIT license. Zero external packages.
 
-That's the TerraPDF difference.
+That's the TerraPDF difference. For a wider comparison that also covers licensing and features, see [TerraPDF vs iText vs PdfSharp](/posts/terrapdf-vs-itextsharp-vs-pdfsharp/), or start with [an invoice in 30 lines](/posts/building-pdf-invoice-30-lines/).
 
 **Get started:**
 ```bash

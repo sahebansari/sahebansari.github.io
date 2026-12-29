@@ -6,7 +6,6 @@ seoTitle: "The Reality of Software Developer Life"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-01
-readingTime: "8 min read"
 excerpt: "A candid look at pressure, isolation, burnout, and work-life balance in software development, based on the realities of the job."
 ---
 
@@ -39,5 +38,7 @@ Maintaining a healthy work-life balance is essential for personal well-being. De
 ## Conclusion
 
 Being a software developer is challenging yet rewarding. It requires dedication, resilience, and the ability to find balance between professional and personal life. By acknowledging the challenges and prioritizing self-care, developers can thrive in this impactful field. Thank you for joining this journey, and may the insights shared empower you to navigate the realities of software development with confidence.
+
+For something lighter, writing can help you switch off: [finding blog ideas in everyday life](/posts/blogging-passions-inspiration/).
 
 ☕ **Programmer: A machine that turns coffee into code !!!**

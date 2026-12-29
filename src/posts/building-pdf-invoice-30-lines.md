@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
 updated: 2026-09-21
-readingTime: "6 min read"
 excerpt: "Create a multi-page PDF invoice in C# with TerraPDF, including line items, totals, headers, and footers in a concise working example."
 ---
 
@@ -174,6 +173,11 @@ var inv = new Invoice("INV-2025-001", DateTime.Today, "Acme Corp", new()
 File.WriteAllBytes("invoice.pdf", InvoiceGenerator.Generate(inv));
 ```
 
+<figure class="post-figure">
+<img src="/assets/images/posts/terrapdf-invoice-output.webp" alt="Invoice with a blue heading, two line items, subtotal, tax and a total of $7,700" width="1000" height="664" loading="lazy" decoding="async">
+<figcaption>The top half of the page this code produces</figcaption>
+</figure>
+
 **What you get:** Header, bill-from/to, multi-line table with auto page breaks, totals, payment terms, footer with page numbers — all in **30 lines** inside the `Document.Create` lambda.
 
 ## Why This Works: Layout-First, Not Coordinate-First
@@ -273,7 +277,7 @@ TerraPDF makes PDF generation **approachable**. No coordinate math. No manual pa
 - Clean, maintainable code
 - MIT license
 
-If you've avoided PDF generation, TerraPDF changes the game.
+If you've avoided PDF generation, TerraPDF changes the game. To see how it works inside, read the [TerraPDF case study](/projects/terrapdf/). To lock the finished invoice with a password, see [AES-256 encryption with TerraPDF](/posts/securing-pdf-documents-terrapdf-encryption/).
 
 ---
 

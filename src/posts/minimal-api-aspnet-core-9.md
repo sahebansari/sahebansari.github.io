@@ -7,7 +7,6 @@ author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-30
 updated: 2026-12-29
-readingTime: "7 min read"
 excerpt: "Build a CRUD service with ASP.NET Core 10 Minimal APIs, see how they compare with MVC controllers, and decide which one fits."
 ---
 
@@ -190,4 +189,4 @@ As the API grows, move each group of endpoints into its own extension method, su
 
 With validation built in, Minimal APIs in ASP.NET Core 10 cover most of what an HTTP API needs. I would start new services with them, and keep MVC where an application already uses it well or needs its filters and views.
 
-For the documentation side, see [OpenAPI in ASP.NET Core 10](/posts/openapi-support-aspnet-core-9-swagger/).
+For the documentation side, see [OpenAPI in ASP.NET Core 10](/posts/openapi-support-aspnet-core-9-swagger/). To secure the endpoints, see [API key and Basic authentication](/posts/key-based-basic-authentication-aspnet-core-9/).
