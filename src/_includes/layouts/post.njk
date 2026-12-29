@@ -96,6 +96,16 @@ highlightCode: true
             </div>
         </aside>
     </footer>
+
+    {%- if site.giscus and comments != false %}
+    {#- Loaded by site.js when the reader gets near it. Set `comments: false`
+        in a post's front matter to leave it out. -#}
+    <section class="comments" aria-labelledby="comments-title" data-comments data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repoId }}" data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.categoryId }}">
+        <h2 class="comments__title" id="comments-title">Comments</h2>
+        <p class="comments__note">Questions and corrections are welcome. You need a GitHub account to post, and comments are public on <a href="https://github.com/{{ site.giscus.repo }}/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.</p>
+        <div class="giscus"></div>
+    </section>
+    {%- endif %}
 </div>
 
 {%- set related = collections.posts | relatedPosts(page.url, category, collections.postsByTopic, page.fileSlug, 3) %}
