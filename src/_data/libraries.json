@@ -1,0 +1,8 @@
+{
+  "terrapdf": { "package": "TerraPDF", "version": "2.5.1" },
+  "pdf": { "package": "TerraFluent.Pdf.Reporting", "version": "2.2.1" },
+  "html": { "package": "TerraFluent.Html.Reporting", "version": "1.2.0" },
+  "docx": { "package": "TerraFluent.Docx.Reporting", "version": "1.4.0" },
+  "chart": { "package": "TerraFluent.Chart.Reporting", "version": "2.3.0" },
+  "barcode": { "package": "TerraFluent.Barcode", "version": "1.5.0" }
+}

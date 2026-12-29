@@ -33,6 +33,7 @@ sahebansari.com/
 ├── src/                          # Source directory
 │   ├── _data/
 │   │   ├── site.json             # Site data (Google Analytics ID)
+│   │   ├── libraries.json        # Current TerraPDF / TerraFluent versions
 │   │   └── topics.json           # Curated topics -> post file slugs
 │   ├── _includes/
 │   │   ├── layouts/              # Reusable layouts (master pages)
@@ -56,6 +57,7 @@ sahebansari.com/
 │   │   ├── contact.njk
 │   │   ├── privacy.njk
 │   │   ├── copyright.njk
+│   │   ├── projects/             # Case studies, /projects/<name>/
 │   │   ├── blog-category.njk     # /blog/category/<slug>/ (paginated)
 │   │   └── blog-topic.njk        # /blog/topic/<slug>/ (paginated)
 │   ├── index.njk                 # Homepage

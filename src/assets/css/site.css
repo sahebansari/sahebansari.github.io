@@ -645,7 +645,7 @@ main > section.section:last-of-type {
   color: var(--accent-text);
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 62rem) {
   .nav-links-wrap {
     display: block;
     margin-left: auto;
@@ -1273,6 +1273,13 @@ main > section.section:last-of-type {
   color: var(--text-2);
   font-size: var(--text-sm);
   line-height: 1.7;
+}
+
+.lib__desc a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .lib__actions {
@@ -3355,6 +3362,386 @@ main > section.section:last-of-type {
   font-size: var(--text-sm);
   line-height: 1.7;
   color: var(--text-2);
+}
+
+/* ---- Project case studies --------------------------------------------------- */
+/* Header art: three real document pages, fanned with static transforms */
+.doc-fan {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.doc-fan__pages {
+  position: relative;
+  aspect-ratio: 1 / 1.02;
+}
+
+.doc-fan__pages img {
+  position: absolute;
+  top: 9%;
+  left: 21%;
+  width: 58%;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--glass-border), var(--shadow-md);
+  filter: var(--image-filter);
+}
+
+.doc-fan__pages img:nth-child(1) { transform: translateX(-28%) rotate(-8deg); }
+.doc-fan__pages img:nth-child(2) { transform: translateX(28%) rotate(8deg); }
+
+.doc-fan__pages img:nth-child(3) {
+  box-shadow: 0 0 0 1px var(--glass-border), var(--shadow-glow);
+}
+
+.doc-fan figcaption,
+.code-result__page figcaption {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-align: center;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-ring) border-box;
+  box-shadow: var(--shadow-md);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.stat dt {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.stat dd {
+  width: fit-content;
+  background-image: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+@media (min-width: 64rem) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.flow {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.flow__step {
+  --c1: #6366f1;
+  counter-increment: step;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--c1);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.flow__step:nth-child(2) { --c1: #a855f7; }
+.flow__step:nth-child(3) { --c1: #ec4899; }
+.flow__step:nth-child(4) { --c1: #f97316; }
+
+.flow__step h3 {
+  font-size: var(--text-lg);
+}
+
+.flow__step h3::before {
+  content: counter(step) ". ";
+  color: var(--c1);
+}
+
+.flow__step p {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.code-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+  margin-top: var(--space-10);
+}
+
+/* No auto margins: they would size the grid item to its longest code line */
+.code-result__code {
+  min-width: 0;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.code-result__page {
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.code-result__page img {
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-glow);
+  filter: var(--image-filter);
+}
+
+/* Projects hub: a library card with page art on the right */
+.project .doc-fan {
+  max-width: 24rem;
+}
+
+.project .tags {
+  margin-top: var(--space-5);
+}
+
+.project .lib__desc {
+  font-size: var(--text-base);
+}
+
+/* One report in three formats */
+.formats {
+  display: grid;
+  gap: var(--space-8) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.format {
+  --c1: #6366f1;
+}
+
+.format--pdf { --c1: #ef4444; }
+.format--docx { --c1: #3b82f6; }
+.format--html { --c1: #f59e0b; }
+
+/* Crops the empty foot of each page */
+.format img {
+  width: 100%;
+  aspect-ratio: 1 / 1.2;
+  object-fit: cover;
+  object-position: top;
+  border-top: 4px solid var(--c1);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-md);
+  filter: var(--image-filter);
+}
+
+.format h3 {
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+}
+
+.format p {
+  margin-top: var(--space-2);
+  color: var(--muted);
+}
+
+.formats__code {
+  margin-top: var(--space-10);
+}
+
+.split-text__body ul {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: 1.1em;
+  padding-left: 1.2em;
+}
+
+.split-text__body strong {
+  color: var(--text);
+}
+
+.split-text__body a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.decisions {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.decision h3 {
+  font-size: var(--text-xl);
+}
+
+.decision p {
+  color: var(--text-2);
+}
+
+.decision .decision__cost {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.decision__cost strong {
+  display: block;
+  color: var(--accent-text);
+}
+
+.perf {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.perf__chart h3 {
+  font-size: var(--text-lg);
+}
+
+.bars {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-8);
+}
+
+.bars > div {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+/* The bar sits between label and value; --v is its share of the longest bar */
+.bars > div::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--v);
+  height: 1.75rem;
+  border-radius: 6px;
+  background: var(--border-strong);
+}
+
+.bars .bars__now::before {
+  background: var(--grad-brand);
+}
+
+.bars dt {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--muted);
+}
+
+.bars dd {
+  grid-column: 3;
+  grid-row: 1;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf__note {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.perf__note a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.perf__text {
+  color: var(--text-2);
+  line-height: 1.75;
+}
+
+.perf__text ul {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+  padding-left: 1.2em;
+}
+
+.perf__text strong {
+  color: var(--text);
+}
+
+@media (min-width: 40rem) {
+  .flow,
+  .decisions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .formats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Six columns, so five tiles fill two rows: three, then two */
+  .pkg-grid--wide {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .pkg-grid--wide .pkg-tile {
+    grid-column: span 2;
+  }
+
+  .pkg-grid--wide .pkg-tile:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .flow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .code-result {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .perf {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(3rem, 1rem + 4vw, 6rem);
+  }
 }
 
 /* ---- Footer -------------------------------------------------------------- */

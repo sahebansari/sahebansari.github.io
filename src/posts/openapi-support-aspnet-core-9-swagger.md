@@ -1,48 +1,64 @@
 ---
 layout: post
 category: ASP.NET
-title: "OpenAPI in ASP.NET Core 9: Building API Documentation with Swagger"
-seoTitle: "OpenAPI and Swagger in ASP.NET Core 9"
+title: "OpenAPI in ASP.NET Core 10: Building API Documentation with Swagger"
+seoTitle: "OpenAPI and Swagger in ASP.NET Core 10"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-21
-readingTime: "8 min read"
-excerpt: "Configure OpenAPI in ASP.NET Core 9 and use Swagger UI to explore and document your web API endpoints."
+updated: 2026-12-29
+readingTime: "7 min read"
+excerpt: "Generate OpenAPI 3.1 documents in ASP.NET Core 10 and use Swagger UI to explore and test your web API endpoints."
 ---
+
+> **Updated December 2026.** I first wrote this post for ASP.NET Core 9. It now targets ASP.NET Core 10, the current long-term support release, and I ran every C# example here on .NET 10. The address of the page still says 9 so that old links keep working.
 
 ## Introduction
 
-Hey there, fellow developers! If you're diving into the world of web development, you know how important it is to have well-documented APIs. ASP.NET Core 9 has got your back with enhanced support for OpenAPI, making it super easy to document your Web APIs. In this post, we'll walk you through how to leverage OpenAPI in ASP.NET Core 9 and use Swagger UI to create awesome API documentation.
+Hey there, fellow developers! If you build web APIs, you know how important good documentation is. ASP.NET Core can generate an OpenAPI document for your API without any third-party generator. In this post, we set it up in ASP.NET Core 10 and add Swagger UI on top, so you can read and test the API in a browser.
 
 ## What is OpenAPI?
 
-First things first, let's talk about OpenAPI. Formerly known as Swagger, OpenAPI is a specification for building APIs. It helps you define your APIs in a standardized format, making them easier to understand, test, and integrate with other systems. Think of it as a blueprint for your API, detailing its structure, endpoints, request/response formats, and authentication methods.
+OpenAPI is a standard format for describing HTTP APIs: the endpoints, parameters, request and response formats, and authentication. It grew out of the Swagger specification, which is why the two names are often mixed up. Today **OpenAPI** is the format, and **Swagger UI** is one of the tools that displays it.
 
-## Setting Up ASP.NET Core 9
+## What Changed in ASP.NET Core 10
 
-Ready to get started? Make sure you have the latest version of the .NET SDK installed. You can create a new ASP.NET Core 9 project with this command:
+- Documents use **OpenAPI 3.1** by default. ASP.NET Core 9 produced 3.0.
+- Documents can be served as **YAML** as well as JSON.
+- **XML doc comments** are included in the document.
+- `WithOpenApi()` is **deprecated**. You no longer need it.
+
+If one of your tools can't read version 3.1 yet, you can go back to 3.0:
+
+```csharp
+builder.Services.AddOpenApi(options =>
+{
+    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_0;
+});
+```
+
+## Setting Up the Project
 
 ```bash
-dotnet new webapi -minimal -n MyApiProject
+dotnet new webapi -n MyApiProject -f net10.0
 cd MyApiProject
+dotnet add package Swashbuckle.AspNetCore.SwaggerUI
 ```
 
-## Adding OpenAPI Support
+The template already references `Microsoft.AspNetCore.OpenApi`, which generates the document. It doesn't include a user interface, so we add the Swagger UI package. You don't need the full `Swashbuckle.AspNetCore` package.
 
-ASP.NET Core 9 comes with built-in support for OpenAPI. To enable it, you'll need to add the `Microsoft.AspNetCore.OpenApi` package to your project. Just run:
+If you are adding this to an existing project, install the generator too:
 
 ```bash
-dotnet add package Microsoft.AspNetCore.OpenApi
+dotnet add package Microsoft.AspNetCore.OpenApi --version "10.0.*"
 ```
 
-Next, open the `Program.cs` file and configure OpenAPI in the `ConfigureServices` and `Configure` methods:
+## Adding OpenAPI and Swagger UI
+
+Replace the contents of `Program.cs` with this:
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
-
-// builder.Services.AddEndpointsApiExplorer();
-// builder.Services.AddSwaggerGen();
-// The above two lines are not needed with ASP.Net Core 9 
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -51,79 +67,123 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    // app.UseSwagger(); This is also not needed now. Instead use function MapOpenApi()
-    app.MapOpenApi("OpenApi/v1/OpenApiDoc.json");
-    app.UseSwaggerUI(c =>
+    app.MapOpenApi(); // serves /openapi/v1.json
+
+    app.UseSwaggerUI(options =>
     {
-     c.SwaggerEndpoint("/OpenApi/v1/OpenApiDoc.json", "My API Documentation V1");
-    }
-  
+        options.SwaggerEndpoint("/openapi/v1.json", "My API v1");
+    });
 }
 
 app.UseHttpsRedirection();
 
-var apiGroup = app.MapGroup("/api");
+var api = app.MapGroup("/api").WithTags("Greetings");
 
-apiGroup.MapGet("/greet", () => "Hello, World!")
+api.MapGet("/greet", () => "Hello, World!")
     .WithName("Greet")
+    .WithSummary("Greets everyone")
     .WithDescription("Returns a greeting message.");
 
 app.Run();
 ```
 
-## Using Swagger UI
+`AddOpenApi()` registers the generator, `MapOpenApi()` serves the document, and `UseSwaggerUI()` displays it. The address in `SwaggerEndpoint` must match the one that `MapOpenApi()` serves.
 
-Swagger UI is a fantastic tool that automatically generates interactive API documentation from your OpenAPI specification. With Swagger UI, you can visualize and test your API endpoints right from your browser.
+Run the app and open these addresses, using the port shown in the terminal:
 
-To check it out, run your application and navigate to `http://localhost:5000` (or the appropriate URL for your setup). You'll see a user-friendly interface displaying your API endpoints, request/response formats, and other details.
+| Address | What you see |
+|---------|--------------|
+| `/openapi/v1.json` | The OpenAPI document |
+| `/swagger` | Swagger UI |
 
-## Customizing Swagger UI
+Both are mapped only in development, so you don't publish the details of your API by accident.
 
-Want to make Swagger UI your own? You can customize its appearance and behavior by tweaking the `SwaggerUIOptions` in the `Configure` method. For example, you can change the theme, add custom CSS, or enable deep linking:
+### Serving YAML
+
+Map a second address that ends in `.yaml`:
 
 ```csharp
-app.UseSwaggerUI(c =>
+app.MapOpenApi("/openapi/{documentName}.yaml");
+```
+
+## Describing Your Endpoints
+
+`WithSummary` and `WithDescription` are fine for short text. For more detail, use XML comments. Turn them on in the project file:
+
+```xml
+<PropertyGroup>
+  <GenerateDocumentationFile>true</GenerateDocumentationFile>
+</PropertyGroup>
+```
+
+Then write the comments on a named method. Comments on lambdas are not picked up.
+
+```csharp
+api.MapGet("/greet/{name}", GreetingEndpoints.GreetByName)
+    .WithName("GreetByName");
+
+public static class GreetingEndpoints
 {
-    c.SwaggerEndpoint("/OpenApi/v1/OpenApiDoc.json", "My API Documentation V1");
-    c.RoutePrefix = "OpenApiDoc";
-    c.DocumentTitle = "My Custom API Documentation";
-    c.InjectStylesheet("/swagger-ui/custom.css");
-    c.EnableDeepLinking();
+    /// <summary>Greets one person.</summary>
+    /// <param name="name">The name of the person to greet.</param>
+    /// <response code="200">The greeting text.</response>
+    public static string GreetByName(string name) => $"Hello, {name}!";
+}
+```
+
+The summary, the parameter description and the response text all appear in Swagger UI. The class goes at the end of `Program.cs` or in its own file.
+
+## Setting the Title and Version
+
+By default, the title is your project name. A document transformer changes it, and anything else in the document:
+
+```csharp
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer((document, context, cancellationToken) =>
+    {
+        document.Info.Title = "My API";
+        document.Info.Version = "v1";
+        document.Info.Description = "Greets people by name.";
+        return Task.CompletedTask;
+    });
 });
 ```
 
-### What is `EnableDeepLinking()`?
+## Customizing Swagger UI
 
-The `EnableDeepLinking()` function enables deep links for tags and operations in Swagger UI. Each tag and operation then receives a shareable URL. When you open that URL, Swagger UI expands and highlights the matching section, making it easier to navigate and share large API documentation.
-
-## Providing Descriptions for Endpoints
-
-In Minimal APIs, you can provide descriptions for your endpoints using the `WithDescription` method. This method lets you add a brief description of what the endpoint does, which will be displayed in the Swagger UI. For example:
+You can change how the page looks and behaves through its options:
 
 ```csharp
-apiGroup.MapGet("/greet", () => "Hello, World!")
-    .WithName("Greet")
-    .WithDescription("Returns a greeting message.");
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/openapi/v1.json", "My API v1");
+    options.DocumentTitle = "My Custom API Documentation";
+    options.InjectStylesheet("/swagger-ui/custom.css");
+    options.EnableDeepLinking();
+});
+
+app.UseStaticFiles();
 ```
 
-These descriptions help users understand the purpose of each endpoint and how to use them effectively.
+Put your CSS file at `wwwroot/swagger-ui/custom.css`. `UseStaticFiles()` is needed to serve it.
 
-## Launch Settings for Swagger UI
+### What is `EnableDeepLinking()`?
 
-To automatically open Swagger UI when you run your project, you can configure the launch settings in the `launchSettings.json` file. Here's how you can do it:
+It gives each tag and operation its own URL. When you open one of those URLs, Swagger UI expands that section, which makes it easy to send a colleague straight to an endpoint.
 
-1. Open the `Properties` folder in your project.
-2. Open the `launchSettings.json` file.
-3. Add the following configuration under the `profiles` section:
+## Opening Swagger UI Automatically
+
+To open Swagger UI when you run the project, set `launchBrowser` and `launchUrl` in `Properties/launchSettings.json`:
 
 ```json
 {
   "profiles": {
-    "MyApiProject": {
+    "https": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,
-      "launchUrl": "OpenApiDoc",
+      "launchUrl": "swagger",
       "applicationUrl": "https://localhost:5001;http://localhost:5000",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
@@ -133,8 +193,22 @@ To automatically open Swagger UI when you run your project, you can configure th
 }
 ```
 
+## An Alternative: Scalar
+
+Because the document is a standard one, you can use another viewer with it. [Scalar](https://scalar.com/) is a popular modern choice:
+
+```bash
+dotnet add package Scalar.AspNetCore
+```
+
+Add `using Scalar.AspNetCore;` at the top of the file, and this line next to `app.MapOpenApi()`:
+
+```csharp
+app.MapScalarApiReference(); // opens at /scalar
+```
+
 ## Conclusion
 
-OpenAPI support in ASP.NET Core 9, combined with Swagger UI, provides a powerful and user-friendly way to document your Web APIs. By following the steps outlined in this blog post, you can create comprehensive and interactive API documentation that will benefit both developers and users.
+In ASP.NET Core 10, two lines give you an OpenAPI 3.1 document, and one small package gives you Swagger UI. Add XML comments and typed results, and your documentation stays close to your code, where it is easiest to keep up to date.
 
 Happy coding! 😊

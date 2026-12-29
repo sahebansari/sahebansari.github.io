@@ -1,0 +1,102 @@
+---
+layout: base
+title: "Projects"
+pageType: project
+description: "Open-source .NET projects by Saheb Ansari, with case studies on how TerraPDF and TerraFluent were designed, tested and made fast."
+permalink: /projects/
+---
+{%- set arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
+<header class="page-head">
+    {% include "page-head-bg.njk" %}
+    <div class="container page-head__inner">
+        <span class="eyebrow">Projects</span>
+        <h1 class="page-head__title">What I build, <span class="gradient-text">and how</span></h1>
+        <p class="page-head__lead">
+            Open-source .NET libraries that I design and maintain. Each case study covers the main
+            decisions, what they cost, and what I had to fix.
+        </p>
+    </div>
+</header>
+
+<section class="section" aria-label="Case studies">
+    <div class="container">
+        <div class="libs">
+            <article class="lib project">
+                <div class="lib__head">
+                    <div>
+                        <h2 class="lib__name">TerraPDF <span class="badge">v{{ libraries.terrapdf.version }}</span></h2>
+                        <p class="lib__tag">A PDF engine in pure C#</p>
+                    </div>
+                </div>
+                <div class="lib__desc">
+                    <p>
+                        Creates PDF files from C# with no browser, native binaries or other packages. The case
+                        study explains the layout engine, Hindi and Telugu text, and how invoices became 29 times
+                        faster to generate.
+                    </p>
+                    <ul class="tags" aria-label="Topics covered">
+                        <li>Layout engine</li><li>Font shaping</li><li>Performance</li>
+                    </ul>
+                </div>
+                <div class="lib__side">
+                    <div class="doc-fan">
+                        <div class="doc-fan__pages">
+                            <img src="/assets/images/projects/terrapdf-invoice.webp" alt="" width="720" height="1018">
+                            <img src="/assets/images/projects/terrapdf-hindi-report.webp" alt="" width="720" height="1018">
+                            <img src="/assets/images/projects/terrapdf-newsletter.webp" alt="An invoice, a Hindi report and a newsletter made with TerraPDF" width="900" height="1273">
+                        </div>
+                    </div>
+                </div>
+                <div class="lib__actions">
+                    <a href="/projects/terrapdf/" class="btn btn--primary" aria-label="Read the TerraPDF case study">Read the case study {{ arrow | safe }}</a>
+                    <a href="https://terrapdf.com/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">terrapdf.com ↗</a>
+                </div>
+            </article>
+
+            <article class="lib project">
+                <div class="lib__head">
+                    <div>
+                        <h2 class="lib__name">TerraFluent <span class="badge">5 packages</span></h2>
+                        <p class="lib__tag">Reports as PDF, HTML and Word, plus charts and barcodes</p>
+                    </div>
+                </div>
+                <div class="lib__desc">
+                    <p>
+                        A family of packages for PDF, HTML, Word, charts and barcodes. The case study runs one
+                        report through all five and explains why they share a style but no code.
+                    </p>
+                    <ul class="tags" aria-label="Topics covered">
+                        <li>API design</li><li>Package boundaries</li><li>Testing</li>
+                    </ul>
+                </div>
+                <div class="lib__side">
+                    <div class="doc-fan">
+                        <div class="doc-fan__pages">
+                            <img src="/assets/images/projects/terrafluent-word.webp" alt="" width="720" height="1018" loading="lazy">
+                            <img src="/assets/images/projects/terrafluent-html.webp" alt="" width="720" height="1018" loading="lazy">
+                            <img src="/assets/images/projects/terrafluent-pdf.webp" alt="One sales report as a Word document, a web page and a PDF" width="720" height="1018" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                <div class="lib__actions">
+                    <a href="/projects/terrafluent/" class="btn btn--primary" aria-label="Read the TerraFluent case study">Read the case study {{ arrow | safe }}</a>
+                    <a href="https://terrafluent.dev/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">terrafluent.dev ↗</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="cta">
+            <span class="eyebrow">Get in touch</span>
+            <h2 class="cta__title" id="cta-title">Working on <span class="gradient-text">something similar?</span></h2>
+            <p class="cta__text">Ask me about document generation, library design or .NET architecture.</p>
+            <div class="hero__actions">
+                <a href="/contact/" class="btn btn--primary btn--lg">Contact me {{ arrow | safe }}</a>
+                <a href="/blog/" class="btn btn--secondary btn--lg">Read the blog</a>
+            </div>
+        </div>
+    </div>
+</section>

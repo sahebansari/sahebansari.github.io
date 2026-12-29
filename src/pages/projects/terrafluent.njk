@@ -1,0 +1,248 @@
+---
+layout: base
+title: "TerraFluent Case Study"
+pageType: project
+highlightCode: true
+description: "How TerraFluent grew from one PDF library into five .NET packages for PDF, HTML, Word, charts and barcodes, and what keeping them independent costs."
+permalink: /projects/terrafluent/
+---
+{%- set arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
+<header class="page-head page-head--split">
+    {% include "page-head-bg.njk" %}
+    <div class="container page-head__split">
+        <div class="page-head__copy">
+            <nav class="crumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects/">Projects</a></li>
+                </ol>
+            </nav>
+            <h1 class="page-head__title">Growing <span class="gradient-text">TerraFluent</span></h1>
+            <p class="page-head__lead">
+                One PDF library became five .NET packages for PDF, HTML, Word, charts and barcodes.
+                This is what they share, what I kept separate, and what that costs.
+            </p>
+            <div class="page-head__actions">
+                <a href="https://terrafluent.dev/" class="btn btn--primary btn--lg" target="_blank" rel="noopener noreferrer">Visit TerraFluent {{ arrow | safe }}</a>
+                <a href="https://github.com/sahebansari?tab=repositories&amp;q=TerraFluent" class="btn btn--secondary btn--lg" target="_blank" rel="noopener noreferrer">Read the source ↗</a>
+            </div>
+        </div>
+        <figure class="doc-fan">
+            <div class="doc-fan__pages">
+                <img src="/assets/images/projects/terrafluent-word.webp" alt="" width="720" height="1018">
+                <img src="/assets/images/projects/terrafluent-html.webp" alt="" width="720" height="1018">
+                <img src="/assets/images/projects/terrafluent-pdf.webp" alt="The same sales report as a Word document, an HTML page and a PDF" width="720" height="1018" fetchpriority="high">
+            </div>
+            <figcaption>The same report in Word, PDF and HTML</figcaption>
+        </figure>
+    </div>
+</header>
+
+<section class="section" aria-label="TerraFluent in numbers">
+    <div class="container">
+        <dl class="stats">
+            <div class="stat"><dt>Independent NuGet packages</dt><dd>5</dd></div>
+            <div class="stat"><dt>Dependencies in any of them</dt><dd>0</dd></div>
+            <div class="stat"><dt>Chart types, drawn as SVG</dt><dd>26</dd></div>
+            <div class="stat"><dt>Test methods across the family</dt><dd>1,500+</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="problem-title">
+    <div class="container">
+        <div class="split-text">
+            <div class="split-text__head">
+                <span class="eyebrow">The problem</span>
+                <h2 class="section-head__title" id="problem-title">Three formats, <span class="gradient-text">three toolkits</span></h2>
+            </div>
+            <div class="split-text__body">
+                <p>
+                    Sooner or later a business application needs an invoice as a PDF, a dashboard export
+                    as HTML and a quarterly report that someone can edit in Word. That often means three
+                    libraries, three ways of thinking and three licences to check.
+                </p>
+                <p>
+                    <a href="/projects/terrapdf/">TerraPDF</a> had already shown that a PDF engine could be
+                    pure C# with no dependencies. TerraFluent applies the same rules to the other formats.
+                    Its PDF package started as TerraPDF's own code.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="formats-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">One report, three formats</span>
+                <h2 class="section-head__title" id="formats-title">Same data, <span class="gradient-text">native output</span></h2>
+                <p class="section-head__sub">I ran one set of sample figures through all five packages. The QR code is the same image each time, but each format draws the chart its own way.</p>
+            </div>
+        </div>
+        <ul class="formats">
+            <li class="format format--pdf">
+                <img src="/assets/images/projects/terrafluent-pdf.webp" alt="PDF report with horizontal bars, a table and a QR code" width="720" height="1018" loading="lazy">
+                <h3>PDF</h3>
+                <p>The bars are drawn directly on the page as vector shapes, so they print sharply at any size.</p>
+            </li>
+            <li class="format format--docx">
+                <img src="/assets/images/projects/terrafluent-word.webp" alt="Word report with a native column chart, a table and a QR code" width="720" height="1018" loading="lazy">
+                <h3>Word</h3>
+                <p>This is a real Word chart. Whoever receives the file can open it and change the numbers.</p>
+            </li>
+            <li class="format format--html">
+                <img src="/assets/images/projects/terrafluent-html.webp" alt="HTML report with an SVG column chart, a table and a QR code" width="720" height="1018" loading="lazy">
+                <h3>HTML</h3>
+                <p>The chart package creates an SVG that sits inside the page, with no JavaScript.</p>
+            </li>
+        </ul>
+
+        <div class="prose code-result__code formats__code">
+<pre><code class="language-csharp">{% filter escape %}// PDF
+table.Row(row =>
+{
+    row.Cell().Padding(8).Text(region.Name);
+    row.Cell().Padding(8).Text($"${region.Revenue}K");
+});
+
+// Word
+table.Row(row =>
+{
+    row.Cell().Text(region.Name);
+    row.Cell().Text($"${region.Revenue}K");
+});
+
+// HTML
+table.AddRow(region.Name, $"${region.Revenue}K");{% endfilter %}</code></pre>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="packages-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">The family</span>
+                <h2 class="section-head__title" id="packages-title">Install <span class="gradient-text">only what you need</span></h2>
+            </div>
+        </div>
+        <ul class="pkg-grid pkg-grid--wide">
+            <li class="pkg-tile pkg-tile--pdf">
+                <span class="pkg-tile__icon" aria-hidden="true">PDF</span>
+                <span class="pkg-tile__ver">v{{ libraries.pdf.version }}</span>
+                <span class="pkg-tile__name">TerraFluent.<wbr>Pdf.<wbr>Reporting</span>
+                <span class="pkg-tile__note">Writes PDF 1.7 files directly. .NET 8, 9 and 10</span>
+            </li>
+            <li class="pkg-tile pkg-tile--html">
+                <span class="pkg-tile__icon" aria-hidden="true">HTML</span>
+                <span class="pkg-tile__ver">v{{ libraries.html.version }}</span>
+                <span class="pkg-tile__name">TerraFluent.<wbr>Html.<wbr>Reporting</span>
+                <span class="pkg-tile__note">Paginated, print-ready pages. .NET Standard 2.0+</span>
+            </li>
+            <li class="pkg-tile pkg-tile--docx">
+                <span class="pkg-tile__icon" aria-hidden="true">DOCX</span>
+                <span class="pkg-tile__ver">v{{ libraries.docx.version }}</span>
+                <span class="pkg-tile__name">TerraFluent.<wbr>Docx.<wbr>Reporting</span>
+                <span class="pkg-tile__note">Word files without Word installed. .NET Standard 2.0+</span>
+            </li>
+            <li class="pkg-tile pkg-tile--svg">
+                <span class="pkg-tile__icon" aria-hidden="true">SVG</span>
+                <span class="pkg-tile__ver">v{{ libraries.chart.version }}</span>
+                <span class="pkg-tile__name">TerraFluent.<wbr>Chart.<wbr>Reporting</span>
+                <span class="pkg-tile__note">Charts drawn on the server. .NET Standard 2.0+</span>
+            </li>
+            <li class="pkg-tile pkg-tile--barcode">
+                <span class="pkg-tile__icon" aria-hidden="true">QR</span>
+                <span class="pkg-tile__ver">v{{ libraries.barcode.version }}</span>
+                <span class="pkg-tile__name">TerraFluent.<wbr>Barcode</span>
+                <span class="pkg-tile__note">Barcodes as PNG, JPEG or SVG. .NET Standard 2.0+</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="decisions-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Decisions</span>
+                <h2 class="section-head__title" id="decisions-title">Four choices and <span class="gradient-text">what they cost</span></h2>
+            </div>
+        </div>
+        <div class="decisions">
+            <article class="decision">
+                <h3>Five packages, no shared core</h3>
+                <p>No package depends on another. You can add barcodes without adding a PDF engine, and each package releases on its own schedule.</p>
+                <p class="decision__cost"><strong>The cost</strong> Fixes don't travel. When I fixed a table bug in TerraPDF, the TerraFluent PDF package needed its own separate fix.</p>
+            </article>
+            <article class="decision">
+                <h3>Similar APIs, not one API</h3>
+                <p>A PDF, a web page and a Word file are good at different things. Each package keeps the same style but exposes what its own format does best.</p>
+                <p class="decision__cost"><strong>The cost</strong> You can reuse your data across formats, but you write the layout once for each.</p>
+            </article>
+            <article class="decision">
+                <h3>Support older .NET applications</h3>
+                <p>Four of the five packages target .NET Standard 2.0, so they also run in .NET Framework 4.6.1 applications that are still in production.</p>
+                <p class="decision__cost"><strong>The cost</strong> There is more to test. The chart tests alone run on three .NET versions and against both .NET Standard builds.</p>
+            </article>
+            <article class="decision">
+                <h3>Paginate HTML without a browser</h3>
+                <p>The HTML package decides page breaks in C#, by estimating how wide each word will be. Nothing has to be installed on the server.</p>
+                <p class="decision__cost"><strong>The cost</strong> An estimate can be wrong when the reader's font differs. For exact wrapping, you can plug in your own text measurer.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="lessons-title">
+    <div class="container">
+        <div class="split-text">
+            <div class="split-text__head">
+                <span class="eyebrow">Lessons learned</span>
+                <h2 class="section-head__title" id="lessons-title">Valid isn't the same as <span class="gradient-text">working</span></h2>
+            </div>
+            <div class="split-text__body">
+                <p>
+                    The Word package can lock a document against editing with a password. Before v1.4.0 it
+                    stored the password check in the wrong byte order. The document looked protected, but
+                    Word then rejected every correct password.
+                </p>
+                <p>
+                    Files like these have to be tested with the software people open them in, so
+                    three of the packages have checks for exactly that:
+                </p>
+                <ul>
+                    <li><strong>HTML</strong> reports are rendered in Chromium, Firefox and WebKit as part of the automated tests.</li>
+                    <li><strong>Word</strong> files are checked against the Open XML rules and converted with LibreOffice.</li>
+                    <li><strong>Charts</strong> are compared with reference pictures to catch unplanned visual changes.</li>
+                </ul>
+                <p>
+                    One gap is still open. The PDF and Word packages don't accept SVG images, so a chart from the
+                    chart package can go straight into HTML but not into the other two.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="more-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Read more</span>
+                <h2 class="section-head__title" id="more-title">Related <span class="gradient-text">articles</span></h2>
+            </div>
+            <a href="/projects/" class="btn btn--secondary">All projects {{ arrow | safe }}</a>
+        </div>
+        <div class="post-grid">
+            {%- set picks = ['introducing-terrafluent-one-fluent-api-pdf-html-docx', 'introducing-terrafluent-chart-reporting-svg-charts-dotnet', 'zero-dependency-pdf-generation-dotnet'] %}
+            {%- for post in collections.posts %}
+            {%- if post.fileSlug in picks %}
+            {% include "post-card.njk" %}
+            {%- endif %}
+            {%- endfor %}
+        </div>
+    </div>
+</section>

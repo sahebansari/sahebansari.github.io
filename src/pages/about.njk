@@ -60,13 +60,13 @@ permalink: /about/
                 <div class="lib__head">
                     <img src="https://github.com/sahebansari/TerraPDF/raw/master/logo.png" alt="" width="52" height="52" class="lib__logo" loading="lazy">
                     <div>
-                        <h2 class="lib__name">TerraPDF <span class="badge">v2.5.1</span></h2>
+                        <h2 class="lib__name">TerraPDF <span class="badge">v{{ libraries.terrapdf.version }}</span></h2>
                         <p class="lib__tag">When PDF is all you need</p>
                     </div>
                 </div>
                 <p>
                     I created TerraPDF to make professional PDF generation in .NET feel direct and dependable.
-                    Now at v2.5.1, it generates invoices, reports, contracts, and certificates from a fluent,
+                    Now at v{{ libraries.terrapdf.version }}, it generates invoices, reports, contracts, and certificates from a fluent,
                     code-first API — with tables, images, an automatic table of contents, headers and footers
                     with page numbering, hyperlinks and bookmarks, Code128 barcodes and QR codes, AES-256
                     encryption, a vector canvas that draws positioned images, dashed strokes, pie sectors and
@@ -76,6 +76,7 @@ permalink: /about/
                 </p>
                 <div class="about-lib__links">
                     <a href="https://terrapdf.com/" class="btn btn--primary" target="_blank" rel="noopener noreferrer">terrapdf.com {{ arrow | safe }}</a>
+                    <a href="/projects/terrapdf/" class="btn btn--secondary">Case study</a>
                     <a href="https://www.nuget.org/packages/TerraPDF/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">NuGet ↗</a>
                     <a href="https://github.com/sahebansari/TerraPDF" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
@@ -108,6 +109,7 @@ permalink: /about/
                 </p>
                 <div class="about-lib__links">
                     <a href="https://terrafluent.dev/" class="btn btn--primary" target="_blank" rel="noopener noreferrer">terrafluent.dev {{ arrow | safe }}</a>
+                    <a href="/projects/terrafluent/" class="btn btn--secondary">Case study</a>
                     <a href="https://www.nuget.org/packages?q=TerraFluent" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">NuGet ↗</a>
                 </div>
             </article>
