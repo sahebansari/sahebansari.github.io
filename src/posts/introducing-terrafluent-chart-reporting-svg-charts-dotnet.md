@@ -6,7 +6,7 @@ seoTitle: "TerraFluent Chart Reporting for .NET"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-09-21
-updated: 2026-12-18
+updated: 2026-12-29
 readingTime: "14 min read"
 excerpt: "Render 26 chart types as server-side SVG in .NET with TerraFluent.Chart.Reporting, then compare its features with popular charting libraries."
 ---
@@ -37,7 +37,7 @@ string svg = ChartBuilder.Create()
     .RenderToSvg();
 ```
 
-That `svg` is a complete, standalone `<svg>` document. Write it to a file, inline it in a Razor page, embed it in a PDF, drop it in an email. It renders the same on every machine because nothing outside your process participated in drawing it.
+That `svg` is a complete, standalone `<svg>` document. Write it to a file, inline it in a Razor page, or place it in an HTML report and print that to PDF. It renders the same on every machine because nothing outside your process participated in drawing it.
 
 That last point is the whole design. A chart that is *text* rather than *pixels* is a chart you can diff, cache, inline, and reason about — and one that stays sharp at any zoom or print resolution.
 
@@ -100,11 +100,11 @@ Announcement posts love to list chart types. Here's what actually saves you time
 
 ## It's part of a suite, and that's the point
 
-A chart on its own is a picture. A chart inside a document is a deliverable. Because the output is a self-contained SVG string, it drops straight into the rest of the suite:
+A chart on its own is a picture. A chart inside a document is a deliverable. How you combine the two depends on the format:
 
-- **[TerraFluent.Pdf.Reporting](https://www.nuget.org/packages/TerraFluent.Pdf.Reporting)** — embed as vector graphics, so the chart stays sharp at print resolution instead of being a blurry PNG
-- **[TerraFluent.Html.Reporting](https://www.nuget.org/packages/TerraFluent.Html.Reporting)** — inline it in a paginated, print-ready HTML report
-- **[TerraFluent.Docx.Reporting](https://www.nuget.org/packages/TerraFluent.Docx.Reporting)** — embed in a real Word document
+- **[TerraFluent.Pdf.Reporting](https://www.nuget.org/packages/TerraFluent.Pdf.Reporting)** — doesn't accept SVG images. Convert the chart to a PNG and add it as an image, or draw simple charts on the vector canvas
+- **[TerraFluent.Html.Reporting](https://www.nuget.org/packages/TerraFluent.Html.Reporting)** — place the SVG straight into a paginated, print-ready report with `AddRawHtml`. It stays sharp when the report is printed or saved as a PDF from the browser
+- **[TerraFluent.Docx.Reporting](https://www.nuget.org/packages/TerraFluent.Docx.Reporting)** — doesn't accept SVG images either. Use its own native Word charts, which readers can edit, or add the chart as a PNG
 
 The packages share no runtime dependency, so taking the chart library doesn't drag in the other three.
 
