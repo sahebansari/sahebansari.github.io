@@ -2,7 +2,7 @@
 layout: base
 title: "About"
 pageType: about
-description: "Learn more about Saheb Ansari, a software engineer, architect, blogger, and author of TerraPDF, a zero-dependency C# PDF generation library."
+description: "Saheb Ansari is a software engineer, architect and technical writer who builds the TerraPDF and TerraFluent libraries for .NET and shares practical .NET articles."
 permalink: /about/
 ---
 {%- set arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
@@ -13,131 +13,100 @@ permalink: /about/
             <span class="eyebrow">About</span>
             <h1 class="page-head__title">Hi, I'm <span class="gradient-text">Saheb Ansari.</span></h1>
             <p class="page-head__lead">
-                I build and write about modern web applications, clean architecture, accessible user
-                experiences, and practical engineering choices. I am also the author of
-                <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer">TerraPDF</a>
-                and <a href="https://terrafluent.dev/" target="_blank" rel="noopener noreferrer">TerraFluent</a>,
-                zero-dependency C# libraries for generating professional PDF, HTML, and DOCX documents and SVG charts.
+                I'm a software engineer, architect and technical writer. I build open-source .NET
+                libraries, <a href="/projects/terrapdf/">TerraPDF</a> and
+                <a href="/projects/terrafluent/">TerraFluent</a>, and write about the engineering
+                choices behind them.
             </p>
             <div class="page-head__actions">
-                <a href="/blog/" class="btn btn--primary btn--lg">Read the blog {{ arrow | safe }}</a>
-                <a href="https://terrapdf.com/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--lg">Visit TerraPDF</a>
+                <a href="/projects/" class="btn btn--primary btn--lg">See my projects {{ arrow | safe }}</a>
+                <a href="/contact/" class="btn btn--secondary btn--lg">Get in touch</a>
             </div>
         </div>
         <figure class="profile">
             <img src="/assets/images/logo.svg" alt="Saheb Ansari, Innovation through coding" width="220" height="220" class="profile__seal">
             <figcaption>
-                <span class="profile__name">Saheb Ansari</span>
-                <span class="profile__role">Engineer, architect, technical writer, and creator of TerraPDF for the .NET ecosystem.</span>
+                <span class="profile__role">What I work with most</span>
+                <ul class="tags">
+                    <li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li>
+                </ul>
             </figcaption>
         </figure>
     </div>
 </header>
 
+<section class="section" aria-label="My work in numbers">
+    <div class="container">
+        <dl class="stats">
+            <div class="stat"><dt>Open-source .NET libraries</dt><dd>6</dd></div>
+            <div class="stat"><dt>Dependencies in any of them</dt><dd>0</dd></div>
+            <div class="stat"><dt>Articles on this blog</dt><dd>{{ collections.posts | length }}</dd></div>
+            <div class="stat"><dt>Chart types, drawn as SVG</dt><dd>26</dd></div>
+        </dl>
+    </div>
+</section>
+
 <section class="section" aria-labelledby="care-title">
     <div class="container">
-        <div class="split-text">
-            <div class="split-text__head">
+        <div class="section-head">
+            <div>
                 <span class="eyebrow">Approach</span>
                 <h2 class="section-head__title" id="care-title">What I <span class="gradient-text">care about</span></h2>
-            </div>
-            <div class="split-text__body">
-                <p>
-                    I like software that is simple without being simplistic: APIs that are clear, interfaces
-                    that are inclusive, systems that can evolve, and code that the next developer can
-                    understand without a heroic amount of archaeology.
-                </p>
-                <p>
-                    TerraPDF grew from that same point of view. It is built around a fluent API, practical
-                    document layout, and a zero-dependency C# implementation that developers can understand,
-                    ship, and trust.
-                </p>
+                <p class="section-head__sub">I like software that is simple without being simplistic.</p>
             </div>
         </div>
-
-        <div class="about-libs">
-            <article class="about-lib">
-                <div class="lib__head">
-                    <img src="https://github.com/sahebansari/TerraPDF/raw/master/logo.png" alt="" width="52" height="52" class="lib__logo" loading="lazy">
-                    <div>
-                        <h2 class="lib__name">TerraPDF <span class="badge">v{{ libraries.terrapdf.version }}</span></h2>
-                        <p class="lib__tag">When PDF is all you need</p>
-                    </div>
-                </div>
-                <p>
-                    I created TerraPDF to make professional PDF generation in .NET feel direct and dependable.
-                    Now at v{{ libraries.terrapdf.version }}, it generates invoices, reports, contracts, and certificates from a fluent,
-                    code-first API — with tables, images, an automatic table of contents, headers and footers
-                    with page numbering, hyperlinks and bookmarks, Code128 barcodes and QR codes, AES-256
-                    encryption, a vector canvas that draws positioned images, dashed strokes, pie sectors and
-                    rotated text, and custom TrueType font embedding with automatic subsetting and full
-                    Unicode support (including Devanagari text shaping). It runs on .NET 8, 9, and 10 with
-                    zero dependencies and no native binaries.
-                </p>
-                <div class="about-lib__links">
-                    <a href="https://terrapdf.com/" class="btn btn--primary" target="_blank" rel="noopener noreferrer">terrapdf.com {{ arrow | safe }}</a>
-                    <a href="/projects/terrapdf/" class="btn btn--secondary">Case study</a>
-                    <a href="https://www.nuget.org/packages/TerraPDF/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">NuGet ↗</a>
-                    <a href="https://github.com/sahebansari/TerraPDF" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
+        <div class="decisions">
+            <article class="decision">
+                <h3>Code the next developer can follow</h3>
+                <p>Clear names, small steps and no surprises. Changing a line shouldn't take a heroic amount of archaeology.</p>
             </article>
-
-            <article class="about-lib">
-                <div class="lib__head">
-                    <img src="/assets/images/terra_fluent_logo.png" alt="" width="52" height="52" class="lib__logo" loading="lazy">
-                    <div>
-                        <h2 class="lib__name">TerraFluent <span class="badge">Suite</span></h2>
-                        <p class="lib__tag">One fluent API · five focused packages</p>
-                    </div>
-                </div>
-                <p>
-                    TerraFluent grew out of TerraPDF: a family of zero-dependency .NET reporting libraries
-                    that produce professional documents — and server-rendered charts and barcodes — from a single, unified
-                    fluent API. It ships as five NuGet packages —
-                    <strong>TerraFluent.Pdf.Reporting</strong> (a pure managed C# PDF engine),
-                    <strong>TerraFluent.Html.Reporting</strong> (paginated, print-ready HTML),
-                    <strong>TerraFluent.Docx.Reporting</strong> (native Open XML Word documents),
-                    <strong>TerraFluent.Chart.Reporting</strong> (26 chart types rendered as self-contained
-                    SVG, with no JavaScript required), and
-                    <strong>TerraFluent.Barcode</strong> (twenty linear, 2D and postal symbologies as PNG, JPEG or SVG).
-                </p>
-                <p>
-                    Across the suite you get advanced table layouts with merged cells and repeating headers,
-                    native barcodes and QR codes, charts and vector graphics, AES-256 encryption for PDF,
-                    smart pagination, and streaming async APIs — running cross-platform on Windows, Linux,
-                    macOS, containers, and serverless.
-                </p>
-                <div class="about-lib__links">
-                    <a href="https://terrafluent.dev/" class="btn btn--primary" target="_blank" rel="noopener noreferrer">terrafluent.dev {{ arrow | safe }}</a>
-                    <a href="/projects/terrafluent/" class="btn btn--secondary">Case study</a>
-                    <a href="https://www.nuget.org/packages?q=TerraFluent" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">NuGet ↗</a>
-                </div>
+            <article class="decision">
+                <h3>Fewer things to install</h3>
+                <p>My libraries use only what .NET provides: no other packages, no native binaries and no hidden browser. That leaves less to update, and less to break.</p>
+            </article>
+            <article class="decision">
+                <h3>Looking at the result</h3>
+                <p>A test can pass while the page looks wrong. I render the documents my libraries create and check them by eye.</p>
+            </article>
+            <article class="decision">
+                <h3>Interfaces everyone can use</h3>
+                <p>Accessibility and speed are part of the work, not a final polish. I <a href="/blog/topic/performance-accessibility/">write about both</a>.</p>
             </article>
         </div>
     </div>
 </section>
 
-<section class="section" aria-labelledby="areas-title">
+<section class="section" aria-labelledby="story-title">
     <div class="container">
         <div class="section-head">
             <div>
-                <span class="eyebrow">Topics</span>
-                <h2 class="section-head__title" id="areas-title">Areas I <span class="gradient-text">write about</span></h2>
+                <span class="eyebrow">The story so far</span>
+                <h2 class="section-head__title" id="story-title">From a blog <span class="gradient-text">to six libraries</span></h2>
             </div>
-            <a href="/blog/" class="btn btn--secondary">All posts {{ arrow | safe }}</a>
+            <a href="/projects/" class="btn btn--secondary">All projects {{ arrow | safe }}</a>
         </div>
-        <ul class="topic-grid">
-            {%- for topic in collections.postsByTopic %}
-            <li>
-                <a href="/blog/topic/{{ topic.slug }}/" class="topic">
-                    <span class="topic__icon" aria-hidden="true">{{ topic.icon | topicIcon | safe }}</span>
-                    <span class="topic__name">{{ topic.label }}</span>
-                    <span class="topic__desc">{{ topic.description }}</span>
-                    <span class="topic__count">{{ topic.posts.length }} article{{ 's' if topic.posts.length != 1 }}</span>
-                </a>
+        <ol class="flow flow--dated">
+            <li class="flow__step">
+                <span class="flow__date">November 2024</span>
+                <h3>I started writing</h3>
+                <p>The first articles here covered API security, clean code and ASP.NET Core.</p>
             </li>
-            {%- endfor %}
-        </ul>
+            <li class="flow__step">
+                <span class="flow__date">April 2026</span>
+                <h3>TerraPDF</h3>
+                <p>I published a PDF engine in pure C#, for invoices, reports and certificates. <a href="/projects/terrapdf/">Read the TerraPDF case study</a></p>
+            </li>
+            <li class="flow__step">
+                <span class="flow__date">June to July 2026</span>
+                <h3>TerraFluent</h3>
+                <p>The same ideas grew into separate packages for HTML, Word and PDF reports. <a href="/projects/terrafluent/">Read the TerraFluent case study</a></p>
+            </li>
+            <li class="flow__step">
+                <span class="flow__date">September to November 2026</span>
+                <h3>Charts and barcodes</h3>
+                <p>Two more packages joined the family: <a href="/posts/introducing-terrafluent-chart-reporting-svg-charts-dotnet/">SVG charts</a>, then barcodes and QR codes.</p>
+            </li>
+        </ol>
     </div>
 </section>
 
@@ -146,18 +115,17 @@ permalink: /about/
         <div class="split-text">
             <div class="split-text__head">
                 <span class="eyebrow">This blog</span>
-                <h2 class="section-head__title" id="why-title">Why this blog <span class="gradient-text">exists</span></h2>
+                <h2 class="section-head__title" id="why-title">Why I <span class="gradient-text">write</span></h2>
             </div>
             <div class="split-text__body">
                 <p>
-                    This site is where I collect notes, tutorials, experiments, and opinions from the
-                    engineering work I care about. Some posts are practical guides. Some are reflections
-                    on developer life. Some explore emerging tools like AI and how they fit into everyday work.
+                    Writing makes me check that I really understand something. Here I collect tutorials,
+                    comparisons and notes from the work I care about, with examples that another
+                    developer can actually use.
                 </p>
-                <p>
-                    The goal is straightforward: share useful context, make technical ideas easier to
-                    approach, and leave behind examples that another developer can actually use.
-                </p>
+                <p>Pick a topic to start with:</p>
+                {%- set filterKind = 'topic' %}
+                {% include "blog-filter-bar.njk" %}
             </div>
         </div>
     </div>
