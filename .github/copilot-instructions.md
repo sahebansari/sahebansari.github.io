@@ -45,6 +45,7 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 - src/index.njk - homepage
 - src/pages/ - about, blog, contact, privacy, copyright (explicit permalinks),
   plus blog-category.njk and blog-topic.njk (paginated listing pages)
+- src/pages/projects/ - case studies, served at /projects/<name>/
 - src/posts/ - Markdown blog posts
 - src/_includes/layouts/ - base.njk (nav/footer, every page), post.njk
 - src/_includes/head-seo.njk - shared <head> (SEO, social, JSON-LD, theme bootstrap)
@@ -53,6 +54,8 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 - src/_includes/blog-filter-bar.njk - category chips (topic chips when
   filterKind = 'topic'); page-head-bg.njk; connect-links.njk
 - src/_data/site.json - site data (GA ID)
+- src/_data/libraries.json - current TerraPDF / TerraFluent versions (never
+  hardcode them in templates)
 - src/_data/topics.json - curated topics, each listing post file slugs
 - src/assets/ - css/, js/, images/
 - src/sitemap.njk, robots.njk, llms.njk, feed.njk - SEO/discovery output

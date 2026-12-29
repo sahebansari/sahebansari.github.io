@@ -71,7 +71,7 @@
             }
         });
         window.addEventListener('resize', function () {
-            if (window.matchMedia('(min-width: 56rem)').matches &&
+            if (window.matchMedia('(min-width: 62rem)').matches &&
                 nav.classList.contains('nav-open')) {
                 setOpen(false);
             }

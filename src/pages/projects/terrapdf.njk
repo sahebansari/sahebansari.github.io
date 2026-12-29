@@ -1,0 +1,280 @@
+---
+layout: base
+title: "TerraPDF Case Study"
+pageType: project
+highlightCode: true
+description: "How TerraPDF generates PDFs in pure C# with zero dependencies: the layout engine, font shaping, a 29x throughput gain, and the trade-offs behind them."
+permalink: /projects/terrapdf/
+---
+{%- set arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
+<header class="page-head page-head--split">
+    {% include "page-head-bg.njk" %}
+    <div class="container page-head__split">
+        <div class="page-head__copy">
+            <nav class="crumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects/">Projects</a></li>
+                </ol>
+            </nav>
+            <h1 class="page-head__title">Building <span class="gradient-text">TerraPDF</span></h1>
+            <p class="page-head__lead">
+                A PDF library for .NET that writes every byte itself. No browser, no native binaries,
+                no third-party packages. This is how it works, what I traded away, and what I learned.
+            </p>
+            <div class="page-head__actions">
+                <a href="https://terrapdf.com/" class="btn btn--primary btn--lg" target="_blank" rel="noopener noreferrer">Visit TerraPDF {{ arrow | safe }}</a>
+                <a href="https://github.com/sahebansari/TerraPDF" class="btn btn--secondary btn--lg" target="_blank" rel="noopener noreferrer">Read the source ↗</a>
+            </div>
+        </div>
+        <figure class="doc-fan">
+            <div class="doc-fan__pages">
+                <img src="/assets/images/projects/terrapdf-invoice.webp" alt="Invoice with a logo, billing details and a line-item table" width="720" height="1018">
+                <img src="/assets/images/projects/terrapdf-hindi-report.webp" alt="Report on child nutrition set in Hindi, with tables" width="720" height="1018">
+                <img src="/assets/images/projects/terrapdf-newsletter.webp" alt="Newsletter about Hyderabad traffic with a drawn road map" width="900" height="1273" fetchpriority="high">
+            </div>
+            <figcaption>Real output from the TerraPDF sample project</figcaption>
+        </figure>
+    </div>
+</header>
+
+<section class="section" aria-label="TerraPDF in numbers">
+    <div class="container">
+        <dl class="stats">
+            <div class="stat"><dt>Runtime dependencies</dt><dd>0</dd></div>
+            <div class="stat"><dt>Invoice throughput gain in v2.4</dt><dd>29×</dd></div>
+            <div class="stat"><dt>Test methods in the library suite</dt><dd>500+</dd></div>
+            <div class="stat"><dt>Current release, MIT licensed</dt><dd>v{{ libraries.terrapdf.version }}</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="problem-title">
+    <div class="container">
+        <div class="split-text">
+            <div class="split-text__head">
+                <span class="eyebrow">The problem</span>
+                <h2 class="section-head__title" id="problem-title">An invoice shouldn't need <span class="gradient-text">a browser</span></h2>
+            </div>
+            <div class="split-text__body">
+                <p>
+                    Many ways to create a PDF in .NET bring something extra along: a headless browser to
+                    install and update, a native binary for each platform, or a licence that changes as your
+                    company grows. That is a lot to carry for an invoice.
+                </p>
+                <p>
+                    So I set three rules. TerraPDF would be managed C# only, it would have no runtime
+                    dependencies, and it would stay MIT licensed for commercial use. Everything below
+                    follows from those rules, including the hard parts.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="how-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">How it works</span>
+                <h2 class="section-head__title" id="how-title">From C# to <span class="gradient-text">finished pages</span></h2>
+            </div>
+        </div>
+        <ol class="flow">
+            <li class="flow__step">
+                <h3>Compose</h3>
+                <p>Fluent calls build a tree of elements: columns, rows, tables, text and images.</p>
+            </li>
+            <li class="flow__step">
+                <h3>Measure</h3>
+                <p>Each element reports the size it needs within the space it is given.</p>
+            </li>
+            <li class="flow__step">
+                <h3>Paginate</h3>
+                <p>Columns split between items and tables between rows. Table headers repeat.</p>
+            </li>
+            <li class="flow__step">
+                <h3>Write</h3>
+                <p>The laid-out pages become PDF 1.7 objects, with fonts and images embedded.</p>
+            </li>
+        </ol>
+
+        <div class="code-result">
+            <div class="prose code-result__code">
+<pre><code class="language-csharp">{% filter escape %}(string Item, int Qty, decimal Price)[] lines =
+    [("Design review", 2, 450m),
+     ("API integration", 5, 620m),
+     ("Load testing", 1, 800m)];
+
+Document.Create(doc => doc.Page(page =>
+{
+    page.Size(PageSize.A5);
+    page.Margin(1.5, Unit.Centimetre);
+
+    page.Header().Text("Invoice 1042")
+        .Bold().FontSize(22).FontColor(Color.Indigo.Darken2);
+
+    page.Content().PaddingVertical(12).Column(col =>
+    {
+        col.Spacing(14);
+        col.Item().Table(table =>
+        {
+            table.ColumnsDefinition(c =>
+            {
+                c.RelativeColumn(4);
+                c.RelativeColumn(1);
+                c.RelativeColumn(2);
+            });
+            table.HeaderRow(row =>   // repeats on every page
+            {
+                foreach (var title in new[] { "Item", "Qty", "Total" })
+                    row.Cell().Background(Color.Indigo.Darken2).Padding(6)
+                       .Text(title).Bold().FontColor(Color.White);
+            });
+            foreach (var line in lines)
+                table.Row(row =>
+                {
+                    row.Cell().Padding(6).Text(line.Item);
+                    row.Cell().Padding(6).Text($"{line.Qty}");
+                    row.Cell().Padding(6).Text($"{line.Qty * line.Price:N2}");
+                });
+        });
+        col.Item().QrCode("https://terrapdf.com/", 80);
+    });
+
+    page.Footer().AlignCenter().Text(t =>
+    {
+        t.Span("Page ").FontSize(9);
+        t.CurrentPageNumber().FontSize(9);
+    });
+})).PublishPdf("invoice.pdf");{% endfilter %}</code></pre>
+            </div>
+            <figure class="code-result__page">
+                <img src="/assets/images/projects/terrapdf-code-output.webp" alt="The A5 invoice this code produces: a title, a three-row table, a QR code and a page number" width="840" height="1192" loading="lazy">
+                <figcaption>The page this code produces</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="decisions-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Decisions</span>
+                <h2 class="section-head__title" id="decisions-title">Four choices and <span class="gradient-text">what they cost</span></h2>
+            </div>
+        </div>
+        <div class="decisions">
+            <article class="decision">
+                <h3>Compose in C#, not HTML</h3>
+                <p>Documents are built from typed layout elements, so there is no browser to install, and the same library runs on Windows, Linux, macOS and in small containers.</p>
+                <p class="decision__cost"><strong>The cost</strong> You can't hand it an existing web page. Templates have to be written in C#.</p>
+            </article>
+            <article class="decision">
+                <h3>Draw exactly what was measured</h3>
+                <p>“Page 9 of 120” takes more room than “Page 9 of 99”, which can change how a footer wraps. The layout repeats until the page count settles, and the renderer draws those same page fragments.</p>
+                <p class="decision__cost"><strong>The cost</strong> Some documents that print a page total need a second layout pass.</p>
+            </article>
+            <article class="decision">
+                <h3>Shape Indian scripts in C#</h3>
+                <p>Hindi and Telugu letters join, stack and change order. TerraPDF reads the font's own OpenType rules and applies them in managed code, with no native shaping engine.</p>
+                <p class="decision__cost"><strong>The cost</strong> Each script is its own project. Devanagari came first, and Telugu support is still partial.</p>
+            </article>
+            <article class="decision">
+                <h3>Blank unused glyphs, keep their numbers</h3>
+                <p>Embedded fonts keep only the letter shapes a document uses. Glyph numbers never change, so the font's other tables stay valid. One multilingual sample fell from 718 KB to 320 KB.</p>
+                <p class="decision__cost"><strong>The cost</strong> Tables sized per glyph stay full length, so files could still be smaller.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="speed-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Performance</span>
+                <h2 class="section-head__title" id="speed-title">Measure first, <span class="gradient-text">then make it fast</span></h2>
+                <p class="section-head__sub">Pages per second before and after the v2.4 work, in a container limited to 2 CPUs and 1 GB of memory.</p>
+            </div>
+        </div>
+        <div class="perf">
+            <div class="perf__chart">
+                <h3>Invoice, 1 page</h3>
+                <dl class="bars">
+                    <div style="--v: 3.5%"><dt>Before</dt><dd>356</dd></div>
+                    <div class="bars__now" style="--v: 100%"><dt>v2.4</dt><dd>10,209</dd></div>
+                </dl>
+                <h3>Annual report, 19 pages</h3>
+                <dl class="bars">
+                    <div style="--v: 12.3%"><dt>Before</dt><dd>3,097</dd></div>
+                    <div class="bars__now" style="--v: 100%"><dt>v2.4</dt><dd>25,156</dd></div>
+                </dl>
+                <p class="perf__note">
+                    Measured in September 2026 with Docker on an Apple M5, .NET 10 and Server GC. Each chart has its own scale.
+                    Every document reuses one logo, as a real service would. With a different image in every document,
+                    the results are about 670 and 8,800 pages per second.
+                    <a href="https://github.com/sahebansari/TerraPDF/blob/master/benchmarks/benchmarks-analysis-2026-09-26.md" target="_blank" rel="noopener noreferrer">Full benchmark analysis ↗</a>
+                </p>
+            </div>
+            <div class="perf__text">
+                <p>The first benchmark run showed that most of the time went on repeated work, not on writing PDFs.</p>
+                <ul>
+                    <li><strong>Images</strong> were decoded once per placement. Now each distinct image is converted once and cached.</li>
+                    <li><strong>Word widths</strong> were calculated four or five times. Now it happens once.</li>
+                    <li><strong>Layout</strong> was recalculated when drawing. Now wrapped lines and row heights are remembered for the whole run.</li>
+                </ul>
+                <p>To check that faster didn't mean different, I compared the output byte by byte. The few intended changes are listed in the release notes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="lessons-title">
+    <div class="container">
+        <div class="split-text">
+            <div class="split-text__head">
+                <span class="eyebrow">Lessons learned</span>
+                <h2 class="section-head__title" id="lessons-title">A valid PDF can still be <span class="gradient-text">visibly broken</span></h2>
+            </div>
+            <div class="split-text__body">
+                <p>
+                    Before v2.0.1, table cells that spanned columns or rows could be drawn on top of their
+                    neighbours. The files opened without errors and the test suite passed, because no test
+                    looked at where the cells landed.
+                </p>
+                <p>
+                    The new tests read the rectangles written to the page and check their position, size and
+                    overlap. Another test places a row span at seven different offsets around a page break,
+                    because the bug only appeared at some of them.
+                </p>
+                <p>
+                    Some work is still open: streaming output for very large documents, smaller embedded
+                    fonts and fuller Telugu support.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="more-title">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Read more</span>
+                <h2 class="section-head__title" id="more-title">Articles about <span class="gradient-text">TerraPDF</span></h2>
+            </div>
+            <a href="/blog/topic/terra-pdf/" class="btn btn--secondary">All TerraPDF articles {{ arrow | safe }}</a>
+        </div>
+        <div class="post-grid">
+            {%- for topic in collections.postsByTopic %}
+            {%- if topic.slug == 'terra-pdf' %}
+            {%- for post in topic.posts.slice(0, 3) %}
+            {% include "post-card.njk" %}
+            {%- endfor %}
+            {%- endif %}
+            {%- endfor %}
+        </div>
+    </div>
+</section>

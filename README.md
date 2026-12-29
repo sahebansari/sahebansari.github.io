@@ -23,7 +23,8 @@ Personal technical blog for [sahebansari.com](https://sahebansari.com), built wi
 |-- src/
 |   |-- index.njk                # Home page
 |   |-- pages/                   # About, blog, contact, privacy, copyright,
-|   |                            # blog-category / blog-topic listings
+|   |                            # blog-category / blog-topic listings,
+|   |                            # projects/ case studies
 |   |-- posts/                   # Markdown blog posts
 |   |-- _includes/
 |   |   |-- layouts/             # Base and post layouts
@@ -34,6 +35,7 @@ Personal technical blog for [sahebansari.com](https://sahebansari.com), built wi
 |   |   `-- connect-links.njk    # Contact link tiles (About, Contact)
 |   |-- _data/
 |   |   |-- site.json            # Site-level data (GA ID)
+|   |   |-- libraries.json       # Current TerraPDF / TerraFluent versions
 |   |   `-- topics.json          # Curated topics -> post slugs
 |   |-- assets/
 |   |   |-- css/site.css         # The whole design system

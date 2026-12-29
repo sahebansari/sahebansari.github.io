@@ -6,7 +6,7 @@ seoTitle: "TerraFluent: One API for .NET Reports"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-07-25
-updated: 2026-12-19
+updated: 2026-12-29
 readingTime: "12 min read"
 excerpt: "Explore five .NET packages for generating PDF, HTML, DOCX, SVG charts, and barcodes with one fluent API."
 ---
@@ -329,11 +329,13 @@ There are **26 chart types**, grouped roughly as:
 
 Three render modes cover the places a chart ends up:
 
-- **Static** — pure SVG, no animation, no script. This is what you embed in a PDF or an email.
+- **Static** — pure SVG, no animation, no script. Use it for print, or anywhere scripts can't run.
 - **Animated** — SMIL animation and CSS hover effects, still with no JavaScript.
 - **Interactive** — adds embedded JavaScript for tooltips, legend toggling, and an export menu. Browser only.
 
-Besides `RenderToSvg()` there's `RenderToFile()` and `RenderToHtmlFile()`, which wraps the chart in a `<figure>` with an optional caption. Because the output is a self-contained SVG string, it drops into the other three packages: as vector graphics in a PDF, as an image in an HTML report, or embedded in a Word document.
+Besides `RenderToSvg()` there's `RenderToFile()` and `RenderToHtmlFile()`, which wraps the chart in a `<figure>` with an optional caption. Because the output is a self-contained SVG string, you can place it straight into an HTML report with `AddRawHtml`, and it stays sharp when that report is printed or saved as a PDF from the browser.
+
+The PDF and Word packages don't accept SVG images. In a PDF, draw the chart on the vector canvas. In Word, use the native, editable charts shown above. If you need the exact same chart in all three formats, convert the SVG to a PNG first and add it as an image.
 
 ## One matrix, wide reach
 
