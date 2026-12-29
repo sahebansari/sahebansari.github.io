@@ -1,7 +1,9 @@
 /**
- * Generates per-post featured cover images (1600×900 PNG).
+ * Generates per-post featured cover images.
  *
- *   - featured/<post-slug>.png → one branded cover per blog post
+ *   - featured/<post-slug>-<width>.webp → what the pages show, one per width in
+ *     WIDTHS so the browser downloads only the size it needs (`coverSrcset`)
+ *   - featured/<post-slug>.png → the full 1600×900 cover, for the image sitemap
  *
  * Covers carry no text except the category pill: the article header and the
  * cards already show the title. All the art (orbit rings round the pill, a
@@ -9,19 +11,20 @@
  * gets a distinct, on-brand cover) sits in the vertical middle band, which
  * stays visible in the 32:9 card crop and the 3:1 post header crop.
  * Same approach as the OG cards (scripts/generate-og.js): SVG rasterised
- * with resvg using the bundled Inter fonts, run from the `eleventy.before`
+ * with resvg using the bundled Inter fonts, resized to WebP with sharp, run from the `eleventy.before`
  * hook, nothing binary committed.
  * Standalone:
  *
  *   npm run featured        # writes into _site/assets/images/featured
  *
- * Requires: @resvg/resvg-js, gray-matter (build dependencies).
+ * Requires: @resvg/resvg-js, sharp, gray-matter (build dependencies).
  */
 
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 const { Resvg } = require('@resvg/resvg-js');
+const sharp = require('sharp');
 
 const POSTS_DIR = path.join(__dirname, '..', 'src', 'posts');
 const FONT_DIR = path.join(__dirname, 'fonts');
@@ -35,6 +38,9 @@ const FONT_FILES = [
 
 const W = 1600;
 const H = 900;
+
+// WebP widths: phone cards up to full-width article covers on sharp screens.
+const WIDTHS = [480, 800, 1200, 1600];
 
 // Category → accent colour. Unknown categories fall back to the brand blue.
 const ACCENTS = {
@@ -239,12 +245,17 @@ function cover(category, slug) {
 </svg>`;
 }
 
-function renderPng(svg) {
+function render(svg) {
   const resvg = new Resvg(svg, {
     font: { loadSystemFonts: false, fontFiles: FONT_FILES, defaultFontFamily: 'Inter' },
     fitTo: { mode: 'width', value: W },
   });
-  return resvg.render().asPng();
+  return resvg.render();
+}
+
+/** The `srcset` value for a post's WebP covers. */
+function coverSrcset(slug) {
+  return WIDTHS.map((w) => `/assets/images/featured/${slug}-${w}.webp ${w}w`).join(', ');
 }
 
 function upToDate(file, refMtimeMs) {
@@ -257,13 +268,13 @@ function upToDate(file, refMtimeMs) {
 
 /**
  * Generate all featured covers into `outDir`.
- * @param {string} outDir  absolute path to write the PNGs into
+ * @param {string} outDir  absolute path to write the images into
  * @param {object} [opts]
  * @param {boolean} [opts.incremental] skip covers already newer than their source
  * @param {function} [opts.log] per-file logger
- * @returns {{written:number, skipped:number}}
+ * @returns {Promise<{written:number, skipped:number}>} counted per post
  */
-function generateFeaturedImages(outDir, { incremental = false, log = () => {} } = {}) {
+async function generateFeaturedImages(outDir, { incremental = false, log = () => {} } = {}) {
   fs.mkdirSync(outDir, { recursive: true });
   const scriptMtime = fs.statSync(__filename).mtimeMs;
   let written = 0;
@@ -273,23 +284,30 @@ function generateFeaturedImages(outDir, { incremental = false, log = () => {} } 
   const valid = new Set();
   for (const file of files) {
     const slug = file.replace(/\.md$/, '');
-    valid.add(`${slug}.png`);
-    const outPath = path.join(outDir, `${slug}.png`);
+    const pngName = `${slug}.png`;
+    const webps = WIDTHS.map((width) => ({ width, name: `${slug}-${width}.webp` }));
+    const names = [pngName, ...webps.map((w) => w.name)];
+    names.forEach((name) => valid.add(name));
     const srcPath = path.join(POSTS_DIR, file);
     const ref = Math.max(fs.statSync(srcPath).mtimeMs, scriptMtime);
-    if (incremental && upToDate(outPath, ref)) {
+    if (incremental && names.every((name) => upToDate(path.join(outDir, name), ref))) {
       skipped++;
       continue;
     }
     const { data } = matter(fs.readFileSync(srcPath, 'utf8'));
-    fs.writeFileSync(outPath, renderPng(cover(data.category, slug)));
+    const png = render(cover(data.category, slug)).asPng();
+    fs.writeFileSync(path.join(outDir, pngName), png);
+    await Promise.all(webps.map(({ width, name }) => sharp(png)
+      .resize({ width })
+      .webp({ quality: 92, smartSubsample: true })
+      .toFile(path.join(outDir, name))));
     written++;
-    log(`✓ featured/${slug}.png`);
+    log(`✓ featured/${slug} (png + ${webps.length} webp)`);
   }
 
   // Prune orphans (posts that were deleted/renamed)
   for (const f of fs.readdirSync(outDir)) {
-    if (f.endsWith('.png') && !valid.has(f)) {
+    if (/\.(png|webp)$/.test(f) && !valid.has(f)) {
       fs.unlinkSync(path.join(outDir, f));
       log(`✗ removed orphan featured/${f}`);
     }
@@ -298,13 +316,17 @@ function generateFeaturedImages(outDir, { incremental = false, log = () => {} } 
   return { written, skipped };
 }
 
-module.exports = { generateFeaturedImages };
+module.exports = { generateFeaturedImages, coverSrcset };
 
 // CLI: `node scripts/generate-featured.js [outDir]`
 if (require.main === module) {
   const outDir = process.argv[2]
     ? path.resolve(process.argv[2])
     : path.join(__dirname, '..', '_site', 'assets', 'images', 'featured');
-  const { written, skipped } = generateFeaturedImages(outDir, { incremental: false, log: console.log });
-  console.log(`\nGenerated ${written} featured cover(s) (${skipped} skipped) in ${outDir}`);
+  generateFeaturedImages(outDir, { incremental: false, log: console.log })
+    .then(({ written, skipped }) => console.log(`\nGenerated ${written} featured cover(s) (${skipped} skipped) in ${outDir}`))
+    .catch((err) => {
+      console.error(err);
+      process.exitCode = 1;
+    });
 }

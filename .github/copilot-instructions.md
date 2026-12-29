@@ -22,7 +22,8 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 - **Generated images**: four generators in scripts/ run from the
   eleventy.before hook, rasterizing SVG with @resvg/resvg-js and bundled Inter
   fonts, straight into _site/assets/images/: generate-og.js (1200x630 OG card
-  per post + default), generate-featured.js (1600x900 cover per post),
+  per post + default), generate-featured.js (cover per post: WebP at
+  four widths for pages via sharp, 1600x900 PNG for the sitemap),
   generate-banner.js (homepage TerraFluent banner) and generate-icons.js
   (Windows tiles + PWA icons from logo.svg). OG, featured and banner are
   incremental (skipped when newer than the post and the script). Nothing

@@ -26,7 +26,8 @@
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "gray-matter": "^4.0.3"
+    "gray-matter": "^4.0.3",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.5",

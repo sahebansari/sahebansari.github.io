@@ -105,7 +105,8 @@ Posts are collected in `.eleventy.js`, sorted newest first, and rendered through
 An `eleventy.before` hook runs the generators in `scripts/`, which rasterize SVG to PNG with `@resvg/resvg-js` and the bundled Inter fonts, writing straight into `_site/assets/images/`:
 
 - `og/<slug>.png` and `og/default.png` - 1200x630 social cards
-- `featured/<slug>.png` - 1600x900 post covers
+- `featured/<slug>-<width>.webp` - post covers at 480, 800, 1200 and 1600 px, resized with `sharp`; pages pick one through `srcset`
+- `featured/<slug>.png` - the full 1600x900 cover, for the image sitemap
 - the homepage TerraFluent banner
 - Windows tile and PWA icons from `src/assets/images/logo.svg`
 
