@@ -10,7 +10,6 @@
     "watch": "eleventy --watch",
     "debug": "cross-env DEBUG=Eleventy* eleventy",
     "og": "node scripts/generate-og.js",
-    "banner": "node scripts/generate-banner.js",
     "featured": "node scripts/generate-featured.js",
     "icons": "node scripts/generate-icons.js"
   },

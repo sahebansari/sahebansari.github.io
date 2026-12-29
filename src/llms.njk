@@ -24,11 +24,12 @@ License: Articles are the author's original work. Quote freely with attribution 
 - [TerraFluent.Html.Reporting](https://www.nuget.org/packages/TerraFluent.Html.Reporting): Paginated, print-ready, self-contained HTML reports. netstandard2.0+.
 - [TerraFluent.Docx.Reporting](https://www.nuget.org/packages/TerraFluent.Docx.Reporting): Native Open XML Word documents with real editable Word charts, no Office install. netstandard2.0+.
 - [TerraFluent.Chart.Reporting](https://www.nuget.org/packages/TerraFluent.Chart.Reporting): 26 chart types rendered as self-contained SVG, server-side, with zero JavaScript. netstandard2.0+.
+- [TerraFluent.Barcode](https://www.nuget.org/packages/TerraFluent.Barcode): Linear, 2D and postal barcodes as PNG, JPEG or SVG. netstandard2.0+.
 
 ## Articles
 
 {% for post in collections.posts -%}
-- [{{ post.data.title }}]({{ siteUrl }}{{ post.url }}): {{ post.data.excerpt }} (Published {{ post.date | htmlDateString }}{% if post.data.updated %}, updated {{ post.data.updated | htmlDateString }}{% endif %}. Category: {{ post.data.category or "General" }}.)
+- [{{ post.data.title | safe }}]({{ siteUrl }}{{ post.url }}): {{ post.data.excerpt | safe }} (Published {{ post.date | htmlDateString }}{% if post.data.updated %}, updated {{ post.data.updated | htmlDateString }}{% endif %}. Category: {{ (post.data.category or "General") | safe }}.)
 {% endfor %}
 ## Pages
 

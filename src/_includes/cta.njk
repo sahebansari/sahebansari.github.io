@@ -1,0 +1,15 @@
+{#- Closing "Get in touch" panel. Set before including: ctaTitle (HTML),
+    ctaText, ctaUrl and ctaLabel (the second button). -#}
+<section class="section" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="cta">
+            <span class="eyebrow">Get in touch</span>
+            <h2 class="cta__title" id="cta-title">{{ ctaTitle | safe }}</h2>
+            <p class="cta__text">{{ ctaText }}</p>
+            <div class="hero__actions">
+                <a href="/contact/" class="btn btn--primary btn--lg">Contact me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a href="{{ ctaUrl }}" class="btn btn--secondary btn--lg">{{ ctaLabel }}</a>
+            </div>
+        </div>
+    </div>
+</section>

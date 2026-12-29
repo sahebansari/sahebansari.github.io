@@ -2,14 +2,16 @@
   "topics": [
     {
       "slug": "terra-pdf",
-      "label": "TerraPDF & PDF Generation",
+      "label": "PDF & Document Generation",
       "icon": "document",
-      "description": "Zero-dependency PDF generation in C# — invoices, encryption, library comparisons and build-your-own document pipelines.",
+      "description": "PDF, Word, HTML and charts from C# with TerraPDF and TerraFluent: invoices, encryption and library comparisons.",
       "posts": [
         "building-pdf-invoice-30-lines",
         "securing-pdf-documents-terrapdf-encryption",
         "terrapdf-vs-itextsharp-vs-pdfsharp",
-        "zero-dependency-pdf-generation-dotnet"
+        "zero-dependency-pdf-generation-dotnet",
+        "introducing-terrafluent-one-fluent-api-pdf-html-docx",
+        "introducing-terrafluent-chart-reporting-svg-charts-dotnet"
       ]
     },
     {
@@ -60,10 +62,21 @@
       "slug": "tooling-workflows",
       "label": "Tooling & Workflows",
       "icon": "tools",
-      "description": "The libraries and day-to-day tools that keep a .NET developer moving.",
+      "description": "The day-to-day tools that keep a developer moving, and how to choose them.",
       "posts": [
-        "introducing-terrafluent-chart-reporting-svg-charts-dotnet",
+        "static-site-generators-comparison",
         "tools-i-actually-use-daily-dotnet-developer"
+      ]
+    },
+    {
+      "slug": "career-writing",
+      "label": "Career & Writing",
+      "icon": "pen",
+      "description": "Life as a developer, writing a blog, and everyday uses of AI.",
+      "posts": [
+        "software-developer-life-unfiltered-truth",
+        "blogging-passions-inspiration",
+        "ai-best-friend-you-needed"
       ]
     }
   ]

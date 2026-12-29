@@ -99,7 +99,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@sahebansari">
-    <meta name="twitter:creator" content="{{ '@sahebansari' if author else '' }}">
+    <meta name="twitter:creator" content="@sahebansari">
     <meta name="twitter:url" content="{{ siteUrl }}{{ page.url }}">
     <meta name="twitter:title" content="{{ pageTitle }}">
     <meta name="twitter:description" content="{{ metaDescription }}">
@@ -115,6 +115,10 @@
         <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
+        // No advertising storage anywhere, and no analytics cookies for
+        // visitors in the EEA, the UK or Switzerland, so no banner is needed.
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
         gtag('js', new Date());
 
         gtag('config', '{{ site.googleAnalyticsId }}');
@@ -129,7 +133,7 @@
         "@id": "https://sahebansari.com/#person",
         "name": "Saheb Ansari",
         "url": "https://sahebansari.com",
-        "jobTitle": "{{ authorRole or 'Software Engineer, Author of TerraPDF and TerraFluent' }}",
+        "jobTitle": "Software Engineer, Author of TerraPDF and TerraFluent",
         "sameAs": [
             "https://twitter.com/sahebansari",
             "https://github.com/sahebansari",
@@ -183,8 +187,8 @@
             {
                 "@type": "BlogPosting",
                 "@id": "{{ siteUrl }}{{ page.url }}#article",
-                "headline": {{ title | json }},
-                "description": {{ metaDescription | json }},
+                "headline": {{ title | json | safe }},
+                "description": {{ metaDescription | json | safe }},
                 "url": "{{ siteUrl }}{{ page.url }}",
                 "datePublished": "{{ date | rfc3339 }}",
                 "dateModified": "{{ (updated or date) | rfc3339 }}",
@@ -239,7 +243,7 @@
                     {
                         "@type": "ListItem",
                         "position": 3,
-                        "name": {{ title | json }},
+                        "name": {{ title | json | safe }},
                         "item": "{{ siteUrl }}{{ page.url }}"
                     }
                 ]
@@ -248,13 +252,50 @@
     }
     </script>
     {% elif schemaType != 'BlogPosting' %}
+    {#- `software` in a case study's front matter adds the project itself -#}
+    {% set webPageType = 'ProfilePage' if pageType == 'about' else ('ContactPage' if pageType == 'contact' else ('CollectionPage' if pageType == 'blog' else 'WebPage')) %}
+    {% if software %}
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "WebPage",
+        "@graph": [
+            {
+                "@type": "SoftwareSourceCode",
+                "@id": "{{ siteUrl }}{{ page.url }}#software",
+                "name": {{ software.name | json | safe }},
+                "description": {{ software.description | json | safe }},
+                "url": {{ software.url | json | safe }},
+                {%- if software.repository %}
+                "codeRepository": {{ software.repository | json | safe }},
+                {%- endif %}
+                "programmingLanguage": "C#",
+                "runtimePlatform": ".NET",
+                "license": "https://opensource.org/license/mit",
+                "author": { "@id": "{{ siteUrl }}/#person" },
+                "mainEntityOfPage": { "@id": "{{ siteUrl }}{{ page.url }}#webpage" }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ siteUrl }}/" },
+                    { "@type": "ListItem", "position": 2, "name": "Projects", "item": "{{ siteUrl }}/projects/" },
+                    { "@type": "ListItem", "position": 3, "name": {{ title | json | safe }}, "item": "{{ siteUrl }}{{ page.url }}" }
+                ]
+            }
+        ]
+    }
+    </script>
+    {% endif %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "{{ webPageType }}",
+        {%- if pageType == 'about' %}
+        "mainEntity": { "@id": "{{ siteUrl }}/#person" },
+        {%- endif %}
         "@id": "{{ siteUrl }}{{ page.url }}#webpage",
-        "name": {{ title | json }},
-        "description": {{ metaDescription | json }},
+        "name": {{ title | json | safe }},
+        "description": {{ metaDescription | json | safe }},
         "url": "{{ siteUrl }}{{ page.url }}",
         "isPartOf": {
             "@type": "WebSite",

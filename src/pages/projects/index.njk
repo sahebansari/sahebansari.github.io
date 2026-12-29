@@ -1,6 +1,7 @@
 ---
 layout: base
 title: "Projects"
+seoTitle: "Open-Source .NET Projects: PDF and Reporting"
 pageType: project
 description: "Open-source .NET projects by Saheb Ansari, with case studies on how TerraPDF and TerraFluent were designed, tested and made fast."
 permalink: /projects/
@@ -87,16 +88,8 @@ permalink: /projects/
     </div>
 </section>
 
-<section class="section" aria-labelledby="cta-title">
-    <div class="container">
-        <div class="cta">
-            <span class="eyebrow">Get in touch</span>
-            <h2 class="cta__title" id="cta-title">Working on <span class="gradient-text">something similar?</span></h2>
-            <p class="cta__text">Ask me about document generation, library design or .NET architecture.</p>
-            <div class="hero__actions">
-                <a href="/contact/" class="btn btn--primary btn--lg">Contact me {{ arrow | safe }}</a>
-                <a href="/blog/" class="btn btn--secondary btn--lg">Read the blog</a>
-            </div>
-        </div>
-    </div>
-</section>
+{% set ctaTitle = 'Working on <span class="gradient-text">something similar?</span>' %}
+{% set ctaText = "Ask me about document generation, library design or .NET architecture." %}
+{% set ctaUrl = '/blog/' %}
+{% set ctaLabel = 'Read the blog' %}
+{% include "cta.njk" %}

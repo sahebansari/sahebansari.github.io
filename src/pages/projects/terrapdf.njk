@@ -1,10 +1,17 @@
 ---
 layout: base
 title: "TerraPDF Case Study"
+seoTitle: "TerraPDF Case Study: a PDF Library in Pure C#"
 pageType: project
 highlightCode: true
 description: "How TerraPDF generates PDFs in pure C# with zero dependencies: the layout engine, font shaping, a 29x throughput gain, and the trade-offs behind them."
 permalink: /projects/terrapdf/
+ogImage: /assets/images/og/project-terrapdf.png
+software:
+  name: TerraPDF
+  url: https://terrapdf.com/
+  repository: https://github.com/sahebansari/TerraPDF
+  description: "A zero-dependency PDF library for .NET in pure C#, with a fluent layout API, AES-256 encryption, barcodes, QR codes and font embedding."
 ---
 {%- set arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
 <header class="page-head page-head--split">
@@ -278,3 +285,9 @@ Document.Create(doc => doc.Page(page =>
         </div>
     </div>
 </section>
+
+{% set ctaTitle = 'Generating PDFs <span class="gradient-text">in .NET?</span>' %}
+{% set ctaText = "Tell me what you need to produce, or what TerraPDF is missing." %}
+{% set ctaUrl = '/projects/terrafluent/' %}
+{% set ctaLabel = 'TerraFluent case study' %}
+{% include "cta.njk" %}

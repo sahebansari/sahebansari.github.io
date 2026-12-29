@@ -17,6 +17,6 @@
         </div>
         <{{ cardTag }} class="card__title"><a href="{{ post.url }}">{{ post.data.title }}</a></{{ cardTag }}>
         <p class="card__excerpt">{{ post.data.excerpt or (post.content | stripHtml | truncate(160)) }}</p>
-        <p class="meta"><time datetime="{{ post.date | htmlDateString }}">{{ post.date | dateFilter }}</time><span class="meta__dot" aria-hidden="true"></span><span>{{ post.data.readingTime or '5 min read' }}</span></p>
+        <p class="meta"><time datetime="{{ post.date | htmlDateString }}">{{ post.date | dateFilter }}</time><span class="meta__dot" aria-hidden="true"></span><span>{{ post.data.readingTime }}</span></p>
     </div>
 </article>

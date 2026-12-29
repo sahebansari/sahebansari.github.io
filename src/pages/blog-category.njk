@@ -8,10 +8,12 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/blog/category/{{ group.slug }}/"
 eleventyComputed:
-  title: "{{ group.name }} Articles"
-  description: "{{ group.count }} article{{ 's' if group.count != 1 else '' }} filed under {{ group.name }} on Saheb Ansari's blog."
-  noindex: "{{ 'true' if group.count < 2 else 'false' }}"
+  title: "{{ group.name | safe }} Articles"
+  description: "{{ group.count }} article{{ 's' if group.count != 1 else '' }} filed under {{ group.name | safe }} on Saheb Ansari's blog."
+noindex: "true"
 ---
+{#- Kept so old links still work. Topics replaced categories for browsing, so
+    these pages are out of search results and the sitemap. -#}
 <header class="page-head">
     {% include "page-head-bg.njk" %}
     <div class="container page-head__inner">

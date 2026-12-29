@@ -2,7 +2,8 @@
 layout: base
 highlightCode: true
 ---
-{%- set postCategory = category or 'Article' %}
+{%- set relatedTopic = collections.postsByTopic | topicForPost(page.fileSlug) %}
+{%- set toc = content | tocItems %}
 {%- set shareUrl = 'https://sahebansari.com' + page.url %}
 {%- set shareText = (title + ' - ' + (excerpt or description or 'Check out this post')) | urlencode %}
 <header class="page-head page-head--post">
@@ -12,7 +13,9 @@ highlightCode: true
             <ol>
                 <li><a href="/">Home</a></li>
                 <li><a href="/blog/">Blog</a></li>
-                <li><a href="/blog/category/{{ postCategory | slugify }}/">{{ postCategory }}</a></li>
+                {%- if relatedTopic %}
+                <li><a href="/blog/topic/{{ relatedTopic.slug }}/">{{ relatedTopic.label }}</a></li>
+                {%- endif %}
             </ol>
         </nav>
 
@@ -39,7 +42,7 @@ highlightCode: true
                 </div>
                 <div class="post-facts__item">
                     <dt>Reading time</dt>
-                    <dd>{{ readingTime or '5 min read' }}</dd>
+                    <dd>{{ readingTime }}</dd>
                 </div>
                 {%- if updated %}
                 <div class="post-facts__item">
@@ -57,10 +60,16 @@ highlightCode: true
         <img{% if image %} src="{{ image }}"{% else %} src="/assets/images/featured/{{ page.fileSlug }}-1200.webp" srcset="{{ page.fileSlug | coverSrcset }}" sizes="(min-width: 78rem) 74rem, 94vw"{% endif %} alt="" width="1600" height="900" fetchpriority="high" decoding="async">
     </figure>
 
-    <nav class="article-toc" data-article-toc aria-label="On this page" hidden>
+    {%- if toc.length >= 3 %}
+    <nav class="article-toc" aria-label="On this page">
         <h2>In this article</h2>
-        <ol></ol>
+        <ol>
+            {%- for item in toc %}
+            <li><a href="#{{ item.id }}">{{ item.label | safe }}</a></li>
+            {%- endfor %}
+        </ol>
     </nav>
+    {%- endif %}
 
     <article class="prose prose--wide">
         {{ content | safe }}
@@ -89,7 +98,6 @@ highlightCode: true
     </footer>
 </div>
 
-{%- set relatedTopic = collections.postsByTopic | topicForPost(page.fileSlug) %}
 {%- set related = collections.posts | relatedPosts(page.url, category, collections.postsByTopic, page.fileSlug, 3) %}
 {%- if related.length %}
 <section class="section" aria-labelledby="related-title">

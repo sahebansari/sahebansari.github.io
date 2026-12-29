@@ -1,6 +1,5 @@
 const path = require("path");
 const { generateOgImages } = require("./scripts/generate-og.js");
-const { generateBannerImage } = require("./scripts/generate-banner.js");
 const { generateFeaturedImages, coverSrcset } = require("./scripts/generate-featured.js");
 const { generateIcons } = require("./scripts/generate-icons.js");
 
@@ -22,6 +21,7 @@ const topicIcons = {
   blocks: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 12v9M8 5l8 4"/></svg>',
   palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.2-2.5H18a3 3 0 0 0 3-3c0-5.1-4-9.2-9-9.2Z"/><path d="M7.5 12h.01M9 7.5h.01M14 7.5h.01M17 11h.01"/></svg>',
   bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z"/><path d="m14 7 3 3"/></svg>',
   tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3.1 3.1-3-3 3.1-3.1Z"/></svg>'
 };
 
@@ -36,11 +36,6 @@ module.exports = function(eleventyConfig) {
     const { written, skipped } = generateOgImages(outDir, { incremental: true });
     console.log(`[og] ${written} image(s) generated, ${skipped} up-to-date`);
 
-    // Homepage hero banner (TerraFluent suite), same incremental rules.
-    const imgDir = path.resolve(__dirname, outputDir, "assets/images");
-    const banner = generateBannerImage(imgDir, { incremental: true });
-    console.log(`[banner] ${banner.written} image(s) generated, ${banner.skipped} up-to-date`);
-
     // Per-post featured covers, same incremental rules.
     const featDir = path.resolve(__dirname, outputDir, "assets/images/featured");
     const featured = await generateFeaturedImages(featDir, { incremental: true });
@@ -48,7 +43,7 @@ module.exports = function(eleventyConfig) {
 
     // Windows tiles + PWA icons (Windows tile icons are static, so they are
     // always rewritten rather than skipped).
-    const icons = generateIcons(imgDir);
+    const icons = generateIcons(path.resolve(__dirname, outputDir, "assets/images"));
     console.log(`[icons] ${icons.written} icon(s) generated`);
   });
 
@@ -85,6 +80,30 @@ module.exports = function(eleventyConfig) {
       "📦": ["package", "Package", '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9"/>'],
       "📈": ["chart", "Chart", '<path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/>']
     };
+    // Give every h2/h3 a stable id in the HTML itself, with a link to it that
+    // appears on hover. The article contents list uses the same ids.
+    md.core.ruler.push("heading_ids", (state) => {
+      const used = new Map();
+      state.tokens.forEach((token, i) => {
+        if (token.type !== "heading_open" || !/^h[23]$/.test(token.tag)) return;
+        const text = state.tokens[i + 1].children
+          .filter((child) => child.type === "text" || child.type === "code_inline")
+          .map((child) => child.content)
+          .join("");
+        const base = text.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+        const count = (used.get(base) || 0) + 1;
+        used.set(base, count);
+        const id = count === 1 ? base : `${base}-${count}`;
+        token.attrSet("id", id);
+        state.tokens[i + 2].meta = { id };
+      });
+    });
+    md.renderer.rules.heading_close = (tokens, index) => {
+      const { tag, meta } = tokens[index];
+      const link = meta ? ` <a class="heading-link" href="#${meta.id}" aria-label="Link to this section"></a>` : "";
+      return `${link}</${tag}>\n`;
+    };
+
     const iconPattern = new RegExp("(" + Object.keys(inlineIcons).join("|") + ")", "g");
     md.renderer.rules.text = (tokens, index) =>
       tokens[index].content.split(iconPattern).map((part) => {
@@ -138,9 +157,19 @@ module.exports = function(eleventyConfig) {
     return `https://sahebansari.com${url.startsWith('/') ? '' : '/'}${url}`;
   });
 
+  // For JSON inside <script> tags; use as `| json | safe`. Escaping "<" keeps
+  // the result valid JSON and stops a value from closing the script early.
   eleventyConfig.addNunjucksFilter("json", (value) => {
-    return JSON.stringify(value, null, 2);
+    return JSON.stringify(value === undefined ? null : value, null, 2).replace(/</g, "\\u003c");
   });
+
+  // Section headings of a rendered article, for its contents list
+  eleventyConfig.addNunjucksFilter("tocItems", (html) =>
+    Array.from(String(html || "").matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g), ([, id, inner]) => ({
+      id,
+      label: inner.replace(/<a class="heading-link"[\s\S]*$/, "").replace(/<[^>]*>/g, "").trim(),
+    }))
+  );
 
   // URL encode filter for social sharing
   eleventyConfig.addNunjucksFilter("urlencode", (str) => {

@@ -9,9 +9,8 @@ pagination:
 permalink: "/blog/topic/{{ group.slug }}/"
 eleventyComputed:
   title: "{{ group.label | safe }}"
-  description: "{{ group.description }}"
+  description: "{{ group.description | safe }}"
 ---
-{%- set filterKind = 'topic' %}
 <header class="page-head">
     {% include "page-head-bg.njk" %}
     <div class="container page-head__inner">
