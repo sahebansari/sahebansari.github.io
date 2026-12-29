@@ -1,77 +1,87 @@
 ---
 layout: post
 category: ASP.NET
-title: Implementing Key-Based and Basic Authentication in the same ASP.NET Core 9 Project
-seoTitle: "API Key and Basic Auth in ASP.NET Core 9"
+title: "Implementing Key-Based and Basic Authentication in the same ASP.NET Core 10 Project"
+seoTitle: "API Key and Basic Auth in ASP.NET Core 10"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-07
-readingTime: "10 min read"
-excerpt: "Implement API key and Basic authentication in one ASP.NET Core 9 app, with separate endpoint policies and sample code."
+updated: 2026-12-29
+readingTime: "9 min read"
+excerpt: "Implement API key and Basic authentication in one ASP.NET Core 10 app, with separate endpoint policies, safe secrets and sample code."
 ---
+
+> **Updated December 2026.** I first wrote this post for ASP.NET Core 9. It now targets ASP.NET Core 10, the current long-term support release, and I ran every C# example here on .NET 10. The address of the page still says 9 so that old links keep working.
 
 ## Introduction
 
-In today's rapidly evolving digital landscape, securing web applications is paramount. Implementing robust authentication strategies is crucial to protect sensitive data and ensure authorized access. ASP.NET Core 9 provides versatile authentication methods, allowing developers to integrate multiple ways to authenticate users within a single project. This blog will guide you through implementing both key-based and basic authentication in ASP.NET Core 9, utilizing C# sample code for seamless integration. These methods, when combined, offer enhanced security solutions tailored to specific application needs.
+Sometimes one application has two kinds of callers: other systems, and people. ASP.NET Core lets you register more than one authentication scheme and choose which one protects each endpoint. In this post we build both an API key scheme and a Basic scheme in a single ASP.NET Core 10 project.
 
 ## Understanding Authentication Mechanisms
 
-Authentication is the process of identifying who a user is and ensuring that they are allowed to access the resources or operations they are requesting. In ASP.NET Core 9, authentication is achieved through middleware that intercepts HTTP requests and applies specific authentication logic. Two common mechanisms are key-based authentication, which involves API keys, and basic authentication, which uses user credentials like usernames and passwords.
+**Key-based authentication:** the client sends a secret key with each request, here in an `X-Api-Key` header. It identifies an application rather than a person.
 
-**Key-Based Authentication:** This mechanism requires clients to include a secret key in their requests, enabling servers to verify the client's identity. It's often used in scenarios where non-user-based identification is needed, such as in API access for applications or services.
+**Basic authentication:** the client sends a username and password in the `Authorization` header. They are only Base64 encoded, not encrypted, so anyone who can read the traffic can read the password.
 
-**Basic Authentication:** On the other hand, basic authentication is a simpler approach where users provide a username and password to access resources. It's straightforward but doesn't offer the strongest security, especially if used without encryption, since credentials are sent in base64 encoded format (not encrypted).
+Both send a reusable secret with every request, so **use them only over HTTPS**. They suit internal tools and server-to-server calls. For public user logins, use ASP.NET Core Identity or OpenID Connect instead.
 
 ## Why Use Two Authentication Methods?
 
 Imagine you have:
 
 - An API that external systems access using an API key.
-- Endpoints for users to log in with a username and password.
+- Endpoints that people or older tools open with a username and password.
 
-Instead of picking one method, why not use both? ASP.NET Core 9 supports multiple authentication schemes, so you can cater to diverse needs seamlessly.
+Each scheme gets its own name and policy, and each endpoint picks the policy it needs.
 
 ## Getting Started
 
-First, set up an ASP.NET Core 9 project. If you already have one, feel free to skip this part. Otherwise:
+Create a controller-based web API project:
 
-1. Open a terminal or Visual Studio.
-2. Create a new web API project: `dotnet new webapi -n MultiAuthDemo`
-3. Move to the project folder: `cd MultiAuthDemo`
+```bash
+dotnet new webapi --use-controllers -n MultiAuthDemo -f net10.0
+cd MultiAuthDemo
+```
+
+The `--use-controllers` option matters, because the template creates Minimal APIs by default.
 
 ## Step 1: Configure Authentication in Program.cs
 
-In ASP.NET Core, the magic starts in `Program.cs`. Here, we'll register the two authentication schemes: Key-Based and Basic Authentication. Add the following code:
-
 ```csharp
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Identity;
+
+// dotnet run -- hash-password "<password>"
+if (args is ["hash-password", var password])
+{
+    Console.WriteLine(new PasswordHasher<string>().HashPassword("", password));
+    return;
+}
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add authentication services
+// Register both schemes and bind their settings from configuration
 builder.Services.AddAuthentication()
-    .AddScheme<KeyAuthenticationOptions, 
-         KeyAuthenticationHandler>("KeyAuthentication", null)
+    .AddScheme<KeyAuthenticationOptions, KeyAuthenticationHandler>(
+        "KeyAuthentication",
+        options => builder.Configuration.GetSection("Authentication:Key").Bind(options))
+    .AddScheme<BasicAuthenticationOptions, BasicAuthenticationHandler>(
+        "BasicAuthentication",
+        options => builder.Configuration.GetSection("Authentication:Basic").Bind(options));
 
-    .AddScheme<BasicAuthenticationOptions, 
-         BasicAuthenticationHandler>("BasicAuthentication", null);
+// One policy per scheme
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("KeyPolicy", policy => policy
+        .AddAuthenticationSchemes("KeyAuthentication")
+        .RequireAuthenticatedUser())
+    .AddPolicy("BasicPolicy", policy => policy
+        .AddAuthenticationSchemes("BasicAuthentication")
+        .RequireAuthenticatedUser());
 
-// Configure authorization policies
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy("KeyPolicy", policy =>
-        policy.AddAuthenticationSchemes("KeyAuthentication").RequireAuthenticatedUser());
-    options.AddPolicy("BasicPolicy", policy =>
-        policy.AddAuthenticationSchemes("BasicAuthentication").RequireAuthenticatedUser());
-});
-
-// Add controllers
 builder.Services.AddControllers();
 
 var app = builder.Build();
 
+app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -80,62 +90,76 @@ app.MapControllers();
 app.Run();
 ```
 
+The first few lines are a small helper that prints a password hash. We use it in step 4, so that the real password is never stored.
+
 ## Step 2: Key-Based Authentication
 
-Key-Based Authentication requires clients to include a valid API key in the request header. Let's implement it step by step.
-
-### Create Options for API Key
+### Create Options for the API Key
 
 ```csharp
 using Microsoft.AspNetCore.Authentication;
 
 public class KeyAuthenticationOptions : AuthenticationSchemeOptions
 {
-    public string ApiKey { get; set; } = "SuperSecretKey123";
-}
-```
+    public string ApiKey { get; set; } = "";
 
-### Create the Authentication Handler
-
-```csharp
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.Extensions.Options;
-using System.Security.Claims;
-
-public class KeyAuthenticationHandler : AuthenticationHandler<KeyAuthenticationOptions>
-{
-    public KeyAuthenticationHandler(
-        IOptionsMonitor<KeyAuthenticationOptions> options,
-        ILoggerFactory logger,
-        System.Text.Encodings.Web.UrlEncoder encoder,
-        ISystemClock clock)
-        : base(options, logger, encoder, clock) { }
-
-    protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+    // Fail loudly instead of running with an empty key
+    public override void Validate()
     {
-        if (!Request.Headers.TryGetValue("X-Api-Key", out var apiKey))
-        {
-            return Task.FromResult(AuthenticateResult.Fail("API Key not found."));
-        }
-
-        if (apiKey != Options.ApiKey)
-        {
-            return Task.FromResult(AuthenticateResult.Fail("Invalid API Key."));
-        }
-
-        var claims = new[] { new Claim(ClaimTypes.Name, "ApiClient") };
-        var identity = new ClaimsIdentity(claims, Scheme.Name);
-        var principal = new ClaimsPrincipal(identity);
-        var ticket = new AuthenticationTicket(principal, Scheme.Name);
-
-        return Task.FromResult(AuthenticateResult.Success(ticket));
+        if (string.IsNullOrWhiteSpace(ApiKey))
+            throw new InvalidOperationException("Authentication:Key:ApiKey is not configured.");
     }
 }
 ```
 
-## Step 3: Basic Authentication
+There is no default key in the code. If you forget to configure one, requests to the scheme fail with a clear error in the log, instead of the API quietly accepting a well-known key.
 
-Now let's move to Basic Authentication. Here, clients send a username and password encoded in Base64.
+### Create the Authentication Handler
+
+```csharp
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Encodings.Web;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.Extensions.Options;
+
+public class KeyAuthenticationHandler(
+    IOptionsMonitor<KeyAuthenticationOptions> options,
+    ILoggerFactory logger,
+    UrlEncoder encoder)
+    : AuthenticationHandler<KeyAuthenticationOptions>(options, logger, encoder)
+{
+    protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+    {
+        // No key sent: this scheme has nothing to say about the request
+        if (!Request.Headers.TryGetValue("X-Api-Key", out var apiKey))
+            return Task.FromResult(AuthenticateResult.NoResult());
+
+        if (!KeysMatch(apiKey.ToString(), Options.ApiKey))
+            return Task.FromResult(AuthenticateResult.Fail("Invalid API key."));
+
+        var identity = new ClaimsIdentity([new Claim(ClaimTypes.Name, "ApiClient")], Scheme.Name);
+        var ticket = new AuthenticationTicket(new ClaimsPrincipal(identity), Scheme.Name);
+
+        return Task.FromResult(AuthenticateResult.Success(ticket));
+    }
+
+    // Hashing gives both values the same length; FixedTimeEquals does not
+    // stop at the first difference, so timing reveals nothing about the key.
+    private static bool KeysMatch(string provided, string expected) =>
+        CryptographicOperations.FixedTimeEquals(
+            SHA256.HashData(Encoding.UTF8.GetBytes(provided)),
+            SHA256.HashData(Encoding.UTF8.GetBytes(expected)));
+}
+```
+
+If you have an older handler, note two things:
+
+1. The constructor no longer takes `ISystemClock`. That version is obsolete.
+2. A missing header returns `NoResult()`, not `Fail()`. Nothing went wrong; the caller just didn't use this scheme. The endpoint still answers `401`.
+
+## Step 3: Basic Authentication
 
 ### Create Basic Options
 
@@ -144,61 +168,109 @@ using Microsoft.AspNetCore.Authentication;
 
 public class BasicAuthenticationOptions : AuthenticationSchemeOptions
 {
+    public string Username { get; set; } = "";
+    public string PasswordHash { get; set; } = "";
+
+    public override void Validate()
+    {
+        if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(PasswordHash))
+            throw new InvalidOperationException("Authentication:Basic is not configured.");
+    }
 }
 ```
 
 ### Create the Authentication Handler
 
 ```csharp
-using Microsoft.AspNetCore.Authentication;
+using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
+using System.Text.Encodings.Web;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 
-public class BasicAuthenticationHandler : AuthenticationHandler<BasicAuthenticationOptions>
+public class BasicAuthenticationHandler(
+    IOptionsMonitor<BasicAuthenticationOptions> options,
+    ILoggerFactory logger,
+    UrlEncoder encoder)
+    : AuthenticationHandler<BasicAuthenticationOptions>(options, logger, encoder)
 {
-    public BasicAuthenticationHandler(
-        IOptionsMonitor<BasicAuthenticationOptions> options,
-        ILoggerFactory logger,
-        System.Text.Encodings.Web.UrlEncoder encoder,
-        ISystemClock clock)
-        : base(options, logger, encoder, clock) { }
+    private static readonly PasswordHasher<string> Hasher = new();
 
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        if (!Request.Headers.ContainsKey("Authorization"))
-        {
-            return Task.FromResult(AuthenticateResult.Fail("Authorization header is missing."));
-        }
+        if (!AuthenticationHeaderValue.TryParse(Request.Headers.Authorization, out var header)
+            || !"Basic".Equals(header.Scheme, StringComparison.OrdinalIgnoreCase))
+            return Task.FromResult(AuthenticateResult.NoResult());
 
-        var authHeader = Request.Headers["Authorization"].ToString();
+        if (!TryReadCredentials(header.Parameter, out var username, out var password))
+            return Task.FromResult(AuthenticateResult.Fail("Malformed Basic credentials."));
 
-        if (!authHeader.StartsWith("Basic ", StringComparison.OrdinalIgnoreCase))
-        {
-            return Task.FromResult(AuthenticateResult.Fail("Invalid Authorization header."));
-        }
+        // Always verify the password, so a wrong username takes as long as a wrong password
+        var passwordOk = Hasher.VerifyHashedPassword("", Options.PasswordHash, password)
+            != PasswordVerificationResult.Failed;
 
-        var encodedCredentials = authHeader.Substring("Basic ".Length).Trim();
-        var decodedBytes = Convert.FromBase64String(encodedCredentials);
-        var credentials = Encoding.UTF8.GetString(decodedBytes).Split(':', 2);
-
-        if (credentials.Length != 2 || credentials[0] != "testuser" || credentials[1] != "password123")
-        {
+        if (!passwordOk || username != Options.Username)
             return Task.FromResult(AuthenticateResult.Fail("Invalid username or password."));
-        }
 
-        var claims = new[] { new Claim(ClaimTypes.Name, credentials[0]) };
-        var identity = new ClaimsIdentity(claims, Scheme.Name);
-        var principal = new ClaimsPrincipal(identity);
-        var ticket = new AuthenticationTicket(principal, Scheme.Name);
+        var identity = new ClaimsIdentity([new Claim(ClaimTypes.Name, username)], Scheme.Name);
+        var ticket = new AuthenticationTicket(new ClaimsPrincipal(identity), Scheme.Name);
 
         return Task.FromResult(AuthenticateResult.Success(ticket));
+    }
+
+    // Tells the client which scheme to use when credentials are missing or wrong
+    protected override Task HandleChallengeAsync(AuthenticationProperties properties)
+    {
+        Response.StatusCode = StatusCodes.Status401Unauthorized;
+        Response.Headers.WWWAuthenticate = "Basic realm=\"MultiAuthDemo\", charset=\"UTF-8\"";
+        return Task.CompletedTask;
+    }
+
+    private static bool TryReadCredentials(string? encoded, out string username, out string password)
+    {
+        username = password = "";
+
+        // TryFromBase64String returns false on bad input instead of throwing
+        var buffer = new byte[encoded?.Length ?? 0];
+        if (!Convert.TryFromBase64String(encoded ?? "", buffer, out var length))
+            return false;
+
+        // Only the first colon separates; a password may contain more
+        var parts = Encoding.UTF8.GetString(buffer, 0, length).Split(':', 2);
+        if (parts.Length != 2) return false;
+
+        (username, password) = (parts[0], parts[1]);
+        return true;
     }
 }
 ```
 
-## Step 4: Create Secured Endpoints
+The `WWW-Authenticate` header in `HandleChallengeAsync` is part of the HTTP standard. It is also what makes a browser show its login box.
 
-Finally, let's set up API endpoints to test both authentication methods.
+`PasswordHasher` comes with ASP.NET Core, so there is no package to add. It is slow on purpose, and Basic authentication runs it on every request, which is another reason to keep this scheme for low-traffic endpoints. To support many users, replace the single configured user with a lookup in your database.
+
+## Step 4: Store the Secrets
+
+Keep secrets out of the code and out of `appsettings.json`. During development, use the Secret Manager. First, create the password hash:
+
+```bash
+dotnet run -- hash-password "choose-a-long-password"
+```
+
+Then save the values, pasting the hash in single quotes:
+
+```bash
+dotnet user-secrets init
+dotnet user-secrets set "Authentication:Key:ApiKey" "choose-a-long-random-key"
+dotnet user-secrets set "Authentication:Basic:Username" "testuser"
+dotnet user-secrets set "Authentication:Basic:PasswordHash" 'paste-the-hash-here'
+```
+
+In production, supply the same settings through environment variables, such as `Authentication__Key__ApiKey`, or a secret store such as Azure Key Vault.
+
+## Step 5: Create Secured Endpoints
 
 ```csharp
 using Microsoft.AspNetCore.Authorization;
@@ -210,44 +282,54 @@ public class ApiController : ControllerBase
 {
     [HttpGet("key-secure")]
     [Authorize(Policy = "KeyPolicy")]
-    public IActionResult SecureWithKey()
-    {
-        return Ok(new { Message = "You accessed this using an API Key!" });
-    }
+    public IActionResult SecureWithKey() =>
+        Ok(new { Message = "You accessed this using an API Key!" });
 
     [HttpGet("basic-secure")]
     [Authorize(Policy = "BasicPolicy")]
-    public IActionResult SecureWithBasic()
-    {
-        return Ok(new { Message = "You accessed this using Basic Authentication!" });
-    }
+    public IActionResult SecureWithBasic() =>
+        Ok(new { Message = "You accessed this using Basic Authentication!" });
 }
 ```
 
-## Step 5: Testing with Postman
+## Step 6: Test Both Schemes
 
-### For API Key Authentication
+You can use Postman, or `curl` as below. Replace the port with the one shown when the app starts.
 
-1. Open Postman and create a `GET` request to: `https://localhost:5001/api/key-secure`
-2. Under the Headers tab, add:
-   - Key: `X-Api-Key`
-   - Value: `SuperSecretKey123`
-3. Hit Send.
+### API Key
+
+```bash
+curl https://localhost:5001/api/key-secure -H "X-Api-Key: choose-a-long-random-key"
+```
 
 Response: `{ "message": "You accessed this using an API Key!" }`
 
-### For Basic Authentication
+### Basic Authentication
 
-1. Create another `GET` request to: `https://localhost:5001/api/basic-secure`
-2. Under the Authorization tab, select Basic Auth and fill in:
-   - Username: `testuser`
-   - Password: `password123`
-3. Hit Send.
+```bash
+curl https://localhost:5001/api/basic-secure -u "testuser:choose-a-long-password"
+```
 
 Response: `{ "message": "You accessed this using Basic Authentication!" }`
 
+### Check the Failures Too
+
+| Request | Result |
+|---------|--------|
+| No key, or a wrong key, to `key-secure` | `401` |
+| No credentials to `basic-secure` | `401` with a `WWW-Authenticate` header |
+| Wrong password, or a header that isn't valid Base64 | `401` |
+| A valid API key sent to `basic-secure` | `401`, because that policy accepts only the Basic scheme |
+
+## Before You Go to Production
+
+1. Give each client its own API key, so you can revoke one without affecting the others.
+2. Store a hash of each key rather than the key itself.
+3. Add rate limiting to slow down guessing. ASP.NET Core has it built in, through `AddRateLimiter`.
+4. Never write the `Authorization` or `X-Api-Key` header to your logs.
+
 ## Wrapping Up
 
-And that's it! You now have an ASP.NET Core 9 project with both Key-Based and Basic Authentication running side by side. With just a few tweaks, you can customize this setup to fit your application's needs.
+And that's it! You now have an ASP.NET Core 10 project with key-based and Basic authentication running side by side, and without a secret in the source code.
 
 Keep coding and stay secure! 🚀

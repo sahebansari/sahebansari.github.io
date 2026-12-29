@@ -16,7 +16,7 @@
       "slug": "aspnet-core",
       "label": "ASP.NET Core & APIs",
       "icon": "settings",
-      "description": "Minimal APIs, OpenAPI, authentication and transport security on ASP.NET Core 9.",
+      "description": "Minimal APIs, OpenAPI, authentication and transport security on ASP.NET Core 10.",
       "posts": [
         "exploring-aspnet-core-9-features",
         "key-based-basic-authentication-aspnet-core-9",

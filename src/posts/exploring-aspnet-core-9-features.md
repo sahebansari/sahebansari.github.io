@@ -1,158 +1,222 @@
 ---
 layout: post
 category: ASP.NET
-title: "Exploring ASP.NET Core 9: Features and Examples"
-seoTitle: "ASP.NET Core 9: Key Features"
+title: "Exploring ASP.NET Core 10: Features and Examples"
+seoTitle: "ASP.NET Core 10: Key Features"
 author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-30
-readingTime: "12 min read"
-excerpt: "Explore ASP.NET Core 9 features with examples, including updates that improve developer productivity and modern web development."
+updated: 2026-12-29
+readingTime: "8 min read"
+excerpt: "A tour of what is new in ASP.NET Core 10, with working examples: validation, server-sent events, OpenAPI 3.1, JSON Patch and more."
 ---
 
-ASP.NET Core 9, the latest iteration of Microsoft's robust web framework, brings a plethora of enhancements aimed at improving developer productivity, performance, and the overall experience of building modern web applications. This article will highlight the most intriguing features of ASP.NET Core 9, complete with example code to demonstrate their capabilities.
+> **Updated December 2026.** I first wrote this post for ASP.NET Core 9. It now targets ASP.NET Core 10, the current long-term support release, and I ran every C# API example here on .NET 10. The address of the page still says 9 so that old links keep working.
 
-## 1. Native Support for Blazor Hybrid Apps
+ASP.NET Core 10 shipped with .NET 10 in November 2025. .NET 11 is out as well, but .NET 10 is the long-term support release, with support until November 2028, so it is the version I would pick for most production work today.
 
-With ASP.NET Core 9, Blazor apps can now seamlessly integrate with native desktop and mobile platforms. This feature allows developers to share UI components across web and native platforms.
+This post covers the features I find most useful for building APIs, each with a small example.
 
-### Example: Blazor Component for Both Web and Native
+## Built-in Validation for Minimal APIs
 
-```razor
-<h1>Hello, Blazor Hybrid!</h1>
-<p>This component works on both web and native platforms.</p>
-```
-
-To use this component in a hybrid app:
-- Add it to a .razor file in your project.
-- Use it in a web or native application via the same Razor syntax.
-
-## 2. Improved Minimal APIs
-
-Minimal APIs have been further enhanced in ASP.NET Core 9, making it easier than ever to build lightweight services.
-
-### Example: Minimal API with OpenAPI Documentation
+Controllers have always validated their models. Minimal APIs did not, so you wrote the checks yourself or added a library. In ASP.NET Core 10 it takes one line:
 
 ```csharp
-var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddValidation();
+```
+
+After that, the usual data annotation attributes work on query, header and body parameters, including records:
+
+```csharp
+app.MapPost("/orders", (CreateOrder order) =>
+    TypedResults.Ok($"Ordered {order.Quantity} x {order.Sku}"));
+
+public record CreateOrder(
+    [Required, StringLength(20)] string Sku,
+    [Range(1, 100)] int Quantity);
+```
+
+Send an empty `sku` and a quantity of 500, and the endpoint never runs. The client gets a `400` response:
+
+```json
+{
+  "title": "One or more validation errors occurred.",
+  "errors": {
+    "Sku": ["The Sku field is required."],
+    "Quantity": ["The field Quantity must be between 1 and 100."]
+  }
+}
+```
+
+To switch validation off for one endpoint, call `.DisableValidation()` on it.
+
+## Server-Sent Events
+
+Server-sent events (SSE) let the server push a stream of messages to the client over a normal HTTP response. They suit one-way updates such as prices, progress or notifications, where SignalR would be more than you need.
+
+Return an `IAsyncEnumerable<T>` through `TypedResults.ServerSentEvents`:
+
+```csharp
+app.MapGet("/prices", (CancellationToken cancellationToken) =>
+    TypedResults.ServerSentEvents(ReadPrices(cancellationToken), eventType: "price"));
+
+static async IAsyncEnumerable<PriceTick> ReadPrices(
+    [EnumeratorCancellation] CancellationToken cancellationToken)
+{
+    while (!cancellationToken.IsCancellationRequested)
+    {
+        yield return new PriceTick("TERRA", Random.Shared.Next(100, 120));
+        await Task.Delay(1000, cancellationToken);
+    }
+}
+
+public record PriceTick(string Symbol, decimal Price);
+```
+
+`[EnumeratorCancellation]` needs `using System.Runtime.CompilerServices;`. In the browser, the built-in `EventSource` reads the stream:
+
+```javascript
+const prices = new EventSource('/prices');
+prices.addEventListener('price', e => console.log(JSON.parse(e.data)));
+```
+
+## OpenAPI 3.1, YAML and XML Comments
+
+The built-in OpenAPI support that arrived in ASP.NET Core 9 gets three useful upgrades:
+
+- Documents use **OpenAPI 3.1** by default.
+- They can be served as **YAML** as well as JSON.
+- **XML doc comments** in your code flow into the document.
+
+```csharp
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
 
-app.MapGet("/api/hello", () => Results.Ok("Hello, World!"))
-   .WithName("GetHello")
-   .WithOpenApi(); // Automatically generates OpenAPI documentation
+app.MapOpenApi();
+app.MapOpenApi("/openapi/{documentName}.yaml");
 
-app.Run();
-```
+app.MapGet("/hello/{name}", Greetings.Hello);
 
-Now, by running your app, OpenAPI documentation will be generated and available at `/swagger`.
-
-## 3. Enhanced Middleware Pipelines
-
-Middleware is at the heart of ASP.NET Core, and the latest version provides more flexibility, including middleware chaining with better error handling.
-
-### Example: Conditional Middleware Execution
-
-```csharp
-app.Use(async (context, next) =>
+public static class Greetings
 {
-    if (context.Request.Path == "/admin")
-    {
-        await context.Response.WriteAsync("Admin Access Only");
-    }
-    else
-    {
-        await next();
-    }
-});
-app.MapGet("/", () => "Welcome to ASP.NET Core 9!");
+    /// <summary>Returns a greeting.</summary>
+    /// <param name="name">The name of the person to greet.</param>
+    /// <response code="200">The greeting text.</response>
+    public static string Hello(string name) => $"Hello, {name}!";
+}
 ```
 
-## 4. Performance Improvements with Native AOT
-
-ASP.NET Core 9 introduces Native Ahead-Of-Time (AOT) compilation, which dramatically improves the performance of your apps by precompiling them into optimized machine code.
-
-### Example: Enabling Native AOT
-
-In your project file:
+For the comments to be picked up, turn on the XML file in your project:
 
 ```xml
 <PropertyGroup>
-  <PublishAot>true</PublishAot>
+  <GenerateDocumentationFile>true</GenerateDocumentationFile>
 </PropertyGroup>
 ```
 
-Publish your app using:
+Comments on lambdas are not captured, which is why the handler above is a named method. I cover the whole setup, including Swagger UI, in [OpenAPI in ASP.NET Core 10](/posts/openapi-support-aspnet-core-9-swagger/).
+
+## API Endpoints Return 401 Instead of a Login Page
+
+With cookie authentication, an anonymous call to a protected API used to be answered with a redirect to the login page. The client then tried to parse HTML as JSON.
+
+ASP.NET Core 10 recognises API endpoints and returns `401` or `403` instead:
+
+```csharp
+app.MapGet("/account", () => TypedResults.Ok(new { Plan = "Pro" }))
+   .RequireAuthorization();
+```
+
+This applies to `[ApiController]` controllers, SignalR endpoints, and minimal APIs that read or write JSON or return `TypedResults`. A minimal API that returns a plain string is not in that list and still redirects.
+
+This is a behaviour change, so check it when you upgrade. If an endpoint relies on the redirect, add `.AllowCookieRedirect()` to it.
+
+## JSON Patch with System.Text.Json
+
+JSON Patch lets a client send only the changes to a resource. Until now it needed Newtonsoft.Json. There is now a version built on System.Text.Json:
 
 ```bash
-dotnet publish -c Release
+dotnet add package Microsoft.AspNetCore.JsonPatch.SystemTextJson
 ```
 
-## 5. SignalR Enhancements
-
-SignalR has received updates for better real-time communication, including reduced latency and extended protocol support.
-
-### Example: Simple SignalR Setup
-
 ```csharp
-var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+var profile = new Profile { Name = "Asha", City = "Pune" };
 
-app.MapHub<ChatHub>("/chat");
-
-public class ChatHub : Hub
+app.MapPatch("/profile", Results<Ok<Profile>, ValidationProblem> (JsonPatchDocument<Profile> patch) =>
 {
-    public async Task SendMessage(string user, string message)
-    {
-        await Clients.All.SendAsync("ReceiveMessage", user, message);
-    }
-}
+    var updated = new Profile { Name = profile.Name, City = profile.City };
+    var errors = new Dictionary<string, string[]>();
 
-app.Run();
-```
+    patch.ApplyTo(updated, error =>
+        errors[error.Operation.path ?? ""] = [error.ErrorMessage]);
 
-On the client side, use JavaScript or .NET to connect to `/chat`.
+    if (errors.Count > 0) return TypedResults.ValidationProblem(errors);
 
-## 6. Cross-Origin Resource Sharing (CORS) Improvements
-
-CORS is more configurable in ASP.NET Core 9, allowing granular control over cross-origin requests.
-
-### Example: Configuring CORS
-
-```csharp
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowSpecificOrigin",
-        builder => builder.WithOrigins("https://example.com")
-                          .AllowAnyMethod()
-                          .AllowAnyHeader());
+    profile = updated;
+    return TypedResults.Ok(profile);
 });
 
-app.UseCors("AllowSpecificOrigin");
-app.MapGet("/", () => "CORS Configured!");
+public class Profile
+{
+    public string Name { get; set; } = "";
+    public string City { get; set; } = "";
+}
 ```
 
-## 7. Modernized Dependency Injection
+The patch changes the object in place, and an error can leave it half changed. That is why the example patches a copy and keeps it only if everything worked.
 
-ASP.NET Core 9 introduces better ways to register and resolve services, including dynamic service providers.
+Two cautions:
 
-### Example: Registering Services
+1. It is not a drop-in replacement for the Newtonsoft version. For example, dynamic types such as `ExpandoObject` are not supported.
+2. Patch a class that contains only the fields a client may change, not your database entity.
+
+## Passkeys in ASP.NET Core Identity
+
+ASP.NET Core Identity now supports passkeys, so users can sign in with a fingerprint, face or device PIN instead of a password. The Blazor Web App template includes the registration and login screens when you create it with individual accounts:
+
+```bash
+dotnet new blazor -au Individual -n PasskeyDemo
+```
+
+## Simpler State Persistence in Blazor
+
+A prerendered Blazor component runs twice: once on the server, then again when it becomes interactive. To avoid loading its data twice, you had to save and restore the state by hand. Now an attribute does it:
+
+```razor
+@code {
+    [PersistentState]
+    public Forecast[]? Forecasts { get; set; }
+
+    protected override async Task OnInitializedAsync() =>
+        Forecasts ??= await LoadForecastsAsync();
+}
+```
+
+## Smaller Changes Worth Knowing
+
+**Safer redirects.** `RedirectHttpResult.IsLocalUrl` tells you whether a return URL stays on your site, which helps prevent open redirect attacks:
 
 ```csharp
-builder.Services.AddSingleton<IMyService, MyService>();
-
-public interface IMyService
-{
-    string GetData();
-}
-
-public class MyService : IMyService
-{
-    public string GetData() => "Hello from MyService!";
-}
-
-app.MapGet("/service", (IMyService service) => service.GetData());
+app.MapGet("/continue", (string returnUrl) =>
+    RedirectHttpResult.IsLocalUrl(returnUrl)
+        ? Results.LocalRedirect(returnUrl)
+        : Results.Redirect("/"));
 ```
+
+**Memory given back when idle.** The memory pools used by Kestrel, IIS and HTTP.sys now release memory when the app is quiet. You don't need to change anything.
+
+**Local domains per project.** `dotnet new web --localhost-tld` sets a project up with a `.dev.localhost` address, which makes several local apps easier to tell apart.
+
+## Before You Upgrade from 9
+
+1. Change the target framework to `net10.0` and update the `Microsoft.AspNetCore.*` packages to 10.
+2. Remove `.WithOpenApi()`. It is deprecated and gives the warning `ASPDEPR002`; use `AddOpenApiOperationTransformer` if you need to change an operation.
+3. If you wrote OpenAPI transformers, expect some edits, because the `Microsoft.OpenApi` library moved to a new major version.
+4. Test the pages and endpoints that use cookie login, because APIs now return `401` instead of redirecting.
+
+Microsoft keeps the full lists in [What's new in ASP.NET Core 10](https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0) and [Breaking changes in ASP.NET Core 10](https://learn.microsoft.com/en-us/aspnet/core/breaking-changes/10/overview).
 
 ## Conclusion
 
-ASP.NET Core 9 continues to set the benchmark for web development frameworks by combining performance, simplicity, and versatility. Whether you're building a simple API or a complex hybrid application, these features enable you to deliver high-quality solutions efficiently.
+ASP.NET Core 10 removes a lot of small jobs from API projects: validation, streaming, documentation and correct status codes now work with little or no extra code. If you are still on .NET 8 or 9, both went out of support in November 2026, so this is a good time to move.
