@@ -54,7 +54,7 @@ highlightCode: true
 
 <div class="container">
     <figure class="post-cover">
-        <img src="{{ image or ('/assets/images/featured/' + page.fileSlug + '.png') }}" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+        <img{% if image %} src="{{ image }}"{% else %} src="/assets/images/featured/{{ page.fileSlug }}-1200.webp" srcset="{{ page.fileSlug | coverSrcset }}" sizes="(min-width: 78rem) 74rem, 94vw"{% endif %} alt="" width="1600" height="900" fetchpriority="high" decoding="async">
     </figure>
 
     <nav class="article-toc" data-article-toc aria-label="On this page" hidden>

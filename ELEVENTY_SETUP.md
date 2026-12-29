@@ -71,7 +71,7 @@ sahebansari.com/
 │   └── CNAME                     # Custom domain for GitHub Pages
 ├── scripts/                      # Build-time image generators + bundled fonts
 │   ├── generate-og.js            # 1200x630 OG card per post
-│   ├── generate-featured.js      # 1600x900 cover per post
+│   ├── generate-featured.js      # post covers (WebP sizes + PNG)
 │   ├── generate-banner.js        # Homepage TerraFluent banner
 │   ├── generate-icons.js         # Windows tiles + PWA icons from logo.svg
 │   └── fonts/                    # Inter (OFL) for generated images

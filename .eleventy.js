@@ -1,7 +1,7 @@
 const path = require("path");
 const { generateOgImages } = require("./scripts/generate-og.js");
 const { generateBannerImage } = require("./scripts/generate-banner.js");
-const { generateFeaturedImages } = require("./scripts/generate-featured.js");
+const { generateFeaturedImages, coverSrcset } = require("./scripts/generate-featured.js");
 const { generateIcons } = require("./scripts/generate-icons.js");
 
 // URL-safe slug for category names (".NET" -> "net", "Tools & Technology"
@@ -28,7 +28,7 @@ const topicIcons = {
 module.exports = function(eleventyConfig) {
   // Generate social share images (1200x630 PNG) into the output dir before each
   // build. Incremental (mtime-based) during --serve/--watch so rebuilds stay fast.
-  eleventyConfig.on("eleventy.before", ({ dir } = {}) => {
+  eleventyConfig.on("eleventy.before", async ({ dir } = {}) => {
     const outputDir = (dir && dir.output) || "_site";
     const outDir = path.resolve(__dirname, outputDir, "assets/images/og");
     // Incremental is always safe: a cleaned (empty) output forces full regen,
@@ -43,7 +43,7 @@ module.exports = function(eleventyConfig) {
 
     // Per-post featured covers, same incremental rules.
     const featDir = path.resolve(__dirname, outputDir, "assets/images/featured");
-    const featured = generateFeaturedImages(featDir, { incremental: true });
+    const featured = await generateFeaturedImages(featDir, { incremental: true });
     console.log(`[featured] ${featured.written} image(s) generated, ${featured.skipped} up-to-date`);
 
     // Windows tiles + PWA icons (Windows tile icons are static, so they are
@@ -51,6 +51,9 @@ module.exports = function(eleventyConfig) {
     const icons = generateIcons(imgDir);
     console.log(`[icons] ${icons.written} icon(s) generated`);
   });
+
+  // `srcset` of a post's generated WebP covers, from its file slug
+  eleventyConfig.addFilter("coverSrcset", coverSrcset);
 
   // Copy assets to output
   eleventyConfig.addPassthroughCopy("src/assets");

@@ -20,14 +20,14 @@ There are no tests or linters. Verify changes by running `npm run build` and ins
 
 ## Architecture
 
-**Config lives entirely in `.eleventy.js`**: input `src/`, output `_site/`, layouts in `src/_includes/layouts/`. Markdown and HTML are preprocessed by Nunjucks, so `{{ }}`/`{% %}` in post bodies is interpreted (escape it in code samples with `{% raw %}`). Custom Nunjucks filters (`dateFilter`, `htmlDateString`, `rfc822`, `rfc3339`, `absoluteUrl`, `wordCount`, `stripHtml`, `truncate`, `json`, `urlencode`, `slugify`, `relatedPosts`) are defined there; `absoluteUrl` hardcodes `https://sahebansari.com`.
+**Config lives entirely in `.eleventy.js`**: input `src/`, output `_site/`, layouts in `src/_includes/layouts/`. Markdown and HTML are preprocessed by Nunjucks, so `{{ }}`/`{% %}` in post bodies is interpreted (escape it in code samples with `{% raw %}`). Custom Nunjucks filters (`dateFilter`, `htmlDateString`, `rfc822`, `rfc3339`, `absoluteUrl`, `wordCount`, `stripHtml`, `truncate`, `json`, `urlencode`, `slugify`, `relatedPosts`, `coverSrcset`) are defined there; `absoluteUrl` hardcodes `https://sahebansari.com`.
 
 **Generated images — nothing binary is committed.** An `eleventy.before` hook calls the four modules in `scripts/`, which build SVG strings and rasterize them to PNG with `@resvg/resvg-js` using the bundled Inter fonts in `scripts/fonts/` (so output is identical across OSes/CI). They write directly into `_site/assets/images/`:
 - `og/<post-slug>.png` + `og/default.png` (1200×630 social cards, from post front matter via `gray-matter`)
-- `featured/<post-slug>.png` (1600×900 post covers; orphans are deleted)
+- `featured/<post-slug>-<width>.webp` (post covers at 480, 800, 1200 and 1600 px, resized with `sharp`; these are what pages show) and `featured/<post-slug>.png` (1600×900, only for the image sitemap); orphans are deleted
 - homepage banner, and Windows tile / PWA icons derived from `src/assets/images/logo.svg`
 
-OG/featured/banner are incremental: an image is skipped if newer than both its source post and the generator script, so editing a generator script regenerates everything it owns. Templates reference these paths by convention: `base.njk` uses `/assets/images/og/<fileSlug>.png` for posts (front matter `ogImage` overrides), and `post.njk` / `post-card.njk` use `/assets/images/featured/<fileSlug>.png` unless the post sets `image`. Because `_site/` is the generators' only output, `npm run clean` wipes them and the next build recreates them.
+OG/featured/banner are incremental: an image is skipped if newer than both its source post and the generator script, so editing a generator script regenerates everything it owns. Templates reference these paths by convention: `base.njk` uses `/assets/images/og/<fileSlug>.png` for posts (front matter `ogImage` overrides), and `post.njk` / `post-card.njk` use the WebP covers through the `coverSrcset` filter and a `sizes` attribute (keep it in step with the card layout) unless the post sets `image`. Because `_site/` is the generators' only output, `npm run clean` wipes them and the next build recreates them.
 
 **Collections** (in `.eleventy.js`):
 - `posts` — `src/posts/**/*.md`, newest first.
