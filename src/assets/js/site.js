@@ -250,6 +250,50 @@
         });
     });
 
+    // ── Comments: giscus loads only when the reader gets near the end of an
+    //    article, and follows the site's theme ──
+    var comments = document.querySelector('[data-comments]');
+    if (comments && 'IntersectionObserver' in window) {
+        var giscusTheme = function () {
+            return root.getAttribute('data-theme') === 'dark' ? 'transparent_dark' : 'light';
+        };
+        var commentsObserver = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+            commentsObserver.disconnect();
+            var script = document.createElement('script');
+            var options = {
+                'repo': comments.dataset.repo,
+                'repo-id': comments.dataset.repoId,
+                'category': comments.dataset.category,
+                'category-id': comments.dataset.categoryId,
+                'mapping': 'pathname',
+                'strict': '1',
+                'reactions-enabled': '1',
+                'emit-metadata': '0',
+                'input-position': 'top',
+                'theme': giscusTheme(),
+                'lang': 'en'
+            };
+            Object.keys(options).forEach(function (key) {
+                script.setAttribute('data-' + key, options[key]);
+            });
+            script.src = 'https://giscus.app/client.js';
+            script.crossOrigin = 'anonymous';
+            script.async = true;
+            comments.appendChild(script);
+        }, { rootMargin: '600px 0px' });
+        commentsObserver.observe(comments);
+
+        new MutationObserver(function () {
+            var frame = comments.querySelector('iframe.giscus-frame');
+            if (!frame) return;
+            frame.contentWindow.postMessage(
+                { giscus: { setConfig: { theme: giscusTheme() } } },
+                'https://giscus.app'
+            );
+        }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+
     // ── Syntax highlighting: highlight.js is deferred, so it is ready by
     //    DOMContentLoaded (only pages with code load it) ──
     document.addEventListener('DOMContentLoaded', function () {

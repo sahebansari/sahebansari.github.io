@@ -1,5 +1,11 @@
 {
   "googleAnalyticsId": "G-5P7BGH4MKD",
+  "giscus": {
+    "repo": "sahebansari/sahebansari.github.io",
+    "repoId": "R_kgDOMBm58Q",
+    "category": "Announcements",
+    "categoryId": "DIC_kwDOMBm58c4DOs8m"
+  },
   "heroPunchLines": [
     {
       "lineOne": "I build for clarity.",

@@ -2102,6 +2102,36 @@ a.pkg-tile__name::after {
   margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
 }
 
+.comments {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+
+.comments__title {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+}
+
+.comments__note {
+  max-width: 46rem;
+  margin: var(--space-2) 0 var(--space-6);
+  color: var(--muted);
+}
+
+.comments__note a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The page's own colour scheme must match the frame's, or browsers paint an
+   opaque white box behind it in dark mode */
+.comments iframe {
+  width: 100%;
+  border: 0;
+  color-scheme: light dark;
+}
+
 .post-share {
   display: flex;
   flex-wrap: wrap;
