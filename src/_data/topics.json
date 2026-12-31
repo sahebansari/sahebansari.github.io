@@ -25,7 +25,8 @@
         "minimal-api-aspnet-core-9",
         "openapi-support-aspnet-core-9-swagger",
         "tls-1-2-security-web-api",
-        "building-mcp-server-dotnet-existing-api"
+        "building-mcp-server-dotnet-existing-api",
+        "securing-aspnet-core-mcp-server"
       ]
     },
     {
