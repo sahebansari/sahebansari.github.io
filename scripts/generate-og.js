@@ -67,12 +67,27 @@ function wrapText(text, maxChars) {
   return lines;
 }
 
-/** Choose the largest font size whose wrapped title fits in <= maxLines. */
+// The title sits between the category chip (ends at y=256) and the accent bar
+// (starts at y=566), with some air on both sides.
+const TITLE_TOP = 276;
+const TITLE_BOTTOM = 552;
+const CAP_HEIGHT = 0.73; // Inter, as a share of the font size
+const DESCENDER = 0.21;
+
+const titleLineHeight = (size) => Math.round(size * 1.14);
+
+/** Height from the top of the first line's capitals to the last line's descenders. */
+function titleHeight(size, lineCount) {
+  return (lineCount - 1) * titleLineHeight(size) + (CAP_HEIGHT + DESCENDER) * size;
+}
+
+/** Choose the largest font size whose wrapped title fits in maxLines and the title area. */
 function fitTitle(title, sizes, maxLines, widthPx) {
   for (const size of sizes) {
     const maxChars = Math.floor(widthPx / (size * 0.53));
     const lines = wrapText(title, maxChars);
-    if (lines.length <= maxLines) return { size, lines };
+    const fits = titleHeight(size, lines.length) <= TITLE_BOTTOM - TITLE_TOP;
+    if (lines.length <= maxLines && fits) return { size, lines };
   }
   const size = sizes[sizes.length - 1];
   const maxChars = Math.floor(widthPx / (size * 0.53));
@@ -146,13 +161,13 @@ function defaultCard() {
 function postCard(title, category) {
   const cat = String(category || 'Article').toUpperCase();
   const { size, lines } = fitTitle(title, [74, 64, 56, 48, 42], 4, 1040);
-  const lineHeight = Math.round(size * 1.14);
-  // Center the baselines within a safe band (305–540) so descenders on the
-  // last line always clear the accent bar at y=566.
-  const BAND_TOP = 305;
-  const BAND_BOTTOM = 540;
+  const lineHeight = titleLineHeight(size);
+  // Center the baselines around y=422, but keep the capitals below the chip and
+  // the last line's descenders above the accent bar.
   const span = (lines.length - 1) * lineHeight;
-  let y = Math.max(BAND_TOP, Math.round(BAND_TOP + (BAND_BOTTOM - BAND_TOP - span) / 2));
+  const minY = TITLE_TOP + CAP_HEIGHT * size;
+  const maxY = TITLE_BOTTOM - DESCENDER * size - span;
+  let y = Math.min(maxY, Math.max(minY, Math.round(422.5 - span / 2)));
   const titleTspans = lines
     .map((ln) => {
       const t = `<text x="80" y="${Math.round(y)}" font-family="Inter" font-weight="700" font-size="${size}" fill="#ffffff">${esc(ln)}</text>`;
