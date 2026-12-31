@@ -6,12 +6,13 @@ seoTitle: "TerraFluent.Barcode for .NET"
 author: Saheb Ansari
 authorRole: Architect
 date: 2026-12-31
+updated: 2027-01-01
 excerpt: "Generate 20 linear, 2D, and postal barcodes in .NET as PNG, JPEG, or SVG with TerraFluent.Barcode, and read them back with its companion package."
 ---
 
 Every time an invoice, shipping label, or event ticket needs a barcode in .NET, teams run into the same friction: a package that silently pulls in `System.Drawing.Common` (which breaks on Linux), a native wrapper that complicates Docker images, or a quick single-format helper that forces you to adopt a second library the moment someone asks for Data Matrix or PDF417.
 
-**[TerraFluent.Barcode](https://terrafluent.dev/barcode/) 1.5.0** is the fifth package in the [TerraFluent](https://terrafluent.dev/) suite. It generates **20 linear, 2D, and postal symbologies** in pure managed C#—with **zero runtime dependencies**, no native binaries, and no installed system fonts required.
+**[TerraFluent.Barcode](https://terrafluent.dev/barcode/) 1.6.0** is the fifth package in the [TerraFluent](https://terrafluent.dev/) suite. It generates **20 linear, 2D, and postal symbologies** in pure managed C#—with **zero runtime dependencies**, no native binaries, and no installed system fonts required.
 
 ```bash
 dotnet add package TerraFluent.Barcode
@@ -113,12 +114,12 @@ public class LabelController(IBarcodeGenerator barcodes) : ControllerBase
 }
 ```
 
-**Validation and size caps:** a bad check digit throws a clear `ArgumentException` when you render the barcode, instead of printing an unscannable label, and `ImageSizeLimit` caps rendered pixel dimensions when module size or content comes from untrusted input:
+**Validation and size caps:** a bad check digit throws a clear `ArgumentException` as soon as you pass the value in (since 1.6.0; earlier versions throw when you render), instead of printing an unscannable label, and `ImageSizeLimit` caps rendered pixel dimensions when module size or content comes from untrusted input:
 
 ```csharp
 try
 {
-    byte[] label = Barcodes.Ean13("5901234123458").ToPng();
+    Barcodes.Ean13("5901234123458");
 }
 catch (ArgumentException ex)
 {
@@ -164,12 +165,12 @@ The core package stays focused and dependency-free, while two more companion pac
 
 ## How It Compares
 
-.NET already has well-established barcode libraries, so the right choice depends on what you need. The facts below were checked against NuGet and each project's own documentation at the end of December 2026.
+.NET already has well-established barcode libraries, so the right choice depends on what you need. The facts below were checked against NuGet and each project's own documentation on January 1, 2027.
 
 | | TerraFluent.Barcode | QRCoder | ZXing.Net |
 | --- | --- | --- | --- |
 | **Licence** | MIT | MIT | Apache-2.0 |
-| **Latest version** | 1.5.0 | 1.10.0 | 0.16.11 |
+| **Latest version** | 1.6.0 | 1.10.0 | 0.16.11 |
 | **Symbologies** | 20 (linear, 2D, postal) | QR Code and Micro QR | Broad linear & 2D |
 | **Read + write** | Yes (reading via the `TerraFluent.Barcode.Reader` package) | Write only | Yes |
 | **Zero runtime deps** | **Yes** (`netstandard2.0` + `net10.0`) | Pulls `System.Drawing.Common` on .NET 5+ and `netstandard2.0` | Yes for the core on .NET 5+; bitmap input and output use bindings (e.g. `ZXing.Windows.Compatibility`) |
