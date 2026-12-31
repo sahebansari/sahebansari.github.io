@@ -6,6 +6,8 @@ seoTitle: "Build an MCP Server in .NET for an Existing API"
 author: Saheb Ansari
 authorRole: Technical Architect
 date: 2026-12-19
+series: "MCP in .NET"
+seriesOrder: 1
 excerpt: "Learn how to wrap an existing ASP.NET Core API as an MCP server, expose safe tools to AI assistants, and keep credentials and business rules under server control."
 mermaid: true
 ---
