@@ -11,7 +11,8 @@
         "terrapdf-vs-itextsharp-vs-pdfsharp",
         "zero-dependency-pdf-generation-dotnet",
         "introducing-terrafluent-one-fluent-api-pdf-html-docx",
-        "introducing-terrafluent-chart-reporting-svg-charts-dotnet"
+        "introducing-terrafluent-chart-reporting-svg-charts-dotnet",
+        "introducing-terrafluent-barcode-pure-csharp"
       ]
     },
     {
