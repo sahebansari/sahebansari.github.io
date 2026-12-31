@@ -35,12 +35,12 @@ eleventyExcludeFromCollections: true
         <link>{{ siteUrl }}{{ post.url }}</link>
         <guid isPermaLink="true">{{ siteUrl }}{{ post.url }}</guid>
         <pubDate>{{ post.date | rfc822 }}</pubDate>
-        <dc:creator>{{ post.data.author or "Saheb Ansari" | escape }}</dc:creator>
+        <dc:creator>{{ (post.data.author or "Saheb Ansari") | escape }}</dc:creator>
         {%- if post.data.category %}
         <category>{{ post.data.category | escape }}</category>
         {%- endif %}
         <description>{{ post.data.excerpt | escape }}</description>
-        <content:encoded><![CDATA[{{ post.templateContent | safe }}]]></content:encoded>
+        <content:encoded><![CDATA[{{ post.templateContent | replace("]]>", "]]]]><![CDATA[>") | safe }}]]></content:encoded>
     </item>
     {%- endfor %}
 </channel>

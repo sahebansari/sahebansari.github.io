@@ -7,6 +7,8 @@ author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-30
 updated: 2026-12-29
+series: "ASP.NET Core 10"
+seriesOrder: 2
 excerpt: "Build a CRUD service with ASP.NET Core 10 Minimal APIs, see how they compare with MVC controllers, and decide which one fits."
 ---
 

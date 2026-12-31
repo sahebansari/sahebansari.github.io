@@ -7,6 +7,8 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
 updated: 2026-09-21
+series: "PDF Generation with TerraPDF"
+seriesOrder: 2
 excerpt: "Create a multi-page PDF invoice in C# with TerraPDF, including line items, totals, headers, and footers in a concise working example."
 ---
 

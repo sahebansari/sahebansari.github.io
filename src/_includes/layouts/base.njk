@@ -14,10 +14,10 @@
     <!-- Syntax highlighting, only on pages with code. Visual Studio-style
          token colors are applied in site.css. Deferred so it never blocks the
          parser; site.js runs it once the page has loaded. -->
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" integrity="sha384-RH2xi4eIQ/gjtbs9fUXM68sLSi99C7ZWBRX1vDrVv6GQXRibxXLbwO2NGZB74MbU" crossorigin="anonymous"></script>
     {%- endif %}
     {%- if mermaid %}
-    <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
     {%- endif %}
 </head>
 
@@ -132,7 +132,7 @@
             </section>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Saheb Ansari. All rights reserved. Built with Eleventy.</p>
+                <p>&copy; {{ currentYear }} Saheb Ansari. All rights reserved. Built with Eleventy.</p>
                 <ul class="footer-legal">
                     <li><a href="/privacy/">Privacy</a></li>
                     <li><a href="/copyright/">Copyright</a></li>

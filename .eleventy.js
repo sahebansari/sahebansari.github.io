@@ -47,6 +47,9 @@ module.exports = function(eleventyConfig) {
     console.log(`[icons] ${icons.written} icon(s) generated`);
   });
 
+  // Current year for footer copyright
+  eleventyConfig.addGlobalData("currentYear", () => new Date().getFullYear());
+
   // `srcset` of a post's generated WebP covers, from its file slug
   eleventyConfig.addFilter("coverSrcset", coverSrcset);
 
@@ -204,6 +207,37 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addNunjucksFilter("topicForPost", (topics, fileSlug) =>
     (topics || []).find((topic) => topic.posts.some((post) => post.fileSlug === fileSlug))
   );
+
+  // Ordered series metadata for posts sharing a front-matter `series` name.
+  eleventyConfig.addNunjucksFilter("seriesForPost", (posts, seriesName, currentUrl) => {
+    if (!seriesName) return null;
+    const key = String(seriesName).trim();
+    const items = (posts || [])
+      .filter((p) => p.data.series && String(p.data.series).trim() === key)
+      .sort((a, b) => (a.data.seriesOrder || 0) - (b.data.seriesOrder || 0) || new Date(a.data.date) - new Date(b.data.date));
+    const index = items.findIndex((p) => p.url === currentUrl);
+    if (index === -1 || items.length < 2) return null;
+    return {
+      name: key,
+      items,
+      index,
+      total: items.length,
+      prev: index > 0 ? items[index - 1] : null,
+      next: index < items.length - 1 ? items[index + 1] : null,
+    };
+  });
+
+  // Chronological previous (older) and next (newer) posts from newest-first `posts`.
+  eleventyConfig.addNunjucksFilter("adjacentPosts", (posts, currentUrl) => {
+    const list = posts || [];
+    const index = list.findIndex((p) => p.url === currentUrl);
+    if (index === -1) return { prev: null, next: null };
+    return {
+      prev: index < list.length - 1 ? list[index + 1] : null,
+      next: index > 0 ? list[index - 1] : null,
+    };
+  });
+
   eleventyConfig.addCollection("posts", function(collection) {
     return collection
       .getFilteredByGlob("src/posts/**/*.md")

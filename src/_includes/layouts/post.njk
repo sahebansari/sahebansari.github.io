@@ -3,6 +3,8 @@ layout: base
 highlightCode: true
 ---
 {%- set relatedTopic = collections.postsByTopic | topicForPost(page.fileSlug) %}
+{%- set postSeries = collections.posts | seriesForPost(series, page.url) %}
+{%- set adjacent = collections.posts | adjacentPosts(page.url) %}
 {%- set toc = content | tocItems %}
 {%- set shareUrl = 'https://sahebansari.com' + page.url %}
 {%- set shareText = (title + ' - ' + (excerpt or description or 'Check out this post')) | urlencode %}
@@ -60,6 +62,26 @@ highlightCode: true
         <img{% if image %} src="{{ image }}"{% else %} src="/assets/images/featured/{{ page.fileSlug }}-1200.webp" srcset="{{ page.fileSlug | coverSrcset }}" sizes="(min-width: 78rem) 74rem, 94vw"{% endif %} alt="" width="1600" height="900" fetchpriority="high" decoding="async">
     </figure>
 
+    {%- if postSeries %}
+    <nav class="series-nav" aria-label="Series: {{ postSeries.name }}">
+        <div class="series-nav__head">
+            <span class="eyebrow">Series &middot; Part {{ postSeries.index + 1 }} of {{ postSeries.total }}</span>
+            <h2 class="series-nav__title">{{ postSeries.name }}</h2>
+        </div>
+        <ol class="series-nav__list">
+            {%- for item in postSeries.items %}
+            <li>
+                {%- if item.url == page.url %}
+                <span class="series-nav__current" aria-current="page">{{ item.data.title }}</span>
+                {%- else %}
+                <a href="{{ item.url }}">{{ item.data.title }}</a>
+                {%- endif %}
+            </li>
+            {%- endfor %}
+        </ol>
+    </nav>
+    {%- endif %}
+
     {%- if toc.length >= 3 %}
     <nav class="article-toc" aria-label="On this page">
         <h2>In this article</h2>
@@ -74,6 +96,25 @@ highlightCode: true
     <article class="prose prose--wide">
         {{ content | safe }}
     </article>
+
+    {%- set pagerPrev = postSeries.prev if postSeries else adjacent.prev %}
+    {%- set pagerNext = postSeries.next if postSeries else adjacent.next %}
+    {%- if pagerPrev or pagerNext %}
+    <nav class="post-pager" aria-label="{{ 'Series navigation' if postSeries else 'Article navigation' }}">
+        {%- if pagerPrev %}
+        <a class="post-pager__link post-pager__link--prev" href="{{ pagerPrev.url }}" rel="prev">
+            <span class="post-pager__label">&larr; {{ 'Previous in series' if postSeries else 'Previous article' }}</span>
+            <span class="post-pager__title">{{ pagerPrev.data.title }}</span>
+        </a>
+        {%- endif %}
+        {%- if pagerNext %}
+        <a class="post-pager__link post-pager__link--next" href="{{ pagerNext.url }}" rel="next">
+            <span class="post-pager__label">{{ 'Next in series' if postSeries else 'Next article' }} &rarr;</span>
+            <span class="post-pager__title">{{ pagerNext.data.title }}</span>
+        </a>
+        {%- endif %}
+    </nav>
+    {%- endif %}
 
     <footer class="post-end">
         <div class="post-share">

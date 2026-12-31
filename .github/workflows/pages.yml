@@ -41,6 +41,9 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Verify built site
+        run: npm run check
+
       - name: Disable Jekyll for generated site
         shell: bash
         run: touch _site/.nojekyll

@@ -7,6 +7,8 @@ author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-11-30
 updated: 2026-12-29
+series: "ASP.NET Core 10"
+seriesOrder: 1
 excerpt: "A tour of what is new in ASP.NET Core 10, with working examples: validation, server-sent events, OpenAPI 3.1, JSON Patch and more."
 ---
 

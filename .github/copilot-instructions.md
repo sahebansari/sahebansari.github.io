@@ -36,10 +36,11 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 
 - npm run start - dev server at http://localhost:8080
 - npm run build - clean + build to _site/
+- npm run check - validate _site/ (links, srcset, anchors, JSON-LD, feeds, topics, series)
 - npm run watch - watch mode
 - npm run og / featured / icons - run one image generator standalone
 - npm run debug - build with Eleventy debug logging
-- No tests or linters; verify with npm run build
+- No unit tests or linters; verify with npm run build && npm run check (also enforced in .github/workflows/check.yml and pages.yml)
 
 ## File Structure
 
@@ -52,8 +53,7 @@ push to main. Custom domain: sahebansari.com (src/CNAME).
 - src/_includes/head-seo.njk - shared <head> (SEO, social, JSON-LD, theme bootstrap)
 - src/_includes/post-card.njk - article card (cardClass, cardBadge, cardEager,
   cardHeading can be set before including)
-- src/_includes/blog-filter-bar.njk - category chips (topic chips when
-  filterKind = 'topic'); page-head-bg.njk; connect-links.njk
+- src/_includes/blog-filter-bar.njk - topic chips; page-head-bg.njk; connect-links.njk
 - src/_data/site.json - site data (GA ID)
 - src/_data/libraries.json - current TerraPDF / TerraFluent versions (never
   hardcode them in templates)

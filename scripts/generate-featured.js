@@ -326,13 +326,12 @@ const MOTIFS = {
   'career-writing': speechMotif,
 };
 
-function motifFor(slug) {
-  const { topics } = JSON.parse(fs.readFileSync(TOPICS_FILE, 'utf8'));
+function motifFor(slug, topics) {
   const topic = topics.find((t) => t.posts.includes(slug));
   return (topic && MOTIFS[topic.slug]) || chartMotif;
 }
 
-function cover(category, slug) {
+function cover(category, slug, topics) {
   const cat = String(category || 'Article').toUpperCase();
   const accent = accentFor(category);
   const rnd = seeded(slug);
@@ -349,7 +348,7 @@ function cover(category, slug) {
   ${waves(accent, rnd)}
   ${orbits(cx, H / 2, accent, rnd)}
   ${dotMatrix(rnd)}
-  ${motifFor(slug)(accent, rnd)}
+  ${motifFor(slug, topics)(accent, rnd)}
 
   <rect x="${badgeX}" y="${badgeY}" width="${badgeW}" height="${badgeH}" rx="${badgeH / 2}" fill="#14123a" fill-opacity="0.4"/>
   <rect x="${badgeX}" y="${badgeY}" width="${badgeW}" height="${badgeH}" rx="${badgeH / 2}" fill="${accent}" fill-opacity="0.18" stroke="${accent}" stroke-opacity="0.75" stroke-width="2"/>
@@ -392,6 +391,7 @@ async function generateFeaturedImages(outDir, { incremental = false, log = () =>
   let written = 0;
   let skipped = 0;
 
+  const { topics } = JSON.parse(fs.readFileSync(TOPICS_FILE, 'utf8'));
   const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md'));
   const valid = new Set();
   for (const file of files) {
@@ -407,7 +407,7 @@ async function generateFeaturedImages(outDir, { incremental = false, log = () =>
       continue;
     }
     const { data } = matter(fs.readFileSync(srcPath, 'utf8'));
-    const png = render(cover(data.category, slug)).asPng();
+    const png = render(cover(data.category, slug, topics)).asPng();
     fs.writeFileSync(path.join(outDir, pngName), png);
     await Promise.all(webps.map(({ width, name }) => sharp(png)
       .resize({ width })

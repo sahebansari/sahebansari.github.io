@@ -7,6 +7,8 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
 updated: 2026-09-21
+series: "PDF Generation with TerraPDF"
+seriesOrder: 1
 excerpt: "Learn how PDF files work, build a basic generator with the .NET Base Class Library, or use a production-ready zero-dependency library."
 ---
 

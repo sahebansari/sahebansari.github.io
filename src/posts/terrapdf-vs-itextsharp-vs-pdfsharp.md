@@ -7,6 +7,8 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-04
 updated: 2026-12-30
+series: "PDF Generation with TerraPDF"
+seriesOrder: 4
 excerpt: "Compare TerraPDF, iText, and PdfSharp on licensing, features, API design, and use cases for generating PDFs in .NET."
 ---
 
