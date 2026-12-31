@@ -7,6 +7,8 @@ author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-07
 updated: 2026-12-29
+series: "ASP.NET Core 10"
+seriesOrder: 4
 excerpt: "Implement API key and Basic authentication in one ASP.NET Core 10 app, with separate endpoint policies, safe secrets and sample code."
 ---
 

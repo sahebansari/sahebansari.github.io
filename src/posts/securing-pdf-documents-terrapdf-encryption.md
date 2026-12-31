@@ -7,6 +7,8 @@ author: Saheb Ansari
 authorRole: Architect
 date: 2026-05-23
 updated: 2026-09-21
+series: "PDF Generation with TerraPDF"
+seriesOrder: 3
 excerpt: "Protect generated PDFs with AES-256 encryption, password controls, and permissions. See how TerraPDF compares with other .NET libraries."
 ---
 

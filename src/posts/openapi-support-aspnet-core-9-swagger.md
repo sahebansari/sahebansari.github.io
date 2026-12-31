@@ -7,6 +7,8 @@ author: Saheb Ansari
 authorRole: Software Engineer
 date: 2024-12-21
 updated: 2026-12-29
+series: "ASP.NET Core 10"
+seriesOrder: 3
 excerpt: "Generate OpenAPI 3.1 documents in ASP.NET Core 10 and use Swagger UI to explore and test your web API endpoints."
 ---
 

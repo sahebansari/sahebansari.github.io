@@ -7,6 +7,7 @@
     "start": "eleventy --serve",
     "clean": "node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\"",
     "build": "npm run clean && eleventy",
+    "check": "node scripts/check-site.js",
     "watch": "eleventy --watch",
     "debug": "cross-env DEBUG=Eleventy* eleventy",
     "og": "node scripts/generate-og.js",
